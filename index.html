@@ -13,6 +13,14 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <!-- 自定义样式 -->
     <style>
+        @media (min-width: 34em) and (max-width: 56em) {
+            #page_header .header_wrap { display: flex; align-items: center; padding-inline: 10px; font-size: clamp(14px, 2.18vw, 19px); }
+            #page_header #blog_name a { margin: 0 1vw; }
+            #page_header .menus_items { display: flex; flex: 1; justify-content: space-evenly; flex-wrap: wrap; padding: 0; visibility: visible; opacity: 1; pointer-events: auto; position: static; border: 0; box-shadow: none; }
+            #page_header .menus_items::before { display: none; }
+            #page_header .menus_items li { border: 0; }
+            #page_header .menus_items li a { margin: 0 .55vw; white-space: nowrap; padding: .8rem 0; font-size: inherit; }
+        }
         /* 图片画廊样式调整 */
 
 .carousel-inner > .item > img {
@@ -136,15 +144,16 @@
             <div id="blog_name">
                 <a class="blog_title" id="site-name" href="https://RummyYang.github.io"> Homepage</a>
             </div>
-            <button class="menus_icon">
+            <button class="menus_icon" type="button" aria-expanded="false" aria-label="Main menu" aria-controls="main-links">
                 <div class="navicon"></div>
             </button>
-            <ul class="menus_items">
+            <ul class="menus_items" id="main-links">
                 <li class="menus_item"><a class="site-page" data-pjax="false" href="/cv/runming_yang_cv_zh.pdf"> 中文 CV</a></li>
                 <li class="menus_item"><a class="site-page" data-pjax="false" href="/learning/"> Learning</a></li>
                 <li class="menus_item">
                     <a class="site-page" href="/paper-studio/"> Paper Studio</a>
                 </li>
+                <li class="menus_item"><a class="site-page" data-pjax="false" href="/games/"> Games</a></li>
                 <li class="menus_item">
                     <a class="site-page" href="https://rummyyang.github.io#Publications"> Publications</a>
                 </li>
@@ -446,14 +455,15 @@
     </main>
     <div class="nav-wrap">
         <div class="nav">
-            <button class="site-nav">
+            <button class="site-nav" type="button" aria-expanded="false" aria-label="Quick links" aria-controls="quick-links">
                 <div class="navicon"></div>
             </button>
-            <ul class="nav_items">
+            <ul class="nav_items" id="quick-links">
                 <li class="nav_item"><a class="nav-page" data-pjax="false" href="/learning/"> Learning</a></li>
                 <li class="nav_item">
                     <a class="nav-page" href="/paper-studio/"> Paper Studio</a>
                 </li>
+                <li class="nav_item"><a class="nav-page" data-pjax="false" href="/games/"> Games</a></li>
                 <li class="nav_item">
                     <a class="nav-page" href="/#Publications"> Publications</a>
                 </li>
@@ -475,6 +485,27 @@
         </div>
 
     </footer>
+    <script>
+    // Open the compact navigation on touch screens and with the keyboard.
+    for (const [selector, openClass] of [['.menus_icon','menus-open'], ['.site-nav','nav-open']]) {
+        const toggle = document.querySelector(selector);
+        const wrap = toggle.parentElement;
+        const setOpen = open => {
+            wrap.classList.toggle(openClass, open);
+            toggle.setAttribute('aria-expanded', String(open));
+        };
+        toggle.addEventListener('click', () => setOpen(!wrap.classList.contains(openClass)));
+        document.addEventListener('click', event => {
+            if (!wrap.contains(event.target) || event.target.closest('a')) setOpen(false);
+        });
+        wrap.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && wrap.classList.contains(openClass)) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+    }
+    </script>
     <!-- 添加访客统计代码 -->
     <script type="text/javascript" src="//rf.revolvermaps.com/0/0/6.js?i=5za01h9q3xq&amp;m=7&amp;c=54ff00&amp;cr1=ff8a00&amp;f=arial&amp;l=1&amp;rs=10&amp;as=30" async="async"></script>
     <!-- 添加图片画廊的脚本 -->
