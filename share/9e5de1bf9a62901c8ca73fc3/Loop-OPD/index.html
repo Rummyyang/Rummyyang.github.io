@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loop-OPD</title>
+<style>
+  :root {
+    --stage: #0b1120;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --indigo: #4f46e5;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background: var(--stage);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.overview { overflow-y: auto; height: auto; padding: 32px 0 80px; }
+
+  .deck {
+    width: 100vw;
+    height: calc(100vh - 52px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.overview .deck {
+    height: auto;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 54px 68px 44px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transform-origin: center center;
+  }
+  .slide.active { display: flex; }
+  body.overview .slide { display: flex !important; transform: none !important; }
+
+  /* Header */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 44px;
+    font-weight: 850;
+    line-height: 1.22;
+    margin: 0;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+  }
+  h2 {
+    font-size: 33px;
+    font-weight: 820;
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+  }
+  .pnum {
+    font-size: 15px;
+    font-weight: 700;
+    color: #94a3b8;
+    padding-top: 6px;
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    color: #94a3b8;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 12px;
+  }
+
+  /* Slide 1 visual diagram */
+  .arch-hero {
+    display: grid;
+    grid-template-columns: 1fr auto 1.15fr;
+    align-items: center;
+    gap: 26px;
+    margin: 8px 0;
+  }
+  .arch-box {
+    border-radius: 18px;
+    padding: 26px 28px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+  }
+  .arch-box.target {
+    background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+    border: 2px solid #93c5fd;
+  }
+  .arch-title { font-size: 21px; font-weight: 800; margin-bottom: 12px; }
+  .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .metric-pill {
+    font-size: 15px; font-weight: 700;
+    padding: 6px 14px; border-radius: 10px;
+    background: #fff; border: 1px solid #cbd5e1;
+  }
+  .arch-box.target .metric-pill {
+    border-color: #60a5fa; color: #1d4ed8;
+  }
+  .bridge {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--blue); font-weight: 800; font-size: 16px; text-align: center;
+  }
+  .bridge .arr { font-size: 36px; line-height: 1; }
+
+  .focus-bar {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 16px;
+    padding: 20px 28px;
+    font-size: 20px;
+    line-height: 1.48;
+  }
+  .focus-bar strong { color: #93c5fd; }
+
+  /* Grids */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+  .box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .box-h {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cite {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .ok-line, .gap-line {
+    font-size: 16.5px;
+    line-height: 1.5;
+    margin: 8px 0;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .ok-line b { color: var(--green); }
+  .gap-line b { color: var(--red); }
+
+  .note-strip {
+    background: var(--amber-soft);
+    border: 1.5px solid #fcd34d;
+    border-radius: 14px;
+    padding: 14px 22px;
+    font-size: 17px;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Slide 3 visual KV & Fork */
+  .kv-vis { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .kv-item {
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 13px 16px;
+    display: grid;
+    grid-template-columns: 125px auto 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .kv-item.hi { border-color: #60a5fa; background: #eff6ff; }
+  .kv-name { font-size: 17px; font-weight: 800; }
+  .chips { display: flex; gap: 5px; }
+  .ch {
+    width: 26px; height: 26px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: #fff;
+  }
+  .c1 { background: #2563eb; }
+  .c2 { background: #dc2626; }
+  .cro { background: #dbeafe; color: #1e40af; border: 1.5px dashed #3b82f6; }
+  .kv-desc { font-size: 15px; color: #334155; font-weight: 600; text-align: right; }
+
+  .fork-box {
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fork-arm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 16px;
+  }
+  .fork-arm.main-arm {
+    background: #eff6ff;
+    border: 1.5px solid #60a5fa;
+    font-weight: 700;
+  }
+  .tag-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    margin-right: 8px;
+  }
+
+  /* Slide 4 Big Numbers + Slim Table */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px 22px;
+    text-align: center;
+  }
+  .stat .big {
+    font-size: 44px;
+    font-weight: 880;
+    color: var(--blue);
+    line-height: 1.1;
+  }
+  .stat .cap {
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 6px;
+  }
+
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+  }
+  table.clean th, table.clean td {
+    padding: 13px 18px;
+    border-bottom: 1.5px solid #e2e8f0;
+    text-align: left;
+  }
+  table.clean th {
+    font-size: 15px;
+    color: #475569;
+    background: #f8fafc;
+    border-top: 1.5px solid #cbd5e1;
+  }
+  table.clean tr.orig td {
+    background: #f8fafc;
+    font-weight: 700;
+  }
+  table.clean tr.win td {
+    background: #eff6ff;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  table.clean .r { text-align: right; }
+
+  /* Slide 5 Step Cards */
+  .stage-card {
+    border-radius: 18px;
+    padding: 26px 26px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .stage-num {
+    font-size: 38px;
+    font-weight: 880;
+    line-height: 1.15;
+  }
+  .stage-p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: #334155;
+    margin: 0;
+  }
+
+  /* Slide 6 Badges & Decisions */
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 6px;
+  }
+  .bg-g { background: #eef2ff; color: #3730a3; }
+  .bg-f { background: #fef3c7; color: #92400e; }
+  .bg-a { background: #ecfdf5; color: #065f46; }
+
+  .contrib-row {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .contrib-item {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16.5px;
+    gap: 16px;
+  }
+  .decide-card {
+    background: #ffffff;
+    border: 2px dashed #60a5fa;
+    border-radius: 15px;
+    padding: 18px 20px;
+  }
+  .decide-card h4 {
+    margin: 0 0 8px;
+    font-size: 18.5px;
+    color: #1e3a8a;
+  }
+  .decide-card p {
+    margin: 0;
+    font-size: 15.5px;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+  /* Bottom Toolbar */
+  .bar {
+    height: 52px;
+    background: #020617;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    color: #94a3b8;
+    font-size: 13.5px;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 40;
+  }
+  .btns { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    background: #1e293b; color: #f8fafc;
+    border: 1px solid #334155; border-radius: 8px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: #334155; }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #334155; cursor: pointer; }
+  .dot.on { background: #3b82f6; transform: scale(1.25); }
+
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    .bar { display: none !important; }
+    .deck { display: block; height: auto; width: 1280px; }
+    .slide {
+      display: flex !important;
+      transform: none !important;
+      box-shadow: none;
+      border-radius: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+</style>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex" />
+<meta name="referrer" content="no-referrer" />
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- ================= SLIDE 1: 核心构想 ================= -->
+  <section class="slide active">
+    <div class="head">
+      <div>
+        <span class="kicker">Loop-OPD 合作者讨论 · 2026-12-16</span>
+        <h1>把现成大模型“对折”循环跑<br/>省下一半参数，也省下一半 KV</h1>
+      </div>
+      <span class="pnum">01 / 06</span>
+    </div>
+
+    <div class="main">
+      <div class="arch-hero">
+        <div class="arch-box">
+          <div class="arch-title">常规预训练大模型（母体）</div>
+          <div style="font-size:16.5px;color:#475569;">以 <code>Qwen3-1.7B</code>（28 层）为验证基座</div>
+          <div class="pill-row">
+            <span class="metric-pill">物理权重 100%</span>
+            <span class="metric-pill">KV 缓存 100%</span>
+          </div>
+        </div>
+
+        <div class="bridge">
+          <span>事后层对折 × 循环 2 轮</span>
+          <span class="arr">➔</span>
+          <span>极简热身 + 母体在线纠偏</span>
+        </div>
+
+        <div class="arch-box target">
+          <div class="arch-title" style="color:#1e3a8a;">循环折叠学生模型（同词表）</div>
+          <div style="font-size:16.5px;color:#334155;">无需从零重训，原版母体直接在线教</div>
+          <div class="pill-row">
+            <span class="metric-pill">物理权重 ~55%</span>
+            <span class="metric-pill">KV 缓存 50%</span>
+            <span class="metric-pill">训练 = 解码严格等价</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="focus-bar">
+        我们要回答的唯一核心问题：参数与算力严格拉平、双方都做在线蒸馏（OPD）后，<br/>
+        <strong>“把保留的层循环重跑第二遍” 比 “直接删掉一半层只跑一遍” 到底强多少？</strong>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>基于已验证代码与首批 H200 真机数据 · 未知结果全部留白供讨论</span>
+      <span>按 ← / → 键翻页</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 2: 别人做了什么 ================= -->
+  <section class="slide">
+    <div class="head">
+      <div>
+        <span class="kicker">领域版图与空白</span>
+        <h2>前人差最后两步：要么没省 KV，要么对手没做在线蒸馏</h2>
+      </div>
+      <span class="pnum">02 / 06</span>
+    </div>
+
+    <div class="main">
+      <div class="g2">
+        <div class="box">
+          <div class="box-h"><span>① 从零训循环模型</span><span class="cite">Ouro / MoR</span></div>
+          <div class="ok-line"><b>✓</b><span>从头预训练循环层确实有效</span></div>
+          <div class="gap-line"><b>✗</b><span>需万亿词元重训；训好后直接切省 KV <strong>暴跌 60 分</strong></span></div>
+        </div>
+
+        <div class="box">
+          <div class="box-h"><span>② 事后折叠 + 离线蒸馏</span><span class="cite">Concertina / RRT</span></div>
+          <div class="ok-line"><b>✓</b><span>把 <code>Qwen3</code> 折成 2 轮并用百亿词元离线恢复</span></div>
+          <div class="gap-line"><b>✗</b><span><strong>KV 一点没省</strong>；删层对手<strong>没做 OPD</strong>（输在停不下来复读）</span></div>
+        </div>
+
+        <div class="box">
+          <div class="box-h"><span>③ 循环 KV 分段刷新</span><span class="cite">MELT</span></div>
+          <div class="ok-line"><b>✓</b><span>尝试在循环间压缩历史 KV</span></div>
+          <div class="gap-line"><b>✗</b><span>训练与解码窗口不一致，且训练速度<strong>暴跌 90%</strong></span></div>
+        </div>
+
+        <div class="box">
+          <div class="box-h"><span>④ 浅度删层 + 在线蒸馏</span><span class="cite">ShortOPD / GKD</span></div>
+          <div class="ok-line"><b>✓</b><span>仅删 25% 层时，无需热身直接 OPD 就能救活</span></div>
+          <div class="gap-line"><b>✗</b><span><strong>~50% 重度折叠 + 跨轮省 KV</strong> 仍是无人测过的空白</span></div>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <span class="badge bg-f">Fable 审稿红线</span>
+        <span>不吹“比 4-bit 量化更好部署”（4-bit 更省且几乎不掉分）；只打 <strong>等参数删层对手（S+）+ 双方同做 OPD</strong> 的硬仗。</span>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>对前人工作公平致敬，只认领真正尚未闭合的科学问题</span>
+      <span>02 / 06</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3: 两个核心设计 ================= -->
+  <section class="slide">
+    <div class="head">
+      <div>
+        <span class="kicker">方法与实验设计</span>
+        <h2>两个巧思：半头交替省一半 KV + 同起点四路分叉归因</h2>
+      </div>
+      <span class="pnum">03 / 06</span>
+    </div>
+
+    <div class="main">
+      <div class="g2">
+        <div class="box">
+          <div class="box-h"><span>1. 跨轮 KV 怎么省？（8 头组示意）</span></div>
+          <div class="kv-vis">
+            <div class="kv-item">
+              <span class="kv-name">F 全存对照</span>
+              <div class="chips">
+                <span class="ch c1">1</span><span class="ch c1">1</span><span class="ch c1">1</span><span class="ch c1">1</span>
+                <span class="ch c2">2</span><span class="ch c2">2</span><span class="ch c2">2</span><span class="ch c2">2</span>
+              </div>
+              <span class="kv-desc">KV 100%（完全不省）</span>
+            </div>
+
+            <div class="kv-item">
+              <span class="kv-name">C 整层只读</span>
+              <div class="chips">
+                <span class="ch c1">1</span><span class="ch c1">1</span><span class="ch c1">1</span><span class="ch c1">1</span>
+                <span class="ch cro">读</span><span class="ch cro">读</span><span class="ch cro">读</span><span class="ch cro">读</span>
+              </div>
+              <span class="kv-desc">省 50%，但跨词看不到第 2 轮</span>
+            </div>
+
+            <div class="kv-item hi">
+              <span class="kv-name" style="color:#1e3a8a;">A 半头交替</span>
+              <div class="chips">
+                <span class="ch c1">偶</span><span class="ch cro">读</span><span class="ch c1">偶</span><span class="ch cro">读</span>
+                <span class="ch cro">读</span><span class="ch c2">奇</span><span class="ch cro">读</span><span class="ch c2">奇</span>
+              </div>
+              <span class="kv-desc" style="color:#1d4ed8;">省 50% + 打通跨词第 2 轮！</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-h"><span>2. 怎么排除“多训几步”假象？（同总预算）</span></div>
+          <div class="fork-box">
+            <div class="fork-arm">
+              <span><span class="tag-code">O</span>零热身直接让学生自采样</span>
+              <span style="color:#64748b;">测：不热身行不行？</span>
+            </div>
+            <div style="font-size:14.5px;font-weight:700;color:#2563eb;padding-left:4px;">▼ 共享完全相同的前 10% 老师轨迹热身起点：</div>
+            <div class="fork-arm">
+              <span><span class="tag-code">D</span>后 90% 继续学老师静态轨迹</span>
+              <span style="color:#64748b;">传统离线蒸馏基线</span>
+            </div>
+            <div class="fork-arm main-arm">
+              <span><span class="tag-code" style="background:#bfdbfe;color:#1e3a8a;">WO</span>后 90% 学生实时采样 + 母体纠偏</span>
+              <span style="color:#1d4ed8;">主力方案</span>
+            </div>
+            <div class="fork-arm">
+              <span><span class="tag-code">WZ</span>后 90% 冻结热身模型采样</span>
+              <span style="color:#64748b;">测：实时追踪值多少？</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>公平底线：非循环删层对手多留 1 层物理层（S+），连低秩补偿器的参数量都严格配平</span>
+      <span>03 / 06</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4: 真机结果 1 ================= -->
+  <section class="slide">
+    <div class="head">
+      <div>
+        <span class="kicker">已拿到的真机数据 ① · H200 系统实测</span>
+        <h2>省下一半 KV，批解码反超原版模型，且训练与解码零误差</h2>
+      </div>
+      <span class="pnum">04 / 06</span>
+    </div>
+
+    <div class="main">
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="big">-50% KV</div>
+          <div class="cap">112 ➔ 56 KiB / 词元</div>
+        </div>
+        <div class="stat">
+          <div class="big">16.4 ms</div>
+          <div class="cap">32 并发单步解码（快于原版 18.2 ms）</div>
+        </div>
+        <div class="stat">
+          <div class="big">&lt; 10⁻⁸</div>
+          <div class="cap">1024 步训练-解码误差（外加 13× 半精度稳态）</div>
+        </div>
+      </div>
+
+      <table class="clean">
+        <thead>
+          <tr>
+            <th>模型方案（首行锁定原版 Orig 母体）</th>
+            <th class="r">物理参数</th>
+            <th class="r">每词元 KV 显存</th>
+            <th class="r">训练-解码 KL 误差</th>
+            <th class="r">单步批解码耗时</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="orig">
+            <td>Orig（28 层原版未改动基线）</td>
+            <td class="r">1.72 B</td>
+            <td class="r">112 KiB</td>
+            <td class="r">2.2e-11</td>
+            <td class="r">18.21 ms</td>
+          </tr>
+          <tr>
+            <td>F（14 层 × 2 轮 · 展开全存 KV）</td>
+            <td class="r">1.04 B</td>
+            <td class="r">112 KiB</td>
+            <td class="r">6.8e-08</td>
+            <td class="r">19.77 ms</td>
+          </tr>
+          <tr class="win">
+            <td>C（14 层 × 2 轮 · 整层只读首轮 KV）</td>
+            <td class="r">1.04 B</td>
+            <td class="r">56 KiB (-50%)</td>
+            <td class="r">1.6e-09</td>
+            <td class="r">16.43 ms</td>
+          </tr>
+          <tr class="win">
+            <td>A（14 层 × 2 轮 · 半头跨轮交替 KV）</td>
+            <td class="r">1.04 B</td>
+            <td class="r">56 KiB (-50%)</td>
+            <td class="r">5.8e-09</td>
+            <td class="r">16.79 ms</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot">
+      <span>训练成本实测：H200 闭环在线蒸馏 335 词元/秒，跑完一组 600 万词元主力实验仅需 ~2 小时（&lt; $4）</span>
+      <span>04 / 06</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 5: 真机结果 2 ================= -->
+  <section class="slide">
+    <div class="head">
+      <div>
+        <span class="kicker">已拿到的真机数据 ② · 热身与首尾保护层</span>
+        <h2>零热身全军 0%；不保首尾层折叠受阻，保首尾 4 层快速收敛</h2>
+      </div>
+      <span class="pnum">05 / 06</span>
+    </div>
+
+    <div class="main">
+      <div class="g3">
+        <div class="stage-card" style="border-top:5px solid #2563eb;">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#2563eb;margin-bottom:8px;">阶段 A · 不热身直接测</div>
+            <div class="stage-num" style="color:#0f172a;">12 组全 0%</div>
+          </div>
+          <p class="stage-p">原版母体 <strong>49.6%</strong>（MATH-500 为 <strong>72.6%</strong>）。折半后不热身全是乱码与“假早停”，<strong>证明冷启动必做</strong>。</p>
+        </div>
+
+        <div class="stage-card" style="border-top:5px solid #d97706;">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#d97706;margin-bottom:8px;">阶段 B · 不保首尾层（2M 微热身）</div>
+            <div class="stage-num" style="color:#b45309;">9.4% vs 0.4%</div>
+          </div>
+          <p class="stage-p">浅层删层已有 <strong>9.4%</strong> 正常写出答案框，而纯折叠仅 <strong>0.4%</strong>——<strong>首尾入口/出口层被硬绑伤筋动骨</strong>（如实入账的负信号）。</p>
+        </div>
+
+        <div class="stage-card" style="border-top:5px solid #059669;background:#ecfdf5;">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#059669;margin-bottom:8px;">阶段 C · 保住首尾 4 层（H200 在跑）</div>
+            <div class="stage-num" style="color:#065f46;">16.6 ➔ 1.73</div>
+          </div>
+          <p class="stage-p">仅留首尾 4 层不折，起点散度直降到 <strong>5.03</strong>；共享 KV 的 <code>C</code> 臂训 77/200 步已压到 <strong>1.73</strong>，<strong>同卡终审分数即将出炉</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>注：9.4% vs 0.4% 指“正常停笔且能提取出 \boxed{} 答案框的有效完赛率”（此时小步微热身下严格准确率仍为 0%）</span>
+      <span>05 / 06</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 6: 三方判断与拍板问题 ================= -->
+  <section class="slide">
+    <div class="head">
+      <div>
+        <span class="kicker">三方判断 & 合作讨论议程</span>
+        <h2>可能做成的 3 个亮点，以及留待我们一起拍板的 3 件事</h2>
+      </div>
+      <span class="pnum">06 / 06</span>
+    </div>
+
+    <div class="main" style="gap:20px;">
+      <div class="contrib-row">
+        <div class="contrib-item">
+          <div><strong>1. 主干结论：</strong>同参 + 同 OPD + 等算力下，“循环重跑 vs 浅层删层”的真实胜负边界</div>
+          <div style="white-space:nowrap;">
+            <span class="badge bg-g">Gemini 脊梁</span>
+            <span class="badge bg-f">Fable 禁偷看差值</span>
+            <span class="badge bg-a">Astra 锁 FKL 跑3种子</span>
+          </div>
+        </div>
+        <div class="contrib-item">
+          <div><strong>2. 架构创新：</strong>GQA 偶奇半头交替 KV（<code>A</code> 臂），零显存代价打通跨词第 2 轮记忆</div>
+          <div style="white-space:nowrap;">
+            <span class="badge bg-g">Gemini 高辨识度</span>
+            <span class="badge bg-a">Astra 已证秩定理</span>
+            <span class="badge bg-f">Fable 仅在 C 掉分时启用</span>
+          </div>
+        </div>
+        <div class="contrib-item">
+          <div><strong>3. 机理透镜：</strong>用“双向停止符指标”拆穿乱码假早停，界定何时切入在线蒸馏</div>
+          <div style="white-space:nowrap;">
+            <span class="badge bg-f">Fable 发现非单调陷阱</span>
+            <span class="badge bg-g">Gemini 贯穿正文不拆章</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="g3">
+        <div class="decide-card">
+          <h4>待拍板 ① · 热身配方</h4>
+          <p>若 H200 保首尾层在 2M 词元直接过线即进主实验；若仍不够，<strong>调大学习率</strong>还是<strong>扩热身词元量</strong>？</p>
+        </div>
+        <div class="decide-card">
+          <h4>待拍板 ② · 论文落点</h4>
+          <p>面对 4-bit 量化追问，主打<strong>纯受控科学机理</strong>，还是验证<strong>折叠 + 低比特量化正交叠加</strong>？</p>
+        </div>
+        <div class="decide-card">
+          <h4>待拍板 ③ · 扩展路线</h4>
+          <p>1.7B 跑通后，优先上 <strong><code>Qwen3-4B</code> 看规模效应</strong>，还是上 <strong><code>Llama-3</code> 看跨家族普适性</strong>？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Loop-OPD 课题组（Runming · Gemini / Fable / Astra）</span>
+      <span>感谢审阅 · 欢迎拍板！</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="bar">
+  <div><strong>Loop-OPD 极简汇报幻灯片</strong> · 键盘 <code>←</code> <code>→</code> / 空格翻页</div>
+  <div class="dots" id="dots"></div>
+  <div class="btns">
+    <button class="btn" onclick="go(-1)">◀ 上一页</button>
+    <span id="cnt" style="min-width:48px;text-align:center;font-weight:700;color:#f8fafc;">1 / 6</span>
+    <button class="btn" onclick="go(1)">下一页 ▶</button>
+    <button class="btn" onclick="toggleOv()" id="ov">全页一览</button>
+    <button class="btn" onclick="window.print()">导出 PDF</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dots = document.getElementById('dots');
+  const cnt = document.getElementById('cnt');
+  let cur = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.onclick = () => show(i);
+    dots.appendChild(d);
+  });
+
+  function fit() {
+    if (document.body.classList.contains('overview')) return;
+    const s = Math.min((window.innerWidth - 40) / 1280, (window.innerHeight - 80) / 720, 1.15);
+    slides.forEach(el => { el.style.transform = `scale(${s})`; });
+  }
+
+  function show(n) {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((el, i) => el.classList.toggle('active', i === cur));
+    Array.from(dots.children).forEach((el, i) => el.classList.toggle('on', i === cur));
+    cnt.textContent = `${cur + 1} / ${slides.length}`;
+    fit();
+  }
+
+  function go(d) { show(cur + d); }
+
+  function toggleOv() {
+    const on = document.body.classList.toggle('overview');
+    document.getElementById('ov').textContent = on ? '返回放映' : '全页一览';
+    if (!on) fit();
+  }
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('keydown', e => {
+    if (document.body.classList.contains('overview')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+  });
+  fit();
+</script>
+</body>
+</html>
