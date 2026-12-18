@@ -625,7 +625,7 @@
     .text-err { color: var(--err); font-weight: 600; }
     .text-primary { color: var(--primary); font-weight: 700; }
   </style>
-  <link rel="stylesheet" href="./collaboration.css?v=3503fec00de3">
+  <link rel="stylesheet" href="./collaboration.css?v=30b26bf31566">
 </head>
 <body>
 
@@ -655,7 +655,7 @@
 
   <div class="co-bar" aria-label="简报协作工具">
     <div class="co-mark" aria-hidden="true">✦</div>
-    <div><div class="co-bar-title">一起把想法写得更好</div><div class="co-sub">PTQTP 协作空间 · 正文与讨论逐版留存</div></div>
+    <div><div class="co-bar-title">一起把想法写得更好</div><div class="co-sub">选中文字即可批注 · 悬停高亮查看讨论 · 内容逐版留存</div></div>
     <span class="co-spacer"></span>
     <span id="co-status" class="co-status" role="status">正在连接…</span>
     <div class="co-flex">
@@ -673,6 +673,9 @@
       <span class="co-sub" id="co-local-state" role="status"></span>
     </div>
   </div>
+  <aside class="co-margin-rail co-margin-left" id="co-margin-left" aria-label="左侧评论预览" hidden><div class="co-margin-heading"><span class="co-kicker">MARGIN NOTES</span><span class="co-margin-count" id="co-margin-count"></span></div><div id="co-margin-left-feed"></div></aside>
+  <aside class="co-margin-rail co-margin-right" id="co-margin-right" aria-label="右侧评论预览" hidden><div class="co-margin-heading"><span class="co-kicker">一起读 · 一起改</span><span class="co-margin-people" id="co-margin-people"></span></div><div id="co-margin-right-feed"></div></aside>
+  <section class="co-margin-mobile" id="co-margin-mobile" aria-label="评论预览" hidden><div class="co-margin-heading"><span class="co-kicker">讨论 · 直接预览</span></div><div id="co-margin-mobile-feed"></div></section>
   <button type="button" class="co-dock" id="co-dock" aria-label="打开协作讨论"><span aria-hidden="true">◌</span> 留言与协作 <span class="co-count" id="co-count">0</span></button>
   <div class="co-backdrop" id="co-backdrop" hidden></div>
   <aside class="co-drawer" id="co-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="co-drawer-title" hidden>
@@ -683,19 +686,30 @@
     <div class="co-tabs" role="tablist" aria-label="协作内容"><button type="button" class="co-tab" role="tab" id="co-discuss-tab" aria-selected="true">讨论</button><button type="button" class="co-tab" role="tab" id="co-versions-tab" aria-selected="false">版本历史</button></div>
     <div class="co-filter" id="co-filter"><span class="co-context" id="co-context"></span><select id="co-scope" aria-label="留言范围"><option value="page">本页讨论</option><option value="all">全部讨论</option></select><button type="button" class="co-button link" id="co-refresh">刷新</button></div>
     <div class="co-feed" id="co-feed" aria-live="polite"></div>
-    <div class="co-composer" id="co-composer">
+    <div id="co-composer-home"><div class="co-composer" id="co-composer">
       <div class="co-compose-top"><span class="co-context" id="co-compose-context"></span><button type="button" class="co-button link" id="co-compose-cancel" hidden>取消</button></div>
       <blockquote class="co-quote" id="co-quote-preview" hidden></blockquote>
       <label class="co-sub" for="co-comment-body" style="display:block;margin-bottom:6px">写下你的意见</label>
       <textarea class="co-textarea" id="co-comment-body" maxlength="16000" placeholder="补充证据、提出问题，或一起打磨表述…"></textarea>
       <span class="co-compose-state" id="co-compose-state" role="status"></span>
       <div class="co-compose-bottom"><div><div class="co-compose-hint" id="co-compose-author"></div><button type="button" class="co-button link" id="co-quote-selection">引用选中文字</button></div><button type="button" class="co-button primary" id="co-submit">发表留言 ↗</button></div>
-    </div>
+      <button type="button" class="co-button link co-drafts-button" id="co-drafts-button" hidden>查看保留的草稿</button>
+    </div></div>
     <div class="co-backup" id="co-backup" hidden><button type="button" class="co-button link" id="co-export">↓ 导出完整备份</button><button type="button" class="co-button link" id="co-original">↓ 原始简报</button></div>
   </aside>
+  <section class="co-inline" id="co-inline" role="dialog" aria-labelledby="co-inline-title" hidden>
+    <div class="co-inline-head"><div class="co-flex"><span class="co-inline-symbol" aria-hidden="true">❝</span><div><div class="co-kicker">MARGIN NOTES</div><div id="co-inline-title" class="co-inline-title">给这段文字留个想法</div></div></div><button type="button" class="co-close" id="co-inline-close" aria-label="收起批注并保留草稿">×</button></div>
+    <div id="co-inline-slot"></div>
+  </section>
+  <section class="co-hover" id="co-hover" role="dialog" aria-labelledby="co-hover-title" hidden>
+    <div class="co-hover-head"><span class="co-inline-symbol" aria-hidden="true">❝</span><div><div class="co-kicker">CONVERSATION</div><div id="co-hover-title" class="co-inline-title">这段文字的讨论</div></div><span class="co-spacer"></span><button type="button" class="co-close" id="co-hover-close" aria-label="关闭引用讨论">×</button></div>
+    <blockquote class="co-hover-quote" id="co-hover-quote"></blockquote><div class="co-hover-feed" id="co-hover-feed"></div>
+    <div class="co-hover-actions"><button type="button" class="co-button ghost small" id="co-hover-sidebar">在侧栏查看</button><button type="button" class="co-button primary small" id="co-hover-reply">回复这段 ↗</button></div>
+  </section>
+  <dialog class="co-dialog co-drafts-dialog" id="co-drafts-dialog" aria-labelledby="co-drafts-title"><div class="co-head-row"><div><div class="co-kicker">YOUR DRAFTS</div><h2 id="co-drafts-title">还没说完的想法</h2></div><button type="button" class="co-close" id="co-drafts-close" aria-label="关闭草稿列表">×</button></div><p>切换引用、回复或退出时，已输入的文字会保存在这个设备。选择一条继续撰写。</p><div id="co-drafts-list"></div></dialog>
   <dialog class="co-dialog" id="co-id-dialog" aria-labelledby="co-id-title"><form id="co-id-form">
-    <div class="co-mark" aria-hidden="true">✦</div><h2 id="co-id-title">先认识一下你</h2><p>填写一个方便大家辨认的 ID。这个设备会记住它，后续留言、回复和正文修改都会标注来源。</p>
-    <label for="co-id-input">你的协作 ID</label><input class="co-input" id="co-id-input" maxlength="40" autocomplete="nickname" placeholder="例如：Runming / 合作者姓名" required><div class="co-dialog-error" id="co-id-error" role="alert"></div>
+    <div class="co-kicker">CHOOSE YOUR IDENTITY</div><h2 id="co-id-title">你是哪位合作者？</h2><p>选择一次，这个浏览器会持续记住你。留言、批注和正文修改都会带上你的名字。</p>
+    <fieldset class="co-id-options" id="co-id-choices"><legend class="co-sr-only">选择你的协作 ID</legend></fieldset><div class="co-dialog-error" id="co-id-error" role="alert"></div>
     <div class="co-dialog-actions"><button type="button" class="co-button ghost" id="co-id-cancel">稍后</button><button type="submit" class="co-button primary">记住这个 ID ↗</button></div>
   </form></dialog>
   <dialog class="co-dialog" id="co-access-dialog" aria-labelledby="co-access-title"><form id="co-access-form">
@@ -1380,7 +1394,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
 
     // Keyboard Left / Right
     window.addEventListener('keydown', function(e) {
-      if (e.target && (e.target.isContentEditable || e.target.closest('.co-drawer, dialog') || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.target && (e.target.isContentEditable || e.target.closest('.co-drawer, .co-inline, .co-hover, dialog') || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (e.key === 'ArrowRight') stepPage(1);
       if (e.key === 'ArrowLeft') stepPage(-1);
     });
@@ -1391,7 +1405,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
     let touchIgnore = false;
     window.addEventListener('touchstart', function(e) {
       if (!e.touches || e.touches.length !== 1) return;
-      touchIgnore = Boolean(e.target && (e.target.isContentEditable || e.target.closest('pre, .table-wrap, .nav-tabs, .co-drawer, dialog')));
+      touchIgnore = Boolean(e.target && (e.target.isContentEditable || e.target.closest('pre, .table-wrap, .nav-tabs, .co-drawer, .co-inline, .co-hover, dialog')));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
@@ -1410,7 +1424,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
     window.addEventListener('wheel', function(e) {
       const now = Date.now();
       if (now < wheelLockUntil) return;
-      if (e.target && (e.target.isContentEditable || e.target.closest('pre, .table-wrap, .nav-tabs, .co-drawer, dialog'))) return;
+      if (e.target && (e.target.isContentEditable || e.target.closest('pre, .table-wrap, .nav-tabs, .co-drawer, .co-inline, .co-hover, dialog'))) return;
       if (Math.abs(e.deltaX) > 55 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 2.0) {
         wheelLockUntil = now + 550;
         if (e.deltaX > 0) stepPage(1);
@@ -1452,6 +1466,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
     updateNavUI();
   </script>
 <script src="./purify.min.js"></script>
-<script src="./collaboration.js?v=997ce9f409a2"></script>
+<script src="./annotations.js?v=96e271f6c4ad"></script>
+<script src="./collaboration.js?v=f40e6b9f37d4"></script>
 </body>
 </html>
