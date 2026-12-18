@@ -2,6 +2,8 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow,noarchive,noimageindex" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PTQTP 共一推进简报 · 1 个 DAC 防御 + 2 篇新论文思想 (2026-12-18)</title>
   <style>
@@ -623,8 +625,7 @@
     .text-err { color: var(--err); font-weight: 600; }
     .text-primary { color: var(--primary); font-weight: 700; }
   </style>
-<meta name="robots" content="noindex,nofollow,noarchive,noimageindex" />
-<meta name="referrer" content="no-referrer" />
+  <link rel="stylesheet" href="./collaboration.css?v=3503fec00de3">
 </head>
 <body>
 
@@ -652,6 +653,59 @@
     </div>
   </header>
 
+  <div class="co-bar" aria-label="简报协作工具">
+    <div class="co-mark" aria-hidden="true">✦</div>
+    <div><div class="co-bar-title">一起把想法写得更好</div><div class="co-sub">PTQTP 协作空间 · 正文与讨论逐版留存</div></div>
+    <span class="co-spacer"></span>
+    <span id="co-status" class="co-status" role="status">正在连接…</span>
+    <div class="co-flex">
+      <button type="button" class="co-button" id="co-connect">进入协作</button>
+      <button type="button" class="co-button" id="co-edit" hidden>✎ 直接编辑本页</button>
+      <button type="button" class="co-button" id="co-history">版本历史</button>
+      <button type="button" class="co-button primary" id="co-open">留言与协作 ↗</button>
+      <button type="button" class="co-button ghost small" id="co-invite" title="复制带访问权限的邀请链接" hidden>邀请</button>
+    </div>
+    <button type="button" class="co-button small co-recovered" id="co-recover" hidden>恢复本机未提交草稿</button>
+    <div class="co-edit-tools" id="co-edit-tools" hidden>
+      <input class="co-input co-note" id="co-note" maxlength="300" aria-label="本次修改说明" placeholder="本次改了什么？（选填）">
+      <button type="button" class="co-button" id="co-cancel-edit">退出编辑</button>
+      <button type="button" class="co-button primary" id="co-save">保存版本 ↗</button>
+      <span class="co-sub" id="co-local-state" role="status"></span>
+    </div>
+  </div>
+  <button type="button" class="co-dock" id="co-dock" aria-label="打开协作讨论"><span aria-hidden="true">◌</span> 留言与协作 <span class="co-count" id="co-count">0</span></button>
+  <div class="co-backdrop" id="co-backdrop" hidden></div>
+  <aside class="co-drawer" id="co-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="co-drawer-title" hidden>
+    <div class="co-drawer-head">
+      <div class="co-head-row"><div><div class="co-kicker">PTQTP · COLLABORATION</div><h2 class="co-drawer-title" id="co-drawer-title">让讨论留下足迹<span style="color:var(--co-accent)">.</span></h2><div class="co-sub">每一个想法、每一次修改，都有来处。</div></div><button type="button" class="co-close" id="co-close" aria-label="关闭协作侧栏">×</button></div>
+      <div class="co-profile"><span id="co-profile-avatar"></span><div><div class="co-profile-name" id="co-author-name"></div><div class="co-profile-info" id="co-author-info"></div></div><span class="co-spacer"></span><button type="button" class="co-button link" id="co-change-id">设置 ID</button></div>
+    </div>
+    <div class="co-tabs" role="tablist" aria-label="协作内容"><button type="button" class="co-tab" role="tab" id="co-discuss-tab" aria-selected="true">讨论</button><button type="button" class="co-tab" role="tab" id="co-versions-tab" aria-selected="false">版本历史</button></div>
+    <div class="co-filter" id="co-filter"><span class="co-context" id="co-context"></span><select id="co-scope" aria-label="留言范围"><option value="page">本页讨论</option><option value="all">全部讨论</option></select><button type="button" class="co-button link" id="co-refresh">刷新</button></div>
+    <div class="co-feed" id="co-feed" aria-live="polite"></div>
+    <div class="co-composer" id="co-composer">
+      <div class="co-compose-top"><span class="co-context" id="co-compose-context"></span><button type="button" class="co-button link" id="co-compose-cancel" hidden>取消</button></div>
+      <blockquote class="co-quote" id="co-quote-preview" hidden></blockquote>
+      <label class="co-sub" for="co-comment-body" style="display:block;margin-bottom:6px">写下你的意见</label>
+      <textarea class="co-textarea" id="co-comment-body" maxlength="16000" placeholder="补充证据、提出问题，或一起打磨表述…"></textarea>
+      <span class="co-compose-state" id="co-compose-state" role="status"></span>
+      <div class="co-compose-bottom"><div><div class="co-compose-hint" id="co-compose-author"></div><button type="button" class="co-button link" id="co-quote-selection">引用选中文字</button></div><button type="button" class="co-button primary" id="co-submit">发表留言 ↗</button></div>
+    </div>
+    <div class="co-backup" id="co-backup" hidden><button type="button" class="co-button link" id="co-export">↓ 导出完整备份</button><button type="button" class="co-button link" id="co-original">↓ 原始简报</button></div>
+  </aside>
+  <dialog class="co-dialog" id="co-id-dialog" aria-labelledby="co-id-title"><form id="co-id-form">
+    <div class="co-mark" aria-hidden="true">✦</div><h2 id="co-id-title">先认识一下你</h2><p>填写一个方便大家辨认的 ID。这个设备会记住它，后续留言、回复和正文修改都会标注来源。</p>
+    <label for="co-id-input">你的协作 ID</label><input class="co-input" id="co-id-input" maxlength="40" autocomplete="nickname" placeholder="例如：Runming / 合作者姓名" required><div class="co-dialog-error" id="co-id-error" role="alert"></div>
+    <div class="co-dialog-actions"><button type="button" class="co-button ghost" id="co-id-cancel">稍后</button><button type="submit" class="co-button primary">记住这个 ID ↗</button></div>
+  </form></dialog>
+  <dialog class="co-dialog" id="co-access-dialog" aria-labelledby="co-access-title"><form id="co-access-form">
+    <div class="co-kicker">PRIVATE COLLABORATION</div><h2 id="co-access-title">进入协作空间</h2><p>粘贴负责人发来的完整邀请链接或协作口令，即可查看讨论和直接编辑。邀请链接同时授予协作权限。</p>
+    <label for="co-access-input">协作邀请</label><input class="co-input" id="co-access-input" type="password" autocomplete="off" placeholder="邀请链接或协作口令" required>
+    <div class="co-dialog-actions"><button type="button" class="co-button ghost" id="co-access-cancel">先阅读</button><button type="submit" class="co-button primary">连接协作 ↗</button></div>
+  </form></dialog>
+  <dialog class="co-dialog" id="co-confirm-dialog" aria-labelledby="co-confirm-title"><form method="dialog"><div class="co-kicker">VERSION HISTORY</div><h2 id="co-confirm-title">恢复这个版本</h2><p id="co-confirm-text"></p><div class="co-dialog-actions"><button class="co-button" value="cancel">取消</button><button class="co-button primary" value="restore">恢复并保留全部历史</button></div></form></dialog>
+  <div class="co-toast" id="co-toast" role="status" hidden></div>
+
   <main class="container">
 
     <!-- ==================== PAGE 1: 大块总纲 HERO + 双醒目引导 BANNER + AGENT 原始数据框 ==================== -->
@@ -674,7 +728,7 @@
               <span>🛡️ 旧作守城 · 在审论文保卫</span>
               <span style="font-size:11px;opacity:0.8;">不改原公式</span>
             </div>
-            <div class="story-card card-defense" onclick="goToPage(1)">
+            <div class="story-card card-defense" data-action="page" data-page="1">
               <div>
                 <span class="pill-role pill-defense">DEFENSE · 原版 DAC Rebuttal</span>
                 <div class="story-title">工程补丁与真机核验，稳妥回应审稿人</div>
@@ -699,7 +753,7 @@
 
             <div class="new-cards-grid">
               <!-- 新作 A -> Page 3 -->
-              <div class="story-card card-new-a" onclick="goToPage(2)">
+              <div class="story-card card-new-a" data-action="page" data-page="2">
                 <div>
                   <span class="pill-role pill-new-a">🔥 全新论文 A · 推理可靠性主旗舰</span>
                   <div class="story-title">解决 3-bit 推理“算对草稿却发不出停止符”</div>
@@ -715,7 +769,7 @@
               </div>
 
               <!-- 新作 B -> Page 4 -->
-              <div class="story-card card-new-b" onclick="goToPage(3)">
+              <div class="story-card card-new-b" data-action="page" data-page="3">
                 <div>
                   <span class="pill-role pill-new-b">⚡ 全新论文 B · 有限精度码本突破</span>
                   <div class="story-title">近零高密 + 两端跨步的 BF16 可交换双三值</div>
@@ -736,7 +790,7 @@
 
         <!-- 首屏可见的下滑小引导箭头：一眼知道下面有一键复制给 AI Agent 的内容 -->
         <div class="scroll-cue-bar">
-          <button type="button" class="scroll-cue-btn" onclick="scrollToAgentBox()">
+          <button type="button" class="scroll-cue-btn" data-action="agent">
             <span class="arrow-bounce">↓</span>
             <span>页面下方附「设计差异 + 缩写词典 + 全量实验表」一键复制框（点击下滑复制给 Agent）</span>
             <span class="arrow-bounce">↓</span>
@@ -751,7 +805,7 @@
           <div style="font-weight:700;font-size:14px;color:var(--primary);">👉 阅读导览 ①：请两位共一向右翻面查看「1 个 DAC 防御 + 2 篇新论文思想」独立单页</div>
           <div style="font-size:12.5px;color:var(--muted);">支持触控板双指左右滑动、手机屏幕左右滑、键盘 <code class="inline">←</code> <code class="inline">→</code> 方向键或点击右侧按钮，每页均为极简独立的上下页。</div>
         </div>
-        <button class="btn-primary" onclick="goToPage(1)" style="padding:8px 16px;font-size:13px;">立即右滑开始阅读（第 2 / 4 页）→</button>
+        <button class="btn-primary" data-action="page" data-page="1" style="padding:8px 16px;font-size:13px;">立即右滑开始阅读（第 2 / 4 页）→</button>
       </div>
 
       <!-- 3. 醒目引导 Banner 二：给两位共一 AI Agent 的原始实验数据复制区 -->
@@ -760,7 +814,7 @@
           <div style="font-weight:700;font-size:14px;color:var(--emerald);">🤖 阅读导览 ②：AI Agent 独立评估直通区（一键复制完整设计差异、缩写词典与 25,000+ 轨迹原始数据）</div>
           <div style="font-size:12.5px;color:var(--muted);">下方代码框刻意隐去主观拔高结论，只保留四方设计差异、全部缩写释义与 5 张实测表，方便两位共一直接粘贴给各自的 Claude / ChatGPT / Codex 独立归纳评估。</div>
         </div>
-        <button class="btn-emerald" id="copy-btn" onclick="copyRawDossier()">📋 一键复制喂给两位的 AI Agent</button>
+        <button class="btn-emerald" id="copy-btn" data-action="copy">📋 一键复制喂给两位的 AI Agent</button>
       </div>
 
       <!-- 4. 最精简直接的原始实验代码框 -->
@@ -971,7 +1025,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
 
       <div class="flip-footer">
         <span style="font-size:12.5px;color:var(--muted);">页尾提示：双指左滑 / 按键盘 <code class="inline">→</code> 键进入第 2 页</span>
-        <button class="btn-primary" onclick="goToPage(1)">右滑翻页：防御篇（在审 DAC Rebuttal 全案）→</button>
+        <button class="btn-primary" data-action="page" data-page="1">右滑翻页：防御篇（在审 DAC Rebuttal 全案）→</button>
       </div>
     </section>
 
@@ -1021,8 +1075,8 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
       </div>
 
       <div class="flip-footer">
-        <button class="btn-ghost" onclick="goToPage(0)">← 左滑回第 1 页：总纲 &amp; Agent 数据框</button>
-        <button class="btn-primary" onclick="goToPage(2)">继续右滑：新论文一（3-bit 推理停止控制与零比特校准）→</button>
+        <button class="btn-ghost" data-action="page" data-page="0">← 左滑回第 1 页：总纲 &amp; Agent 数据框</button>
+        <button class="btn-primary" data-action="page" data-page="2">继续右滑：新论文一（3-bit 推理停止控制与零比特校准）→</button>
       </div>
     </section>
 
@@ -1128,8 +1182,8 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
       </div>
 
       <div class="flip-footer">
-        <button class="btn-ghost" onclick="goToPage(1)">← 左滑回第 2 页：在审 DAC 防御篇</button>
-        <button class="btn-primary" onclick="goToPage(3)">继续右滑：新论文二（非均匀双三值标尺与 BF16 可交换码本）→</button>
+        <button class="btn-ghost" data-action="page" data-page="1">← 左滑回第 2 页：在审 DAC 防御篇</button>
+        <button class="btn-primary" data-action="page" data-page="3">继续右滑：新论文二（非均匀双三值标尺与 BF16 可交换码本）→</button>
       </div>
     </section>
 
@@ -1278,8 +1332,8 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
       </div>
 
       <div class="flip-footer">
-        <button class="btn-ghost" onclick="goToPage(2)">← 左滑回第 3 页：新论文一（推理停止控制）</button>
-        <button class="btn-ghost" style="border-color:var(--primary);color:var(--primary);font-weight:700;" onclick="goToPage(0)">↺ 返回第 1 页（总纲 &amp; Agent 数据复制框）</button>
+        <button class="btn-ghost" data-action="page" data-page="2">← 左滑回第 3 页：新论文一（推理停止控制）</button>
+        <button class="btn-ghost" style="border-color:var(--primary);color:var(--primary);font-weight:700;" data-action="page" data-page="0">↺ 返回第 1 页（总纲 &amp; Agent 数据复制框）</button>
       </div>
     </section>
 
@@ -1326,7 +1380,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
 
     // Keyboard Left / Right
     window.addEventListener('keydown', function(e) {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.target && (e.target.isContentEditable || e.target.closest('.co-drawer, dialog') || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (e.key === 'ArrowRight') stepPage(1);
       if (e.key === 'ArrowLeft') stepPage(-1);
     });
@@ -1337,7 +1391,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
     let touchIgnore = false;
     window.addEventListener('touchstart', function(e) {
       if (!e.touches || e.touches.length !== 1) return;
-      touchIgnore = Boolean(e.target && e.target.closest('pre, .table-wrap, .nav-tabs'));
+      touchIgnore = Boolean(e.target && (e.target.isContentEditable || e.target.closest('pre, .table-wrap, .nav-tabs, .co-drawer, dialog')));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
@@ -1356,7 +1410,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
     window.addEventListener('wheel', function(e) {
       const now = Date.now();
       if (now < wheelLockUntil) return;
-      if (e.target && e.target.closest('pre, .table-wrap, .nav-tabs')) return;
+      if (e.target && (e.target.isContentEditable || e.target.closest('pre, .table-wrap, .nav-tabs, .co-drawer, dialog'))) return;
       if (Math.abs(e.deltaX) > 55 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 2.0) {
         wheelLockUntil = now + 550;
         if (e.deltaX > 0) stepPage(1);
@@ -1397,5 +1451,7 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
 
     updateNavUI();
   </script>
+<script src="./purify.min.js"></script>
+<script src="./collaboration.js?v=997ce9f409a2"></script>
 </body>
 </html>
