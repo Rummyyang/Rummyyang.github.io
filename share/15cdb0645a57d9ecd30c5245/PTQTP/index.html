@@ -625,7 +625,7 @@
     .text-err { color: var(--err); font-weight: 600; }
     .text-primary { color: var(--primary); font-weight: 700; }
   </style>
-  <link rel="stylesheet" href="./collaboration.css?v=30b26bf31566">
+  <link rel="stylesheet" href="./collaboration.css?v=88f1bc6bdcb7">
 </head>
 <body>
 
@@ -718,6 +718,7 @@
     <div class="co-dialog-actions"><button type="button" class="co-button ghost" id="co-access-cancel">先阅读</button><button type="submit" class="co-button primary">连接协作 ↗</button></div>
   </form></dialog>
   <dialog class="co-dialog" id="co-confirm-dialog" aria-labelledby="co-confirm-title"><form method="dialog"><div class="co-kicker">VERSION HISTORY</div><h2 id="co-confirm-title">恢复这个版本</h2><p id="co-confirm-text"></p><div class="co-dialog-actions"><button class="co-button" value="cancel">取消</button><button class="co-button primary" value="restore">恢复并保留全部历史</button></div></form></dialog>
+  <dialog class="co-dialog" id="co-copy-dialog" aria-labelledby="co-copy-title"><div class="co-kicker">COPY COMMENT</div><h2 id="co-copy-title">复制完整留言</h2><p>浏览器未能自动复制。下方内容已选中，可按 ⌘C / Ctrl+C，或长按复制。</p><textarea class="co-textarea co-copy-field" id="co-copy-field" aria-label="完整留言内容" readonly spellcheck="false"></textarea><div class="co-dialog-actions"><button type="button" class="co-button primary" id="co-copy-close">完成</button></div></dialog>
   <div class="co-toast" id="co-toast" role="status" hidden></div>
 
   <main class="container">
@@ -1467,6 +1468,6 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
   </script>
 <script src="./purify.min.js"></script>
 <script src="./annotations.js?v=96e271f6c4ad"></script>
-<script src="./collaboration.js?v=f40e6b9f37d4"></script>
+<script src="./collaboration.js?v=3c433f33afc1"></script>
 </body>
 </html>

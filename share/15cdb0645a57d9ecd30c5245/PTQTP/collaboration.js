@@ -21,6 +21,22 @@
   function el(tag, cls, text) { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; }
   function action(text, callback, cls = 'co-button link') { const b=el('button',cls,text);b.type='button';b.addEventListener('click',callback);return b; }
   function time(value) { return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value))+' 北京时间'; }
+  function commentText(comment){
+    const timestamp=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(comment.created));
+    const parent=S.data?.comments.find(c=>c.id===comment.parentId);
+    return ['PTQTP · 留言','作者：'+comment.author,'时间：'+timestamp+'（北京时间）','位置：第 '+(comment.page+1)+' 页 · '+LABELS[comment.page],...(parent?['回复：'+parent.author]:[]),...(comment.quote?['','引用原文：',comment.quote]:[]),'','留言正文：',comment.body].join('\n');
+  }
+  async function copyText(text,button){
+    const label=button.dataset.copyLabel||button.textContent;button.dataset.copyLabel=label;let copied=false;
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);copied=true;}}catch{}
+    if(!copied){
+      const field=document.createElement('textarea'),focused=document.activeElement;field.value=text;field.readOnly=true;field.style.cssText='position:fixed;left:-10000px;top:0;opacity:0';document.body.append(field);
+      try{field.focus({preventScroll:true});field.select();copied=document.execCommand('copy');}catch{}finally{field.remove();if(focused?.isConnected)focused.focus({preventScroll:true});}
+    }
+    if(copied){const feedback=uuid();button.textContent='已复制 ✓';button.dataset.copied='true';button.dataset.copyFeedback=feedback;toast('已复制完整留言，包含作者、时间和引用。');setTimeout(()=>{if(button.isConnected&&button.dataset.copyFeedback===feedback){button.textContent=button.dataset.copyLabel;delete button.dataset.copied;delete button.dataset.copyFeedback;}},2200);}
+    else{$('co-copy-field').value=text;$('co-copy-dialog').showModal();$('co-copy-field').focus();$('co-copy-field').select();}
+  }
+  function copyButton(comment){const button=action('复制',event=>{event.stopPropagation();copyText(commentText(comment),button);},'co-button link co-copy-button');button.title='复制完整留言，包含作者、时间和引用';button.setAttribute('aria-label','复制 '+comment.author+' 的留言');return button;}
   function avatar(name) {
     const n=el('span','co-avatar',[...name].slice(0,2).join('').toUpperCase());n.style.setProperty('--avatar-hue',String([...name].reduce((a,c)=>a+c.codePointAt(0),0)%360));
     const person=PEOPLE.find(p=>p.toLowerCase()===name.toLowerCase());if(!person)return n;
@@ -98,6 +114,7 @@
     if(comment.quote){const quote=el('blockquote','co-quote',comment.quote);card.append(quote);if(!reply)card.append(action(S.locations[comment.page]?.found.has(comment.id)?'↗ 定位原文':'原文已调整 · 引用仍保留',()=>locateComment(comment)));}card.append(el('div','co-body',comment.body));
     const actions=el('div','co-comment-actions');
     actions.append(action('回复',()=>beginReply(comment,false)));
+    actions.append(copyButton(comment));
     if(comment.mine)actions.append(action('编辑',()=>{stashDraft();S.commentEdit=comment;S.reply=null;S.pending=null;S.quote=comment.quote||'';S.anchor=comment.anchor||null;S.composePage=comment.page;$('co-comment-body').value=comment.body;updateComposer();$('co-comment-body').focus();}));
     if(comment.versions>1)actions.append(action(comment.versions+' 次修订',()=>showCommentHistory(comment)));
     card.append(actions);return card;
@@ -105,7 +122,7 @@
   async function showCommentHistory(comment) {
     S.panel='versions';$('co-discuss-tab').setAttribute('aria-selected','false');$('co-versions-tab').setAttribute('aria-selected','true');$('co-composer').hidden=true;$('co-filter').hidden=true;$('co-backup').hidden=false;
     const feed=$('co-feed');feed.replaceChildren(el('div','co-context','正在读取留言修订…'));
-    try{const data=await api('/history/comment/'+comment.id);feed.replaceChildren(action('← 返回讨论',()=>{S.panel='comments';renderPanel();}));for(const record of data.versions){const n=versionCard(record,false);n.append(el('div','co-version-content',record.body));feed.append(n);}}catch(error){feed.replaceChildren(empty('历史读取未完成',error.message));}
+    try{const data=await api('/history/comment/'+comment.id);feed.replaceChildren(action('← 返回讨论',()=>{S.panel='comments';renderPanel();}));for(const record of data.versions){const n=versionCard(record,false);n.append(el('div','co-version-content',record.body),copyButton(record));feed.append(n);}}catch(error){feed.replaceChildren(empty('历史读取未完成',error.message));}
   }
   let historyRequest=0;
   async function renderHistory() {
@@ -156,10 +173,12 @@
     updateRailTop();
   }
   function marginCard(comment){
-    const card=el('article','co-note-card'+(comment.parentId?' co-note-reply':''));card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','查看 '+comment.author+' 的评论');card.dataset.commentId=comment.id;
+    const card=el('article','co-note-card'+(comment.parentId?' co-note-reply':''));card.setAttribute('role','group');card.setAttribute('aria-label',comment.author+' 的留言预览');card.dataset.commentId=comment.id;
     const head=el('div','co-comment-head'),who=el('div');who.append(el('div','co-author',comment.author),el('div','co-time',new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(comment.created))));head.append(avatar(comment.author),who);card.append(head);
-    if(comment.quote)card.append(el('blockquote','co-note-quote',comment.quote));card.append(el('div','co-note-body',comment.body));const foot=el('div','co-note-foot');foot.append(el('span','','第 '+(comment.page+1)+' 页 · '+(comment.parentId?'回复':comment.quote?'选文批注':'留言')),el('span','','查看 ↗'));card.append(foot);
-    const open=()=>{const root=rootComment(comment);showHover([root.id],card.getBoundingClientRect(),true,card);};card.addEventListener('click',open);card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});return card;
+    const open=()=>{const root=rootComment(comment);showHover([root.id],card.getBoundingClientRect(),true,card);};
+    const view=action('查看 ↗',event=>{event.stopPropagation();open();},'co-button link co-note-open');view.setAttribute('aria-label','查看 '+comment.author+' 的评论');
+    if(comment.quote)card.append(el('blockquote','co-note-quote',comment.quote));card.append(el('div','co-note-body',comment.body));const foot=el('div','co-note-foot');foot.append(el('span','','第 '+(comment.page+1)+' 页 · '+(comment.parentId?'回复':comment.quote?'选文批注':'留言')),copyButton(comment),view);card.append(foot);
+    card.addEventListener('click',open);return card;
   }
   function updateRailTop(){const bottom=$('co-status').closest('.co-bar').getBoundingClientRect().bottom;document.documentElement.style.setProperty('--co-rail-top',Math.max(110,Math.min(285,bottom+18))+'px');}
   function positionPopup(node,rect){
@@ -186,7 +205,7 @@
     const roots=[...new Set(ids.filter(id=>id!=='draft'))].map(id=>S.data.comments.find(c=>c.id===id)).filter(Boolean);if(!roots.length)return;
     const rootIds=new Set(roots.map(c=>c.id)),comments=S.data.comments.filter(c=>rootIds.has(rootComment(c)?.id));S.hoverIds=[...rootIds];S.hoverPinned=pinned;S.hoverTarget=target;S.hoverRect=rect;
     $('co-hover-title').textContent=comments.length===1?'这段文字的批注':comments.length+' 条想法，围绕这段文字';$('co-hover-quote').textContent=[...new Set(roots.map(c=>c.quote).filter(Boolean))].join('\n');$('co-hover-quote').hidden=!$('co-hover-quote').textContent;
-    const feed=$('co-hover-feed');feed.replaceChildren();for(const comment of comments){const card=el('article','co-hover-comment'+(comment.parentId?' co-hover-reply':'')),head=el('div','co-comment-head'),who=el('div');who.append(el('div','co-author',comment.author),el('div','co-time','第 '+(comment.page+1)+' 页 · '+time(comment.created)));head.append(avatar(comment.author),who);card.append(head,el('div','co-body',comment.body));feed.append(card);}
+    const feed=$('co-hover-feed');feed.replaceChildren();for(const comment of comments){const card=el('article','co-hover-comment'+(comment.parentId?' co-hover-reply':'')),head=el('div','co-comment-head'),who=el('div');who.append(el('div','co-author',comment.author),el('div','co-time','第 '+(comment.page+1)+' 页 · '+time(comment.created)));head.append(avatar(comment.author),who);const actions=el('div','co-comment-actions');actions.append(copyButton(comment));card.append(head,el('div','co-body',comment.body),actions);feed.append(card);}
     document.querySelectorAll('.co-highlight-active,.co-note-active').forEach(n=>n.classList.remove('co-highlight-active','co-note-active'));for(const id of rootIds)marksFor(id).forEach(mark=>mark.classList.add('co-highlight-active'));document.querySelectorAll('.co-note-card').forEach(card=>{if(comments.some(c=>c.id===card.dataset.commentId))card.classList.add('co-note-active');});
     $('co-hover').hidden=false;positionPopup($('co-hover'),rect);
   }
@@ -282,6 +301,7 @@
   function bind() {
     $('co-dock').addEventListener('click',()=>showPanel());$('co-open').addEventListener('click',()=>showPanel());$('co-close').addEventListener('click',hidePanel);$('co-backdrop').addEventListener('click',hidePanel);
     $('co-discuss-tab').addEventListener('click',()=>{S.panel='comments';renderPanel();});$('co-versions-tab').addEventListener('click',()=>{S.panel='versions';renderPanel();});$('co-history').addEventListener('click',()=>showPanel('versions'));$('co-scope').addEventListener('change',renderComments);
+    $('co-copy-close').addEventListener('click',()=>$('co-copy-dialog').close());
     $('co-connect').addEventListener('click',()=>$('co-access-dialog').showModal());$('co-access-form').addEventListener('submit',async event=>{event.preventDefault();let value=$('co-access-input').value.trim();try{if(value.includes('#'))value=new URLSearchParams(new URL(value).hash.slice(1)).get('collab')||'';}catch{}S.key=value;try{sessionStorage.setItem(NS+'key',value);}catch{}$('co-access-dialog').close();await refresh();});
     $('co-access-cancel').addEventListener('click',()=>$('co-access-dialog').close());
     $('co-id-form').addEventListener('submit',event=>{event.preventDefault();const name=$('co-id-choices').querySelector('input:checked')?.value;if(!PEOPLE.includes(name)){$('co-id-error').textContent='请选择 Rummy、Nicy 或 River。';return;}S.author=name;write('author',name);profile();updateComposer();$('co-id-dialog').close();S.identityResolve?.(true);S.identityResolve=null;});
