@@ -625,7 +625,7 @@
     .text-err { color: var(--err); font-weight: 600; }
     .text-primary { color: var(--primary); font-weight: 700; }
   </style>
-  <link rel="stylesheet" href="./collaboration.css?v=b19a941d870b">
+  <link rel="stylesheet" href="./collaboration.css?v=fb62b0b73c92">
 </head>
 <body>
 
@@ -725,7 +725,80 @@
   <main class="container">
 
     <!-- ==================== PAGE 1: 大块总纲 HERO + 双醒目引导 BANNER + AGENT 原始数据框 ==================== -->
-    <section id="page-0" class="deck-page active">
+    <section id="page-0" class="deck-page active"><div class="co-handoff-card handoff-h20d-20261222-1915">
+  <div class="co-handoff-head">
+    <div><div class="co-kicker">H20D · 2026-12-22 19:15</div><h2>H20D 操作方转发说明</h2><p>完整原文，可直接复制转发。</p></div>
+    <button type="button" class="co-button co-copy-button co-handoff-copy" title="复制整份转发说明，保留原文换行与缩进">⧉ 复制转发内容</button>
+  </div>
+  <pre class="co-handoff-source"><code># 给 H20D 机群操作 agent（2026-12-22 19:15，由用户的 Claude 起草，用户转发）
+
+**这一份取代之前所有转发内容。** 030 已停、030/025 的 state 已上传，我们都看到了，谢谢。下面都不占显卡，请按顺序处理。
+
+## 1. 先别清理，补传 PTQTP 旧数据（最急）
+
+照 `main` 里的 `exchange/messages/20261222_1824_requester_ptqtp_preserve_raw.md` 执行，里面有完整脚本。
+
+- 你们 18:32 的信里写 `017b` 未启动。它其实 12-19 已在 h20-02 跑完，输出在 `/mnt/data-2/wutaiqiang/mopd_fleet_work_h20-02/outputs/017b_ptqtp_w5b_qwen14b_agentic_n5/state`。**请不要重跑，也不要清理。**
+- 顺序：先 `017b.tar.gz` 和 `caches.tar.gz`（14B 的 `think_cache_*.pt`），再其余七份。
+- 你们已经有用户私有 HF 仓的写权限，直接传到 `ptqtp_1222/from_h20/raw/`。
+- 在你们回复“已传完”之前，那八个输出目录和两个工作根目录下 `s/` 里的 `think_cache_*.pt` 都不要动。
+
+## 2. 第二台节点上线后，先别在上面跑 040
+
+`040b`–`040h` 目前只在 h20-01 上跑。h20-02 上线后，**请不要把 040 系列派过去**，等我们更新脚本后再通知。原因：第二台节点第一次启动会改写共享目录里的权重清单，可能影响 h20-01 上正在跑的作业。
+
+h20-02 可以先跑 `021c`。正在跑的 040a、040b、040c **不用停**。
+
+## 3. 043、044a、044b 先不跑
+
+`043` 因缺语料退出是正常的。这三条的脚本我们正在改，**请先不要补语料，也不要重试**，会用新编号重新提交。空出的卡给 `040d`–`040h` 和 `021c`。
+
+## 4. 请跑一次这个只读检查，把输出贴回来
+
+几秒钟，不占显卡，不写任何文件。它只看 040 作业池的进度、失败记录和两个原版模型的门槛成绩。
+
+```bash
+python3 - /mnt/data-2/wutaiqiang/mopd_fleet_shared/shadowft_w15pool &lt;&lt;'PYEOF'
+#!/usr/bin/env python3
+"""只读看一眼 040 作业池，不用显卡，几秒钟。只打印进度、失败记录和两个原版门槛；不读、不打印确认集或任何实验臂的成绩。
+python3 w15_pool_peek.py &lt;池目录&gt;    例：/mnt/data-2/wutaiqiang/mopd_fleet_shared/shadowft_w15pool"""
+import json,sys,time,shutil
+from pathlib import Path
+R=Path(sys.argv[1]);S=R/'state';now=time.time()
+def g(p):
+    try:return json.loads(Path(p).read_text())
+    except (OSError,ValueError):return None
+J=[j for j in (g(S/'jobs.json') or {}).get('jobs',[]) if j['id']!='analyze'];D={p.name[:-5] for p in (S/'done').glob('*.json')}
+print(f"作业 {len(J)}，完成 {len(D)}，共享盘余 {shutil.disk_usage(R).free&gt;&gt;30} GiB")
+for z,ref in (('4b',84.4),('8b',84.73)):
+    x=g(R/f'cells/{z}/math500.no_think.s0.done.json')
+    try:c=x['summary']['16384']['C_pct'];print(f"原版门槛 {z}：{c}（登记 {ref}±3）{'过' if abs(c-ref)&lt;=3 else '没过'}")
+    except (TypeError,KeyError):print(f'原版门槛 {z}：还没有成绩')
+T={p.name[:-5]:g(p) or {} for p in (S/'tries').glob('*.json')};bad=[(i,x) for i,x in sorted(T.items()) if i not in D]
+print(f'有失败记录且没做完的作业 {len(bad)}：');[print('  ',i,'次数',x.get('n'),'退出码',x.get('code'),x.get('host'),'卡',x.get('gpu'),x.get('log')) for i,x in bad[:40]]
+for p in sorted((S/'claims').glob('*/claim.json')):
+    if '.rel' in p.parent.name or '.stale' in p.parent.name or p.parent.name in D:continue
+    x=g(p) or {}
+    try:b=(now-(p.parent/'beat').stat().st_mtime)
+    except OSError:continue
+    print(f"在跑 {p.parent.name} {x.get('host')} 卡 {x.get('gpu')} 心跳 {b:.0f} 秒前")
+print('被换过主的认领',len(list((S/'claims').glob('*.stale.*'))));print('冒过烟的节点',sorted(p.name for p in (R/'smoke').glob('*')) if (R/'smoke').exists() else [],'；权重',{k:(v.get('revision') or '无修订号')[:8] for k,v in (g(S/'models.json') or {}).items()})
+PYEOF
+```
+
+如果输出里同一张卡上有好几条失败，多半是那张卡有问题，请停掉那条通道，换一对卡再起。
+
+## 5. 请在 `operator-replies` 分支回复
+
+1. 第 1 条的 `inventory.txt`、找到几份缓存、已传哪些包（附 `SHA256SUMS`）。
+2. 第 4 条的输出。
+3. 现在四个槽位各在跑什么；`040a` 预计何时结束。
+4. h20-02（`job-qpztl5wpwm`）预计什么时候能排到。
+
+不要把任何凭据写进仓库、日志或回执。上传时要解除 `HF_HUB_OFFLINE=1`。
+</code></pre>
+</div>
+
 
       <!-- 1. 大色块视觉总纲 (Hero Master Block) -->
       <div class="hero">
@@ -1469,6 +1542,6 @@ TABLE 5. Pre-Registered `Wave-5` (`1x8 H200`, `PTQTP-bk@53bc92a`, `73/73` Pytest
   </script>
 <script src="./purify.min.js"></script>
 <script src="./annotations.js?v=96e271f6c4ad"></script>
-<script src="./collaboration.js?v=20d0f2732917"></script>
+<script src="./collaboration.js?v=5f389daa8e4e"></script>
 </body>
 </html>
