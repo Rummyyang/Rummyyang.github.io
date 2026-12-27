@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow,noarchive,noimageindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTQTP 共一阅读简报 · 1 个 DAC 防御 + 2 篇新作 + 两次提问答卷与评论原话 (2026-12-27)</title>
+  <style>
+    :root {
+      --bg: #F8F7F3;
+      --card: #FFFFFF;
+      --subtle: #F1EFE8;
+      --hero-bg: linear-gradient(135deg, #0F172A 0%, #1B2A4A 56%, #1E3A5F 100%);
+      --fg: #141821;
+      --muted: #475467;
+      --border: #E3E0D6;
+      --border-strong: #C9C4B5;
+      --primary: #1D4ED8;
+      --primary-fg: #FFFFFF;
+      --primary-soft: #EFF4FF;
+      --emerald: #047857;
+      --emerald-bright: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #10B981;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #F59E0B;
+      --purple: #6D28D9;
+      --purple-soft: #F5F3FF;
+      --purple-border: #C4B5FD;
+      --err: #BE123C;
+      --err-soft: #FFF1F2;
+      --err-border: #FDA4AF;
+      --code-bg: #0B1120;
+      --code-fg: #E2E8F0;
+      --quote-bg: #FCFBF8;
+      --track-bg: #ECEAE2;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-serif: "New York", "Source Serif 4", Georgia, "Songti SC", serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      --bg: #0B0F17;
+      --card: #141B26;
+      --subtle: #1D2636;
+      --hero-bg: linear-gradient(135deg, #070B12 0%, #12203A 56%, #163052 100%);
+      --fg: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #263245;
+      --border-strong: #3B4B66;
+      --primary: #3B82F6;
+      --primary-fg: #FFFFFF;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #34D399;
+      --emerald-bright: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --emerald-border: #34D399;
+      --amber: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(251, 191, 36, 0.45);
+      --purple: #C4B5FD;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-border: rgba(196, 181, 253, 0.45);
+      --err: #FB7185;
+      --err-soft: rgba(244, 63, 94, 0.15);
+      --err-border: rgba(251, 113, 133, 0.45);
+      --code-bg: #070A10;
+      --code-fg: #E2E8F0;
+      --quote-bg: #101722;
+      --track-bg: #222D40;
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    button { font: inherit; cursor: pointer; }
+
+    /* Sticky Top Navigation (Zero Animation, Clean Self-Paced Switching) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topbar-row1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-top-copy {
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: 2px solid var(--emerald-border);
+      background: var(--emerald-bright);
+      color: #FFFFFF;
+    }
+    .btn-ghost {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+    }
+    .btn-ghost:disabled, .btn-primary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 2px 0;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tab-btn.tab-verbatim {
+      border-color: var(--purple-border);
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: var(--fg);
+      color: var(--card);
+      border-color: var(--fg);
+      font-weight: 700;
+    }
+
+    /* Main Container & Independent Pages (NO CSS animations/transitions) */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 18px 58px;
+    }
+    @media (min-width: 1400px) {
+      body.ref-open .container {
+        margin-left: max(18px, calc((100vw - 1140px - 246px) / 2));
+        margin-right: 256px;
+      }
+    }
+    .deck-page { display: none; }
+    .deck-page.active { display: block; }
+
+    /* ==================== OUR METHOD HIGHLIGHT OUTER FRAME & 3-TIER PROGRESSION ==================== */
+    .ours-spotlight-frame {
+      margin-top: 10px;
+      border: 2.5px solid var(--emerald-bright);
+      border-radius: 13px;
+      background: var(--emerald-soft);
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.13);
+    }
+    .ours-frame-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .ours-star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-bright);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .ours-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .ours-tier-card {
+      background: var(--card);
+      border: 1.5px solid var(--emerald-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.4px;
+      line-height: 1.5;
+    }
+    .ours-tier-card.tier-top {
+      border: 2px solid var(--emerald-bright);
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.14);
+    }
+    .tier-step-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--subtle);
+      color: var(--fg);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 4px;
+    }
+    .tier-step-tag.best {
+      background: var(--emerald-bright);
+      color: #FFFFFF;
+      border-color: var(--emerald-bright);
+    }
+    .viz-ours-box {
+      border: 2px solid var(--emerald-bright);
+      background: var(--emerald-soft);
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin: 2px -11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .viz-ours-caption {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    tr.row-ours-framed td {
+      background: var(--emerald-soft);
+      border-top: 2px solid var(--emerald-bright);
+      border-bottom: 2px solid var(--emerald-bright);
+    }
+    tr.row-ours-framed td:first-child {
+      border-left: 4px solid var(--emerald-bright);
+    }
+
+    /* ==================== RIGHT-SIDE LIGHTWEIGHT ACADEMIC FLOATING CHEAT-SHEET ==================== */
+    .float-ref-wrap {
+      position: fixed;
+      right: 12px;
+      top: 106px;
+      z-index: 40;
+      width: 234px;
+      max-height: calc(100vh - 118px);
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      font-size: 11.4px;
+      line-height: 1.46;
+      color: var(--muted);
+    }
+    .float-ref-wrap.hidden-on-home {
+      display: none;
+    }
+    .float-ref-wrap.collapsed {
+      width: auto;
+      top: auto;
+      bottom: 16px;
+      right: 14px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .float-ref-head {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 11.6px;
+      color: var(--fg);
+    }
+    .float-ref-close {
+      padding: 0 6px;
+      font-size: 11px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+    }
+    .float-ref-body {
+      padding: 8px 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .float-color-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.1px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .dot-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .swatch.ours-framed {
+      background: #059669;
+      outline: 1.5px solid var(--emerald-border);
+      outline-offset: 1px;
+    }
+    .float-ours-mini {
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+      color: var(--fg);
+      font-size: 11.2px;
+    }
+    .float-base-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.1px;
+    }
+    .float-base-list code, .float-ours-mini code {
+      font-size: 10.8px;
+      color: var(--fg);
+    }
+    .float-open-pill {
+      display: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .float-ref-wrap.collapsed .float-ref-panel { display: none; }
+    .float-ref-wrap.collapsed .float-open-pill { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* ==================== PRIMER / CHEAT-SHEET BOX (Zero Jargon Entry) ==================== */
+    .primer-box {
+      background: var(--card);
+      border: 2px solid var(--emerald-border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .primer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .primer-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .primer-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+    .primer-step {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .primer-step-num {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--emerald-bright);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .primer-step h4 {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      color: var(--fg);
+    }
+    .primer-step p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 8px;
+    }
+    .code-pill-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12.3px;
+      line-height: 1.48;
+    }
+    .mini-legend-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald-bright);
+      border-radius: 11px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      font-size: 12.6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    /* ==================== INLINE HIGHLIGHT CHIPS & KPI STRIPS ==================== */
+    .hl-good {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      font-weight: 800;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .hl-bad {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--err-soft);
+      color: var(--err);
+      border: 1px solid var(--err-border);
+      font-weight: 800;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .hl-info {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-weight: 800;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .hl-warn {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      font-weight: 800;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .hl-mark {
+      background: var(--amber-soft);
+      color: var(--fg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Top-of-page 10-second KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+    .kpi-card.good { border-left-color: var(--emerald-bright); }
+    .kpi-card.warn { border-left-color: var(--amber-border); }
+    .kpi-card.bad  { border-left-color: var(--err); }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--fg);
+    }
+    .kpi-card.good .kpi-val { color: var(--emerald); }
+    .kpi-card.warn .kpi-val { color: var(--amber); }
+    .kpi-card.bad  .kpi-val { color: var(--err); }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Takeaway Banner (1-line anchor so readers skip prose) */
+    .takeaway-banner {
+      background: var(--primary-soft);
+      border: 1.5px solid rgba(59, 130, 246, 0.38);
+      border-radius: 11px;
+      padding: 10px 15px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .takeaway-banner.emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+    .takeaway-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .takeaway-banner.emerald .takeaway-tag {
+      background: var(--emerald-bright);
+    }
+
+    /* ==================== CLEAN STATIC HORIZONTAL BARS & STACKED BARS ==================== */
+    .viz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .viz-row {
+      display: grid;
+      grid-template-columns: 168px 1fr 124px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    @media (max-width: 640px) {
+      .viz-row { grid-template-columns: 128px 1fr 104px; gap: 6px; }
+    }
+    .viz-name {
+      font-weight: 700;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viz-track {
+      height: 15px;
+      border-radius: 5px;
+      background: var(--track-bg);
+      overflow: hidden;
+      display: flex;
+    }
+    .viz-fill { height: 100%; border-radius: 5px; }
+    .viz-fill.orig { background: #64748B; }
+    .viz-fill.bad  { background: #E11D48; }
+    .viz-fill.warn { background: #D97706; }
+    .viz-fill.info { background: #2563EB; }
+    .viz-fill.good { background: #059669; }
+    .viz-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+    }
+    /* Stacked P / U / F Strip */
+    .puf-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .puf-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* ==================== SUPER-PROMINENT AI AGENT COPY ZONE ==================== */
+    .agent-super-card {
+      border: 3px solid var(--emerald-border);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: 0 10px 28px rgba(5, 150, 105, 0.14);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .agent-super-head {
+      padding: 15px 20px;
+      background: var(--emerald-soft);
+      border-bottom: 2px solid var(--emerald-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .agent-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-bright);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .agent-super-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fg);
+      margin: 0 0 2px;
+    }
+    .agent-super-sub {
+      font-size: 12.8px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .agent-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-copy-giant {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: none;
+      background: var(--emerald-bright);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+    pre.raw-box {
+      margin: 0;
+      padding: 15px 18px;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 410px;
+      overflow-y: auto;
+      white-space: pre;
+    }
+
+    /* ==================== BIG HERO MASTER BLOCK (Page 1) ==================== */
+    .hero {
+      background: var(--hero-bg);
+      color: #F8FAFC;
+      border-radius: 18px;
+      padding: 20px 24px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #93C5FD;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2.5vw, 29px);
+      line-height: 1.28;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .hero-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #E2E8F0;
+    }
+    .hero-chip.hl {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(110, 231, 183, 0.6);
+      color: #A7F3D0;
+    }
+
+    .hero-tracks {
+      display: grid;
+      grid-template-columns: 1fr 2.05fr;
+      gap: 13px;
+      align-items: stretch;
+      margin-bottom: 13px;
+    }
+    @media (max-width: 900px) {
+      .hero-tracks { grid-template-columns: 1fr; }
+    }
+    .defense-zone {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1.5px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .zone-header-defense {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #CBD5E1;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .new-zone {
+      background: rgba(16, 185, 129, 0.12);
+      border: 2px solid rgba(110, 231, 183, 0.6);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .zone-header-new {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ECFDF5;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .spark-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #10B981;
+      color: #052E16;
+    }
+    .new-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 11px;
+      flex: 1;
+    }
+    .story-card {
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .story-card.card-defense {
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-top: 4px solid #94A3B8;
+    }
+    .story-card.card-new-a {
+      background: rgba(6, 78, 59, 0.48);
+      border: 1.5px solid rgba(52, 211, 153, 0.52);
+      border-top: 4px solid #34D399;
+    }
+    .story-card.card-new-b {
+      background: rgba(120, 53, 15, 0.42);
+      border: 1.5px solid rgba(251, 191, 36, 0.52);
+      border-top: 4px solid #FBBF24;
+    }
+
+    .qa-zone {
+      background: rgba(30, 58, 138, 0.36);
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 9px;
+    }
+    .qa-card {
+      border-radius: 11px;
+      padding: 11px 13px;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(147, 197, 253, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .qa-card.verbatim-card {
+      background: rgba(76, 29, 149, 0.42);
+      border: 1.5px solid rgba(196, 181, 253, 0.65);
+    }
+
+    .pill-role {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .pill-defense { background: rgba(148, 163, 184, 0.22); color: #E2E8F0; }
+    .pill-new-a { background: rgba(52, 211, 153, 0.24); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .pill-new-b { background: rgba(251, 191, 36, 0.24); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .story-title {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      line-height: 1.34;
+    }
+    .story-body {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #CBD5E1;
+      margin: 0;
+    }
+    .metric-highlight {
+      margin-top: 8px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.32);
+      color: #FFFFFF;
+    }
+    .story-go {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Content Pages Styling */
+    .page-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .page-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 1.28;
+      margin: 0;
+    }
+    .btn-crossref {
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1.5px solid var(--purple-border);
+      background: var(--purple-soft);
+      color: var(--purple);
+      white-space: nowrap;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 13px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 17px;
+      margin-bottom: 16px;
+    }
+    .grid-2 .card, .grid-3 .card { margin-bottom: 0; }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--fg);
+      margin: 4px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.6px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8.5px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--subtle);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.row-orig td { background: var(--subtle); }
+    tr.row-best td { background: var(--emerald-soft); }
+    tr.row-key  td { background: var(--primary-soft); }
+
+    /* Visual 9-Tick Ruler */
+    .ruler-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 10px;
+    }
+    .ruler-box.highlight {
+      border: 2px solid var(--primary);
+      background: var(--card);
+    }
+    .tick-track {
+      position: relative;
+      height: 44px;
+      margin: 8px 14px 4px;
+    }
+    .tick-axis {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 14px;
+      height: 2px;
+      background: var(--border-strong);
+    }
+    .tick {
+      position: absolute;
+      top: 6px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tick-bar {
+      width: 2px;
+      height: 16px;
+      background: var(--muted);
+      border-radius: 1px;
+    }
+    .tick.accent .tick-bar {
+      width: 3px;
+      height: 18px;
+      background: var(--primary);
+    }
+    .tick.zero .tick-bar {
+      width: 3px;
+      height: 18px;
+      background: var(--fg);
+    }
+    .tick-label {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tick.accent .tick-label { color: var(--primary); font-weight: 700; }
+    .tick.zero .tick-label { color: var(--fg); font-weight: 700; }
+
+    /* Verbatim Original Comments Page Styling */
+    .verbatim-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: var(--purple-soft);
+      border: 1.5px solid var(--purple-border);
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .verbatim-doc {
+      scroll-margin-top: 116px;
+      background: var(--quote-bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .verbatim-doc-head {
+      padding: 12px 18px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .verbatim-key-strip {
+      padding: 9px 18px;
+      background: var(--purple-soft);
+      border-bottom: 1px solid var(--purple-border);
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .verbatim-body {
+      padding: 16px 20px;
+      font-size: 13.6px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      font-family: var(--font-sans);
+      color: var(--fg);
+    }
+    .verbatim-md-wrap {
+      padding: 15px 20px;
+      font-size: 13.4px;
+      line-height: 1.66;
+    }
+    .verbatim-md-wrap h4 {
+      margin: 13px 0 5px;
+      font-size: 14px;
+      color: var(--fg);
+    }
+    .verbatim-md-wrap h4:first-child { margin-top: 0; }
+    .verbatim-md-wrap ul {
+      margin: 5px 0 9px 20px;
+      padding: 0;
+    }
+    .verbatim-md-wrap li { margin-bottom: 4px; }
+
+    .flip-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      margin-top: 18px;
+    }
+    code.inline {
+      background: var(--subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .text-success { color: var(--emerald); font-weight: 700; }
+    .text-err { color: var(--err); font-weight: 600; }
+    .text-primary { color: var(--primary); font-weight: 700; }
+    .text-amber { color: var(--amber); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation (Self-Paced Reading, Zero Animation) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row1">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>PTQTP 共一速览简报（视觉要点 + 同页原始数据表 · 2026-12-27）</span>
+          <span id="page-indicator" class="mono" style="font-size:12px;color:var(--muted);font-weight:500;">第 1 / 7 页</span>
+        </div>
+
+        <div class="ctrl-group">
+          <button class="btn-top-copy" id="top-copy-btn" onclick="copyRawDossier()" title="在任意页直接一键复制全量纯数据喂给 AI Agent">📋 一键复制纯数据给 AI Agent</button>
+          <button class="btn-ghost" id="btn-ref-top" onclick="toggleRefPanel()" title="显隐右侧方法与颜色悬浮对照框" style="display:none;">🧭 对照卡</button>
+          <button class="btn-ghost" onclick="toggleTheme()" title="切换深浅色">深/浅色</button>
+          <button class="btn-ghost" id="btn-prev" onclick="stepPage(-1)">← 上页</button>
+          <button class="btn-primary" id="btn-next" onclick="stepPage(1)">下页 →</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="页面切换标签">
+        <button class="tab-btn active" id="tab-0" onclick="goToPage(0)">1. 总览 &amp; 复制区</button>
+        <button class="tab-btn" id="tab-1" onclick="goToPage(1)">🛡️ 2. DAC 防御</button>
+        <button class="tab-btn" id="tab-2" onclick="goToPage(2)">🔥 3. 新作 A · 工具</button>
+        <button class="tab-btn" id="tab-3" onclick="goToPage(3)">⚡ 4. 新作 B · 码本</button>
+        <button class="tab-btn" id="tab-4" onclick="goToPage(4)">💬 5. 提问① · 停笔</button>
+        <button class="tab-btn" id="tab-5" onclick="goToPage(5)">🎯 6. 提问② · 首词元</button>
+        <button class="tab-btn tab-verbatim" id="tab-6" onclick="goToPage(6)">📜 7. 评论原话</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PAGE 1: 总纲 HERO + 4 KPI + 超显眼 AI AGENT 一键复制区 ==================== -->
+    <section id="page-0" class="deck-page active">
+
+      <div class="hero">
+        <div class="eyebrow">请两位共一自主翻阅 · 视觉要点先行 + 同页原始数据表对账（046b / 054a / 049a / 054b / 054d / 054e / 054f / 054g 全绿）</div>
+        <h1>1 个 DAC 在审防御 + 2 篇零重叠新作 + 两次共一追问全量实测答卷</h1>
+
+        <!-- 用高对比关键词胶囊替代长段落 -->
+        <div class="hero-chips">
+          <span class="hero-chip">🛡️ 在审 DAC：不动原公式 · 8B 峰值显存 15.16→5.44 GiB (−64%)</span>
+          <span class="hero-chip hl">🔥 新作 A（8 页定稿）：7.26G 14B 工具达 63.2%（胜 16.4G 16-bit 8B +6.6 pp / 净多解 59/900 次）</span>
+          <span class="hero-chip">⚡ 新作 B：重尾 9 刻度理论最优 MSE −17.05% · P-1553 搜索快 2.56×</span>
+          <span class="hero-chip">📜 第 7 页：完整保留两次评论原话一字不改</span>
+        </div>
+
+        <!-- 上排：左侧旧作守城 vs 右侧两篇新作 -->
+        <div class="hero-tracks">
+          <div class="defense-zone">
+            <div class="zone-header-defense">
+              <span>🛡️ 旧作守城 · 在审 DAC #3110</span>
+              <span style="font-size:11px;opacity:0.85;">不改公式 · 严隔离</span>
+            </div>
+            <div class="story-card card-defense" onclick="goToPage(1)">
+              <div>
+                <span class="pill-role pill-defense">DEFENSE · 原版 DAC Rebuttal</span>
+                <div class="story-title">真机打包 + 查表核实测</div>
+                <p class="story-body">修 GQA 广播、Base-243 压缩 5×、CUDA 查表核、K=1,2,3 帕累托。</p>
+                <div class="metric-highlight" style="color:#CBD5E1;">15.16→5.44 GiB · Top-1 98.6%</div>
+              </div>
+              <div class="story-go" style="color:#CBD5E1;">
+                <span>DAC 四项硬指标</span>
+                <span>第 2 页 →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="new-zone">
+            <div class="zone-header-new">
+              <span>🚀 全新开疆 · 两篇零重叠新论文（第三人称匿名引用 DAC 前作）</span>
+              <span class="spark-badge">NEW × 2</span>
+            </div>
+            <div class="new-cards-grid">
+              <div class="story-card card-new-a" onclick="goToPage(2)">
+                <div>
+                  <span class="pill-role pill-new-a">🔥 新作 A · 3-Bit 工具调用与推理修复</span>
+                  <div class="story-title">切开首词元与多轮漂移 · 零工具数据修复</div>
+                  <p class="story-body"><strong>核心方法 <code>PM</code> = 双三值骨架 + 自生成数学思考对话校准（0 工具数据）</strong>；拆清校准文本 (+8.7)、求解器 (+4.7) 与离线旋转，7.26G 整模胜 16-bit 8B +6.6。</p>
+                  <div class="metric-highlight" style="color:#6EE7B7;">14B PM-Q8emb (7.26G): 63.2% · 32B PM: 62.3%</div>
+                </div>
+                <div class="story-go" style="color:#A7F3D0;">
+                  <span>可视化阶梯 + 全尺度原始表</span>
+                  <span>第 3 页 →</span>
+                </div>
+              </div>
+
+              <div class="story-card card-new-b" onclick="goToPage(3)">
+                <div>
+                  <span class="pill-role pill-new-b">⚡ 新作 B · 非均匀码本与 BF16 无舍入代数</span>
+                  <div class="story-title">{0,±1,±2,±3,±5} 标尺 + P-1553 可交换子集</div>
+                  <p class="story-body">7 档近零高密 + ±5 外侧接长尾；1,553 对 BF16 精确无舍入刻度消除归约漂移。</p>
+                  <div class="metric-highlight" style="color:#FDE68A;">MSE −17.05% · 搜索快 2.56×</div>
+                </div>
+                <div class="story-go" style="color:#FDE68A;">
+                  <span>标尺可视化 + C4/体积原表</span>
+                  <span>第 4 页 →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下排：两次提问答卷 + 评论原话专页直达 -->
+        <div class="qa-zone">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:#DBEAFE;">
+            <span>💬 共一两次提问答卷 &amp; 评论原话核对（每页均为「上方可视化重点 + 下方同页原始表」）</span>
+          </div>
+          <div class="qa-grid">
+            <div class="qa-card" onclick="goToPage(4)">
+              <div style="font-size:12px;font-weight:800;color:#7DD3FC;">💬 提问 ① 答卷（12-18 方向 A）</div>
+              <div style="font-size:13.5px;font-weight:700;color:#FFFFFF;">关思考掉 12.6–15.5 · 81.4% 卡中段 · 催停 U↔F 零和</div>
+              <div class="mono" style="font-size:11.5px;color:#BAE6FD;">P/U/F 条形图 + 同页原表 → 第 5 页</div>
+            </div>
+
+            <div class="qa-card" onclick="goToPage(5)">
+              <div style="font-size:12px;font-weight:800;color:#A5B4FC;">🎯 提问 ② 答卷（12-22 开头词元 &amp; T1–T9）</div>
+              <div style="font-size:13.5px;font-weight:700;color:#FFFFFF;">补 2 词元并行 +31.1 / 多轮 +1.1 · 加权搜索 0% 错</div>
+              <div class="mono" style="font-size:11.5px;color:#C7D2FE;">双通道对比图 + 14B 全表 → 第 6 页</div>
+            </div>
+
+            <div class="qa-card verbatim-card" onclick="goToPage(6)">
+              <div style="font-size:12px;font-weight:800;color:#DDD6FE;">📜 合作者评论原话专页（一字不改）</div>
+              <div style="font-size:13.5px;font-weight:700;color:#FFFFFF;">《方向 A》全文 +《开头词元 / 意见 / 核对》原文</div>
+              <div class="mono" style="font-size:11.5px;color:#EDE9FE;">顶部重点索引 + 原文逐字核对 → 第 7 页</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 首页 10 秒代号速查条（防止共一看缩写一头雾水） -->
+      <div class="mini-legend-strip">
+        <strong style="color:var(--emerald);">🧭 10 秒读懂实验代号（内页右侧有轻便对照小卡；<code>W0 / W1</code> 为两份互不重叠校准文本抽样）：</strong>
+        <span><code class="inline">G42 / G42M</code> = 同码率 3.45-bit 均匀 <strong>G</strong>PTQ（<strong>W</strong>ikiText / <strong>M</strong>ix50）</span>
+        <span><code class="inline">PW</code> = 双三值 + 普通 <strong>W</strong>ikiText</span>
+        <span style="padding:2px 9px;border-radius:7px;border:2px solid var(--emerald-bright);background:var(--emerald-soft);font-weight:700;">
+          ★ 我们的方法（一主干 + 两独立分支）：主干 <span class="hl-good">PM</span> ➔ 分支 A <span class="hl-good">PM+</span> (≤3 层行择优) ｜ 分支 B <span class="hl-good">PM-Q8emb</span> (INT8 词表 7.26G)
+        </span>
+      </div>
+
+      <!-- 首页 4 个最核心数字速览卡 -->
+      <div class="kpi-grid">
+        <div class="kpi-card bad">
+          <div class="kpi-label">单轮 vs 多轮双通道分离 (14B)</div>
+          <div class="kpi-val">+31.1 vs +1.1 pp</div>
+          <div class="kpi-sub">提示补 <code>&lt;think&gt;\n</code> (<code>T4-0</code>) 救回并行，多轮几乎不动</div>
+        </div>
+        <div class="kpi-card good">
+          <div class="kpi-label">加权搜索 &amp; 双三值首词元错率</div>
+          <div class="kpi-val">37.0% → 0.00%</div>
+          <div class="kpi-sub"><code>054b</code> 实锤未加权裁剪致错；<code>G42-WS / PW</code> 全归零</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">14B 混合文本跨样本 &amp; 旋转对照</div>
+          <div class="kpi-val">W0 +8.7 / W1 +7.4 pp</div>
+          <div class="kpi-sub">均带前缀对照（无前缀 +9.7/+8.4）；离线旋转 QuaRot 亦达 40.4%</div>
+        </div>
+        <div class="kpi-card good">
+          <div class="kpi-label">7.26 GB INT8 词表整模 (14B)</div>
+          <div class="kpi-val">63.2% / 46.4%</div>
+          <div class="kpi-sub">胜 16.38 GB 16-bit 8B (+6.6 / +11.1 pp；8-bit 8B 待补测)</div>
+        </div>
+      </div>
+
+      <!-- 超显眼 AI Agent 一键复制直通区 -->
+      <div class="agent-super-card" id="agent-copy-zone">
+        <div class="agent-super-head">
+          <div>
+            <span class="agent-badge">🤖 AI AGENT 独立评估直通区 · 纯数据无主观结论</span>
+            <h2 class="agent-super-title">一键复制「设计差异 + 缩写词典 + 全部实测原始表」喂给两位的 Claude / ChatGPT / Codex</h2>
+            <p class="agent-super-sub">涵盖 DAC 防御、新作 A/B、两次提问全部实验及最新 <code>054f</code>（7.26 GB 整模与求解器解耦）原始数字，顶部绿色按钮在任意页均可随时复制。</p>
+          </div>
+          <div class="agent-btn-group">
+            <button class="btn-copy-giant" id="copy-btn" onclick="copyRawDossier()">📋 一键复制全部实验数据给 AI Agent</button>
+            <button class="btn-ghost" onclick="selectRawDossier()">全选框内文本</button>
+          </div>
+        </div>
+
+        <pre class="raw-box"><code id="raw-dossier"># PTQTP Co-First Authors Raw Experimental Dossier (Updated 2026-12-27 · Complete Through Wave 054f &amp; 054g 6/7 Arms)
+# Target Reader: Co-First Authors and their AI Agents (Claude / ChatGPT / Codex).
+# Editorial Principle: Pure formal definitions, architectural diffs, and audited paired measurements (Orig BF16 always Row 1).
+
+================================================================================
+SECTION 1. THREE-TRACK PORTFOLIO &amp; CORE DESIGN DIFFERENCES
+================================================================================
+[1A] Under-Review DAC Submission (`PTQTP-Orig`, Defense Only -- Equations Unchanged)
+  - Scope: Dual-trit weight decomposition `w_hat = s1*t1 + s2*t2` (`t1,t2 in {-1,0,+1}`) and multiplication-free LUT hardware kernel.
+  - Engineering Fixes Completed for Rebuttal:
+    (1) GQA KV-to-Query head broadcast calibration bug fixed without altering any equation in the paper.
+    (2) True `Base-243` byte packing (`5` trits -&gt; `1` byte since `3^5 = 243 &lt; 256`, `1.60` bits/trit; `3.45 bpw` across quantized linear layers), reducing 8B peak inference VRAM from `15.16 GiB` to `5.44 GiB` (`5x` vs prototype `uint8`) and 14B packed disk checkpoint to `8,810,508,592` bytes (`8.8105 GB`, `0` unpack mismatch, `max_abs_logit_diff = 0.0`).
+    (3) Custom 256-entry byte-lookup CUDA GEMV kernel (`base243_lut_gemv.cu`): `98.34%--98.63%` 32-step greedy top-1 agreement across `Llama-3.1-8B`, `Qwen3-4B`, and `Qwen3-8B`. (Honest boundary: measured batch-1 LUT generation on `Llama-3.1-8B` is `19%--27%` slower than 16-bit [`58.96 vs 73.09 tok/s` on RTX PRO 6000; `23.34 vs 32.03 tok/s` on A100], and double-blind isolation is strictly enforced so no ICML appendix speed numbers are duplicated in the DAC reply.)
+
+[1B] NEW PAPER A (ICML 2027 Flagship, 8-Page Main Text Ready, 0 Pending Slots):
+  - Working Title: "What Breaks Tool Use in Three-Bit Language Models, and What Partly Repairs It"
+  - Positioning: Cites PTQTP anonymously in third person as an existing 3.45-bit dual-trit representation; claims NO new weight format and NO inference speedup. Focuses strictly on:
+    (1) Separating single-turn opening `&lt;think&gt;` corruption (caused by unweighted clipping scale search in 3-bit GPTQ, fixed by a 2-token prompt prefix `&lt;think&gt;\n` or Hessian-weighted scale search) from genuine multi-turn state/action degradation (`-10.9` to `-13.8 pp` across `4B / 14B / 32B`).
+    (2) Dissecting long-chain math non-termination (`P + U + F = 100%`): proving `Qwen3-4B` single-pass compute drops `12.6--15.5 pp` when thinking is turned off, `81.4%` (`175/215`) of unclosed `4B` rollouts stall before first reaching the correct answer, and global stopping nudges (`o_proj` rescaling or Lotfi hesitation penalty) trade `U` 1-for-1 into `F` with zero net pass gain.
+    (3) Zero-tool-data repair &amp; exact `054f` attribution: calibrating on `Mix50` (`50%` WikiText + `50%` self-generated GSM8K `&lt;think&gt;` dialogues, `0` tool calls) contributes `+8.7 pp [+5.2, +12.1]` on 14B multi-turn (`+6.7 pp` inside default-clipping GPTQ alone); upgrading GPTQ to block feedback + Hessian-weighted scale search (`G42M-BS-WS`) changes multi-turn by `+4.7 pp [+0.2, +9.3]` (`p=0.065`) while losing `-8.0 pp [-13.8, -3.1]` (`p=0.005`) on no-tool irrelevance tasks, against which no overall ternary format advantage is detected (`+2.9 pp [-1.8, +7.6]`, `p=0.25`; `+13.6 pp [+3.7, +24.7]` on 14B `TradingBot`, absent at `32B` where `PM - G42` on `TradingBot` is `0.0 [-8.6, +8.6]`); quantizing embeddings/LM-head to per-channel INT8 (`PM-Q8emb`) shrinks whole 14B model to `7.26 GB` (`3.93 bpw`) at `63.2%` overall / `46.4%` multi-turn, solving `+6.6 pp [+3.6, +9.6]` more runs than `16.38 GB` 16-bit `Qwen3-8B` (`~8.2 GB` 8-bit 8B untested; note `10.23 GB W4-G64M` at `59.3%` uses 16-bit embeddings [`8.68 GB` projected with INT8 emb] and default clipping search, and with 16-bit embeddings on both sides `PM - W4-G64M` is `+1.8 [-1.1, +4.7]`, `p=0.25`, so no ternary-over-4-bit claim is made).
+    (4) Exposing and fixing the `BOS` calibration sink trap on BOS-prepended `R1-Distill-Llama-8B` (`165` BOS tokens = `0.063%` of calibration tokens dominate `99.7%` of Layer-1 `down_proj` Hessian energy, blowing up GPTQ-M C4 PPL `20.5 -&gt; 210.7`; masking BOS in Hessian accumulation restores `24.1`).
+
+[1C] NEW PAPER B (Zero-Overlap Codebook &amp; Finite-Precision Algebra Paper):
+  - Non-Uniform 9-Level Outer-Sum Geometry: `s1*{-1,0,+1} + s2*{-1,0,+1}` at illustrative ratio `s1:s2 = 2:3` (`r = 1.5`) yields `{-5,-3,-2,-1,0,+1,+2,+3,+5}` (`-16.37%` unit-variance Laplace MSE vs uniform 9-level `{-4..+4}`; free-optimal `r ~= 1.4624` achieves `-17.05%` MSE; deployed `P-1553` hardware FP16 ratio is `r = 1.51953125 ~= 1.52`), paired with a 4-plane lower-bound proposition.
+  - BF16 Exact-Commutative Sub-Codebook (`P-1553` vs `P-13838`): Out of `13,838` distinct FP16 outer-sum codebooks, restricts group scales to `1,553` BF16-commutative pairs where two-plane reconstruction matches direct BF16 rounding (`473` strictly plane-exact), accelerating group scale search by `1.59x--2.56x`.
+
+================================================================================
+SECTION 2. METHOD &amp; METRIC ABBREVIATION GLOSSARY
+================================================================================
+- `Orig_BF16` / `Orig`         : Unmodified 16-bit BF16 checkpoint (4B: `8.05 GB`; 8B: `16.38 GB`; 14B: `29.54 GB`; 32B: `65.52 GB`).
+- `GW` (`GPTQ-W_3.30`)         : 3-bit uniform affine GPTQ, `g=64`, unweighted clipping + column feedback, WikiText-2 `W0` (`3.30 bpw` linear; 14B `8.56 GB`, 32B `15.98 GB`).
+- `GM` (`GPTQ-M_3.30`)         : `GW` (`g=64`, `3.30 bpw`) calibrated on `Mix50 W0`.
+- `G42` (`GPTQ-W`)             : Equal-rate 3-bit uniform affine GPTQ, `g=42`, unweighted clipping + column feedback, WikiText-2 `W0` (`3.45 bpw` linear; 14B `8.81 GB`, 32B `16.59 GB`).
+- `G42-WS` (`GPTQ-W_search`)   : `G42` (`g=42`, `3.45 bpw`, WikiText-2 `W0`) + `33x8 = 264`-candidate Hessian-weighted scale/zero-point search (column feedback).
+- `G42_bs`                     : `G42` (`g=42`, `3.45 bpw`, WikiText-2 `W0`) + Block-Schur feedback (unweighted clipping).
+- `G42-BS-WS`                  : `G42` (`g=42`, `3.45 bpw`, WikiText-2 `W0`) + Block-Schur feedback + 264-candidate Hessian-weighted search.
+- `G42M` (`GPTQ-M`)            : `G42` (`g=42`, `3.45 bpw`) calibrated on `Mix50 W0` (`50%` WikiText-2 `W0` + `50%` self-generated GSM8K `&lt;think&gt;` dialogues `W0`; 88 sequences containing 88 `&lt;think&gt;`, 66 `&lt;/think&gt;` [67 in legacy count], 146 `&lt;|im_end|&gt;`, and `0` tool tags; `W0` and `W1` denote two disjoint calibration draws, distinct from decoding seeds `7101..7103`).
+- `G42M-BS-WS` (`GPTQ-M_block,search`): `G42M` (`g=42`, `3.45 bpw`, `Mix50 W0`) + Block-Schur feedback + 264-candidate Hessian-weighted search (`054f` exact solver-matched GPTQ control).
+- `PW` (`Ternary-W` / `P-1553`): Dual-trit (`w = s1*t1 + s2*t2`, `g=64`, `Base-243` + `P-1553` BF16-commutative scale search + Block-Schur feedback) calibrated on WikiText-2 `W0` (`3.45 bpw` linear; 14B `8.81 GB`, 32B `16.57 GB`).
+- `PM` (`Ternary-M`)           : `PW` (`3.45 bpw`) calibrated on `Mix50 W0` (`0` extra storage bits).
+- `PM+` (`Ternary-M+`)         : `PM` (`3.45 bpw`) + selective `gate_proj / up_proj` row replacement between mixed- and think-calibrated candidates in `&lt;= 3` MLP layers holding quantized `down_proj` fixed (`4B`: L6,16,35; `14B`: L0,6,38 [6 tensors diff out of 444]; `32B`: L0,6 [4/708]; `R1-8B`: L1 [2/292]; `0` extra bits -- corrected per co-author `核对.md`).
+- `PM-Q8emb` (`Ternary-M_int8-emb`): `14B PM` (`3.45 bpw` linear) + symmetric per-channel INT8 `embed_tokens` &amp; `lm_head` (`054f`, `7.26 GB` total, `3.93 bpw` whole model).
+- `W3-G21` (`GPTQ-W_3.90`)     : Fine-group 3-bit uniform GPTQ, `g=21`, WikiText-2 `W0` (`3.90 bpw` linear; 14B `9.56 GB`).
+- `W4-G64` / `W4-G64M`         : 4-bit uniform GPTQ, `g=64` (`4.31 bpw` linear; 14B `10.23 GB`), calibrated on WikiText-2 `W0` / `Mix50 W0` (`054b` / `054f`).
+- `T4-0` (`+prefix`)           : Appending `2` tokens (`&lt;think&gt;\n`) to the prompt suffix without modifying any model weights.
+- `P / U / F`                  : Pass (`P`) + Unclosed/Timeout (`U`) + Closed-Wrong (`F`) = `100%` (`16,384`-token budget, `T=0.6, top_p=0.95, top_k=20`).
+
+================================================================================
+SECTION 3. MASTER CROSS-SCALE TOOL-USE (BFCL-v3) &amp; MATH-500 TABLES
+================================================================================
+[3A] BFCL-v3 Tool-Use Table (300 Tasks: 75 Parallel, 75 Irrelevance/No-Tool, 150 Multi-Turn across 4 Sandboxes x 3 Seeds 7101..7103 = 900 Runs/Arm)
+Model     | Arm                 | Lin bpw | Whole GB | Solved/900 | All %  | Parallel | No-Tool | Multi-Turn | U_tot % | F_sch % | MATH-500 (MV / Str)
+----------|---------------------|---------|----------|------------|--------|----------|---------|------------|---------|---------|--------------------
+Qwen3-4B  | Orig_BF16           | 16.00   |  8.04    | 486        | 54.00% | 86.22%   | 74.67%  | 27.56%     |  1.11%  | 1.00%   | 93.42% / 85.43%
+Qwen3-4B  | GW (g=64)           |  3.30   |  2.28    | 380        | 42.22% | 74.67%   | 68.00%  | 13.11%     |  5.56%  | 7.44%   | 83.85% / 76.80%
+Qwen3-4B  | G42 (g=42)          |  3.45   |  2.35    | 403        | 44.78% | 72.44%   | 73.33%  | 16.67%     |  3.11%  | 3.89%   | 83.70% / 76.70%
+Qwen3-4B  | G42M [054g]         |  3.45   |  2.35    | 423        | 47.00% | 77.33%   | 69.78%  | 20.44%     |  2.00%  | 3.56%   | --
+Qwen3-4B  | PW                  |  3.45   |  2.35    | 424        | 47.11% | 79.56%   | 77.33%  | 15.78%     |  3.44%  | 5.11%   | 89.95% / 81.90%
+Qwen3-4B  | PM [054g]           |  3.45   |  2.35    | 432        | 48.00% | 80.44%   | 74.67%  | 18.44%     |  8.67%  | 1.67%   | 91.50% / 83.95%*
+Qwen3-4B  | PM+ (sep. draw)     |  3.45   |  2.35    | 444        | 49.33% | 82.22%   | 71.11%  | 22.00%     |  5.11%  | 3.11%   | 92.75% / 85.15%
+----------|---------------------|---------|----------|------------|--------|----------|---------|------------|---------|---------|--------------------
+Qwen3-14B | Orig_BF16           | 16.00   | 29.54    | 550        | 61.11% | 81.33%   | 78.67%  | 42.22%     |  0.56%  | 2.11%   | 95.20% / 86.78%
+Qwen3-14B | GW (g=64)           |  3.30   |  8.56    | 384        | 42.67% | 51.56%   | 74.67%  | 22.22%     | 15.78%  | 4.56%   | 91.70% / --
+Qwen3-14B | GW + T4-0           |  3.30   |  8.56    | 466        | 51.78% | 80.89%   | 78.22%  | 24.00%     |  1.56%  | 4.56%   | --
+Qwen3-14B | G42 (g=42)          |  3.45   |  8.81    | 408        | 45.33% | 48.00%   | 76.44%  | 28.44%     | 11.67%  | 4.33%   | 93.25% / 85.30%
+Qwen3-14B | G42 + T4-0          |  3.45   |  8.81    | 480        | 53.33% | 79.11%   | 75.11%  | 29.56%     |  2.78%  | 4.89%   | --
+Qwen3-14B | AWQ-G42 [054g W0]   |  3.45   |  8.81    | 507        | 56.33% | 80.00%   | 73.33%  | 36.00%     |  1.56%  | 2.56%   | (AWQ scale+wt clip)
+Qwen3-14B | QuaRot-G42 [054g W0]|  3.45   |  8.81    | 533        | 59.22% | 78.67%   | 77.33%  | 40.44%     |  2.22%  | 3.44%   | (offline Hadamard+G42)
+Qwen3-14B | G42M                |  3.45   |  8.81    | 521        | 57.89% | 78.22%   | 80.89%  | 36.22%     |  1.22%  | 1.78%   | --
+Qwen3-14B | W1_G42M [054g W1]   |  3.45   |  8.81    | 525        | 58.33% | 78.67%   | 80.00%  | 37.33%     |  2.44%  | 3.78%   | (2nd sample +8.89 MT)
+Qwen3-14B | G42M-BS-WS [054f]   |  3.45   |  8.81    | 528        | 58.67% | 80.00%   | 72.89%  | 40.89%     |  1.33%  | 3.00%   | --
+Qwen3-14B | PW                  |  3.45   |  8.81    | 503        | 55.89% | 80.89%   | 78.22%  | 32.22%     |  1.11%  | 3.11%   | 92.80% / 85.55%
+Qwen3-14B | PW + T4-0           |  3.45   |  8.81    | 503        | 55.89% | 79.56%   | 77.78%  | 33.11%     |  0.78%  | 2.89%   | --
+Qwen3-14B | PM                  |  3.45   |  8.81    | 550        | 61.11% | 80.00%   | 76.89%  | 43.78%     |  1.33%  | 2.78%   | 93.50% / 85.45%
+Qwen3-14B | W1_PM [054g W1]     |  3.45   |  8.81    | 539        | 59.89% | 80.00%   | 79.11%  | 40.22%     |  0.56%  | 1.89%   | (2nd sample +8.00 MT)
+Qwen3-14B | PM+                 |  3.45   |  8.81    | 559        | 62.11% | 82.22%   | 78.22%  | 44.00%     |  1.11%  | 2.56%   | 93.60% / 85.25%
+Qwen3-14B | PM-Q8emb [054f]     |  3.45*  |  7.26    | 569        | 63.22% | 81.78%   | 78.22%  | 46.44%     |  1.89%  | 2.33%   | (*3.93 whole-bpw)
+Qwen3-14B | W3-G21 [054b]       |  3.90   |  9.56    | 513        | 57.00% | 82.67%   | 74.67%  | 35.33%     |  0.67%  | 3.33%   | --
+Qwen3-14B | W4-G64 [054b]       |  4.31   | 10.23    | 532        | 59.11% | 80.44%   | 78.67%  | 38.67%     |  0.56%  | 2.56%   | --
+Qwen3-14B | W4-G64M [054f]      |  4.31   | 10.23    | 534        | 59.33% | 79.56%   | 79.11%  | 39.33%     |  1.00%  | 2.33%   | --
+----------|---------------------|---------|----------|------------|--------|----------|---------|------------|---------|---------|--------------------
+Qwen3-32B | Orig_BF16 [049a]    | 16.00   | 65.52    | 558        | 62.00% | 81.33%   | 75.11%  | 45.78%     |  1.00%  | 1.44%   | 95.40% / 86.85%
+Qwen3-32B | GW (g=64) [049a]    |  3.30   | 15.98    | 418        | 46.44% | 73.78%   | 64.89%  | 23.56%     | 13.22%  | 5.89%   | 87.10% / 79.20%
+Qwen3-32B | G42 (g=42) [049a]   |  3.45   | 16.59    | 486        | 54.00% | 80.44%   | 66.67%  | 34.44%     |  7.00%  | 3.22%   | 90.20% / 82.50%
+Qwen3-32B | PW [049a]           |  3.45   | 16.57    | 526        | 58.44% | 80.00%   | 72.89%  | 40.44%     |  1.78%  | 3.67%   | 94.50% / --
+Qwen3-32B | PM [049a]           |  3.45   | 16.57    | 561        | 62.33% | 82.22%   | 73.33%  | 46.89%     |  1.56%  | 1.78%   | 94.80% / --
+----------|---------------------|---------|----------|------------|--------|----------|---------|------------|---------|---------|--------------------
+Qwen3-8B  | Orig_BF16 [054e]    | 16.00   | 16.38    | 510        | 56.67% | 82.22%   | 73.78%  | 35.33%     |  0.89%  | 1.89%   | (~8.2G INT8 untested)
+
+[3B] `054d` Same-Machine 9-Arm `Qwen3-4B` MATH-500 (`h20-02`, 4 Seeds = 2,000 Rollouts/Arm, Legacy `Pass_Str`):
+  - `Orig_BF16`: 86.25% (U 3.30%) | `W4-G64 (4.31b)`: 84.50% (U 4.50%) | `W3-G21 (3.90b)`: 82.05% (U 6.10%) | `GW (3.30b)`: 77.80% (U 7.80%) | `G42 (3.45b)`: 76.45% (U 10.55%)
+  - `G42-WS`: 79.65% (U 5.80%, `+3.20 [+1.25,+5.25]` vs `G42`) | `PW`: 81.70% (U 5.50%, `+2.05 [+0.45,+3.65]` vs `G42-WS`) | `G42M`: 82.90% (U 5.85%, `+6.45 [+4.65,+8.40]` vs `G42`) | `PM`: 84.05% (U 4.25%, `-0.45 [-1.60,+0.70]` vs `W4-G64`, `+2.00 [+0.50,+3.55]` vs `W3-G21`).
+[3C] `R1-Distill-Llama-8B` MATH-500 (4 Seeds = 2,000/Arm):
+  - `Orig_BF16`: `82.60%` Str / `89.60%` MV (U `3.48%`) | `GW`: `63.55%` Str / `69.25%` MV (U `8.85%`) | `PW`: `77.10%` Str / `83.20%` MV (`+13.55` Str / `+13.95` MV vs `GW`)
+  - 2x2 Calibration Factorial (Str): `GW -&gt; GM`: `60.55% -&gt; 74.60% (+14.05 pp)` | `PW -&gt; PM`: `75.20% -&gt; 79.35% (+4.15 pp)`.
+[3D] Equal-Rate Plain `W0` -&gt; `C4-256` Perplexity (`524,288` tokens, Paper B Table 1):
+  - `Qwen3-4B`: `Orig_BF16 19.140` | `P-1553 20.937 (2.56x faster search)` | `P-13838 21.032` | `G42 21.150` | `G42-WS 22.409`
+  - `Llama-3.1-8B`: `Orig_BF16 8.931` | `P-1553 11.327 (1.59x faster search)` | `P-13838 11.290` | `G42 11.703` | `G42-WS 11.448`
+  (*Note on 4B MATH builds: tool-use and MATH-500 builds at 4B used separate calibration draws; 4B tied-embedding whole-model size is `2.35 GB` across `G42 / G42M / PW / PM / PM+`.)
+
+================================================================================
+SECTION 4. CO-AUTHOR QUESTION 1 (2026-12-18 DIRECTION A) EXPERIMENTAL ANSWERS
+================================================================================
+1. Layer 1.1 &amp; 3.1 (Compute vs Stopping Across 3 Output Protocols on MATH-500):
+   - Same `Qwen3-4B` weights with Thinking ON (`14,000` runs): `Orig 85.43% (U=3.80%)` -&gt; `GW (g=64) 76.80% (-8.63 pp, dU=+6.30 [73.0%])` / `G42 (g=42) 76.70% (-8.73 pp, dU=+6.95 [79.6%])`.
+   - Same `Qwen3-4B` weights with Thinking OFF (`enable_thinking=False`, prefilled `&lt;think&gt;\n\n&lt;/think&gt;\n\n`, `5,000` runs): `Orig 78.20%` -&gt; `GW 62.70% (-15.50 pp)` / `G42 65.60% (-12.60 pp)` / `PW 69.30%` / `PM+ 70.00%`. Single-pass math compute drops by the same `12.6--15.5 pp` magnitude as `R1-Llama-8B` (`dF = +13.67 pp`).
+   - `Qwen3-4B-Thinking-2507` (separate post-trained ckpt with forced `&lt;think&gt;`, `8,000` runs): `Orig 84.88% (U=5.88%)` -&gt; `GW 82.88% (U=5.88% [+0.00], F=11.25% [+2.00])` -&gt; `GM 84.19% (+1.31)` / `PM 85.56% (U=4.69%)`.
+2. Layer 2.1 &amp; 2.2 (Anatomy of 215 Unclosed `4B G42` Rollouts &amp; `054a` 4,096-Token Prefix Handoff):
+   - 5 Failure Modes: Semantic verification loop `122/215 (56.7%; PM+ 51)` | Periodic verbatim tail `56/215 (26.0%; PM+ 3)` | Slow progress `28/215 (13.0%; PM+ 19)` | Two-answer oscillation `9/215 (4.2%; PM+ 0)` | Gibberish `0/215 (0.0%)`.
+   - Pre-Answer vs Post-Answer Stall: `175/215 (81.4%)` stall BEFORE ever producing the ground-truth answer; only `40/215 (18.6%)` reached it (`22` hesitated to timeout, `18` overturned it).
+   - `054a` `T4_math` 4,096-Token Prefix Handoff (`204` unclosed `4B G42` prefixes): `G42` continuing its own prefix solves `40/204 (19.6%)`, whereas `Orig_BF16` taking over the exact same prefix solves `101/204 (49.5%)` (`56/106 = 52.8%` same-question vs `58.5%` normal).
+   - `054a` `core_stop` (`151643 &lt;|endoftext|&gt;` early stop on `4B G42`): Excess `log10 P(151643)` over BF16 is `+16.29` in `G42_fp32` and `+15.80` in full-252-matrix `G42_fp64` (`+10.31` in `GW`), proving genuine quantization distortion rather than FP32 Cholesky error.
+3. Cross-Cutting Clue (`o_proj` &amp; Decoding Nudges Trade `U` 1-for-1 for `F`):
+   - `HumanEval-164` Replication Seeds `5102..5104` (`N=492`/arm, frozen `Q`): `B0` (`P=418 [84.96%], U=46, F=28`) -&gt; `B3_only_o` (`P=418 [84.96%], U=36 [-10], F=38 [+10]`); anti-direction `B3_RandScale_o` (`P=391 [79.47%], U=76`). (Discovery `s5101` had `133-&gt;142`, 4-seed combined `U: 7.16% vs 14.48%`).
+   - `ReasoningQAT-Qwen3-8B-3bit` (`N=800`/arm): Base `83.88% (U=5.62%, F=10.50%)` -&gt; Lotfi hesitation penalty `84.00% (U=4.00% [-1.62], F=12.00% [+1.50])`.
+
+================================================================================
+SECTION 5. CO-AUTHOR QUESTION 2 (2026-12-22 14B OPENING TOKEN &amp; 054b/054f) ANSWERS
+================================================================================
+1. H20D Same-Machine Tensor Bridge &amp; T1 Solver Health (`046b`, 8/8 Gates PASS):
+   - Recovered original cache `f73bd858` (bit-identical to `017b`, `0` tool tags); re-quantized `14B G42` matches `017b` on `444 / 444` tensors (`67b4538a`), `s7101` aggregate `44.33% -&gt; 44.33%` (and `PM+` repeat check `62.0% -&gt; 62.0%`, `256/300` binary agreement, `235/300` exact outcome agreement).
+   - `L4.mlp.down_proj` solved cleanly in FP32 (`rel_obj = 0.00792`); 63/63 sampled matrices on `14B` &amp; `4B` have FP32/FP64 error ratio median = `1.000`.
+2. 14B 300-Prompt Opening `&lt;think&gt;` Probe (`046b + 054b + 054f`) &amp; Realized Rollout Opening-Error Rates:
+   - Expected wrong first-token rate on 300 BFCL prompts (All 300 / Parallel 75 / Multi-turn 150):
+     `Orig_BF16`: `0.00% / 0.00% / 0.00%` | `GW`: `41.69% / 75.80% / 20.85%` | `G42`: `37.04% / 76.26% / 2.32%` | `G42_bs` (block, unweighted): `41.88% / 67.09% / 20.26%`
+     `G42-WS` (col, weighted search): `0.00% / 0.00% / 0.00%` (`median P(&lt;think&gt;) = 0.999992`, worst rank `#1`) | `G42-BS-WS`: `0.00%` (`0.999995`, `#1`) | `PW`: `0.00% / 0.00% / 0.00%` (`0.9997`, `#1`) | `G42M`: `2.96% / 9.06% / 0.04%` | `G42M-BS-WS`: `0.00%` | `PM / PM+ / PM-Q8emb`: `0.00%`.
+   - Realized Turn-0 `first_tok != &lt;think&gt;` in actual 900 BFCL rollouts (`All 900 / Multi-Turn 450`): `G42 = 32.22% (290/900) / 0.67% (3/450)` | `G42M = 2.67% (24/900) / 0.00% (0/450)` | `PW / G42M-BS-WS / PM / PM+ / PM-Q8emb = 0.00% / 0.00%`.
+   - Root Cause Verdict: Within 14B plain-WikiText 3.45-bit GPTQ, switching ONLY scale search from 9-factor unweighted clipping to 33x8 Hessian-weighted search (`G42-WS`) drops the 300-prompt wrong-opening rate from `37.04%` to `0.00%` (probe only; full 900-run `G42-BS-WS` queued in `054h`), while model size and calibration text also modulate the error (`G42` ends without `&lt;think&gt;` in `78/900` runs at 14B vs `7/900` at 4B and `1/900` at 32B, and mixed text alone cuts 14B `G42M` to `2.96%` expected / `2.67%` realized).
+3. Prefix Intervention (`T4-0`) vs Multi-Turn Repair &amp; `054f` Solver/Grid Attribution (`14B`, 900 Runs/Arm):
+   - Appending `&lt;think&gt;\n` (`T4-0`) rescues `G42` Parallel `48.00% -&gt; 79.11% (+31.11 pp [+21.33, +40.44])`, leaves `G42` Multi-Turn flat `28.44% -&gt; 29.56% (+1.11 pp [-3.33, +5.56])`, and leaves `PW` unchanged (`55.89% -&gt; 55.89%`).
+   - 2x2 Multi-Turn Main Effects: Reasoning calibration text adds `+8.67 pp [+5.22, +12.11]` with `T4-0` on W cells (`+9.67 [+6.11, +13.22]` unprefixed; `+6.67 [+2.00, +11.56]` inside GPTQ alone); Ternary Format + Solver (vs default GPTQ) adds `+5.56 pp [+1.89, +9.33]`.
+   - `054f` Exact Solver-vs-Grid Split on `Mix50`:
+     * `G42M (36.22%) -&gt; G42M-BS-WS (40.89%)`: Solver upgrade changes Multi-Turn by `+4.67 pp [+0.22, +9.33]` (`p=0.065`; `+0.78 [-2.22, +3.78]` overall, as no-tool tasks drop `-8.00 pp [-13.78, -3.11]`, `p=0.005`), leaving `0.00 [-8.94, +8.94]` difference from `PM` on `TravelBooking` (`52.0% vs 52.0%`).
+     * `G42M-BS-WS (40.89%) -&gt; PM (43.78%)`: No overall ternary format advantage detected (`+2.89 pp [-1.78, +7.56]` Multi-Turn, `p=0.25`; `+2.44 [-0.33, +5.33]` overall); the 14B gap sits in `TradingBot` (`81.48% vs 67.90%`, `+13.58 pp [+3.70, +24.69]`, absent at 32B `0.0 [-8.6, +8.6]`; remaining 123 multi-turn tasks `+0.54 pp [-4.07, +5.42]`).
+4. Memory-Accuracy Comparisons (`054e + 054b + 054f`) &amp; `R1-8B` BOS Sink Trap (`054a`) &amp; `14B` AIME (`054b`):
+   - `14B PM-Q8emb` (`7.26 GB`, `3.93 bpw` whole model): `63.22%` All / `46.44%` MT -- solves `+6.56 pp [+3.56, +9.56]` more runs All / `+11.11 pp [+6.44, +16.00]` MT than `16.38 GB` 16-bit `Qwen3-8B` (`56.67% / 35.33%`; `8.81 GB 14B PM` leads `8B BF16` by `+4.44 / +8.44 pp`, whereas `8.81 GB 14B G42M` is `+1.22 / +0.89 pp` ns; `~8.2 GB` 8-bit 8B queued next). Against `10.23 GB W4-G64M` (`59.33% / 39.33%`, 16-bit emb + default search; `8.68 GB` projected with INT8 emb), `PM-Q8emb` is `+3.89 [+0.78, +6.89]` All while 16-bit-emb `PM` is `+1.78 [-1.11, +4.67]` (`p=0.25`).
+   - `R1-Distill-Llama-8B` Same-Digest (`4ab9084f`) 10-Arm C4-256 PPL (`no-BOS / +BOS`): `Orig 20.51 / 20.62` | `GW 24.68 / 50.92` | `PW 22.09 / 23.90` | `G42M_col 210.67 / 68.62` (`92` bad blocks) | `G42M_noBOS` (masking 165 BOS tokens = 0.063% in Hessian `stat_mask` only) `24.12 / 29.04` (`0` bad blocks) | `G42M_bs_ws 29.54 / 22.11` | `PM 21.69 / 21.63` (`0` bad blocks).
+   - `14B` 7-Arm `AIME 2024+2025` (`60` items x `8` seeds = `480` runs/arm): `Orig 55.83%` | `GW 47.08%` | `G42 50.00%` | `G42M 53.75%` | `PW 52.71%` | `PM 54.17% (+4.17 [+0.21,+8.54] vs G42)` | `PM+ 55.00%`.
+   - `054g` (`b2f11fb`, 6/7 Arms Complete = 5,400 BFCL Runs):
+     * Part 2 (`14B W1` Disjoint Mixed Sample `922b9592...`): Both pre-registered calibration-text contrasts PASS (`W1_PM - W0_PW = +8.00 pp [+2.89, +13.33]` MT; `W1_G42M - W0_G42 = +8.89 pp [+3.78, +14.00]` MT; `W1` 2x2 calibration main effect `+7.44 [+4.00, +10.89]` prefixed / `+8.44 [+4.89, +12.00]` unprefixed), while `W1_PM - W1_G42M` is `+2.89 [-2.22, +8.00]` MT / `+1.56 [-1.56, +4.78]` All (`054i_b` queued for `14B_W1_G42M-BS-WS`).
+     * Part 1 (`14B W0` Plain WikiText Modern Baselines, Zero Prefix): `QuaRot-G42` (offline Hadamard rotations + default G42) scores `59.22%` All / `40.44%` MT (`0.00%` wrong Turn-0 opening token; `+12.00 [+6.44, +17.56]` MT over `G42`, `+4.44 [+0.22, +8.67]` MT over `AWQ-G42` [`56.33% / 36.00%`]), showing NO detectable multi-turn gap to mixed-text `GPTQ-M` (`+3.7 [-1.4, +8.8]` two-sample mean), `G42M-BS-WS` (`-0.4 [-5.1, +4.2]`), or `Ternary-M` (`-1.6 [-5.9, +2.9]` two-sample mean) -- so mixed calibration text is a sufficient 14B repair rather than a necessary one (post hoc, mixed text cuts unfinished MT runs `-4.0` while offline rotation cuts wrong actions `-7.6`).
+     * Part 3 (`4B W0` Clean 2x2): `4B_G42M = 47.00% / 20.44% MT` (`U_mt=3.6%`), `4B_PM = 48.00% / 18.44% MT` (`U_mt=15.3%`, `+13.1 [9.6, 16.9]` vs `Orig 2.2%`; `4B` 2x2 calibration `+3.22 [+0.89, +5.67]` MT, format `-1.44 [-4.67, +1.78]` MT; both trail `Orig 54.0%`).
+   - Active Final Hardening Queue on H20D: `054h` (14B `ChatPlain` tag-vs-content control + unprefixed `14B G42-BS-WS`) + `054i` (`8-bit Qwen3-8B` + `14B_W1_G42M-BS-WS`).</code></pre>
+      </div>
+
+      <div class="flip-footer">
+        <span style="font-size:12.5px;color:var(--muted);">提示：顶部标签与键盘 <code class="inline">←</code> <code class="inline">→</code> 均可直接切页</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-crossref" onclick="goToPage(6)">📜 查看合作者两次评论原话（第 7 页）</button>
+          <button class="btn-primary" onclick="goToPage(1)">下一页：在审 DAC 防御清单（第 2 页）→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: 防御篇 · 在审 DAC REBUTTAL ==================== -->
+    <section id="page-1" class="deck-page">
+      <div class="page-head-row">
+        <div>
+          <div class="page-kicker">第 2 / 7 页 · 旧作守城（在审 DAC #3110 Rebuttal）</div>
+          <h2 class="page-title">在审 DAC 防御：原公式零改动，四项真机硬指标直接回应</h2>
+        </div>
+      </div>
+
+      <div class="takeaway-banner">
+        <span class="takeaway-tag">核心重点</span>
+        <span><strong>原稿公式一字不改</strong>；修妥 GQA 广播、落地 <span class="hl-good">Base-243 三值载荷压缩 5×（相对 uint8；整模峰值显存降 64.1%）</span> 与 <span class="hl-info">CUDA 查表核 98.6% 一致</span>，且与 ICML 新作数据<strong>零重复贴表</strong>。</span>
+      </div>
+
+      <!-- 3 个数字 KPI + 1 个直观显存压缩条 -->
+      <div class="kpi-grid">
+        <div class="kpi-card good">
+          <div class="kpi-label">8B 推理峰值显存 (Base-243)</div>
+          <div class="kpi-val">15.16 → 5.44 GiB</div>
+          <div class="kpi-sub">5 个三值数装 1 Byte（较 uint8 缩小 5×）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">14B 整模真机落盘 (054b)</div>
+          <div class="kpi-val">8.8105 GB (0 误差)</div>
+          <div class="kpi-sub">解包往返 0 元素不符，<code>max_logit_diff = 0.0</code></div>
+        </div>
+        <div class="kpi-card good">
+          <div class="kpi-label">CUDA 字节查表核 32 步解码</div>
+          <div class="kpi-val">98.34%–98.63%</div>
+          <div class="kpi-sub"><code>Llama-3.1-8B / Qwen3-4B / 8B</code> Top-1 一致率</div>
+        </div>
+        <div class="kpi-card warn">
+          <div class="kpi-label">诚实延迟边界（双投严隔离）</div>
+          <div class="kpi-val">慢 19%–27% (Batch-1)</div>
+          <div class="kpi-sub">新作只认显存压缩不吹加速；DAC 不贴 ICML 附录表</div>
+        </div>
+      </div>
+
+      <!-- 直观显存对比小图 -->
+      <div class="card">
+        <h3>直观对比：8B 峰值显存与每权重物理比特 <span style="font-size:12px;color:var(--muted);font-weight:600;">量化层严格 3.45 bpw</span></h3>
+        <div class="viz-list">
+          <div class="viz-row">
+            <div class="viz-name">16-bit 原模型 (BF16)</div>
+            <div class="viz-track"><div class="viz-fill orig" style="width:100%"></div></div>
+            <div class="viz-num">15.16 GiB</div>
+          </div>
+          <div class="viz-row">
+            <div class="viz-name">旧原型代码 (uint8 存三值)</div>
+            <div class="viz-track"><div class="viz-fill warn" style="width:100%"></div></div>
+            <div class="viz-num" style="color:var(--amber);">~15+ GiB (未打包)</div>
+          </div>
+          <div class="viz-row">
+            <div class="viz-name"><strong>Base-243 紧凑打包 (3⁵=243)</strong></div>
+            <div class="viz-track"><div class="viz-fill good" style="width:35.9%"></div></div>
+            <div class="viz-num text-success">5.44 GiB (−64%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 同页完整原始核对表 -->
+      <div class="sec-title"><span>📋 同页原始对账表：DAC 四条审稿质疑与工程实测</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">审稿核心质疑点</th>
+              <th style="width:33%;">已完成动作</th>
+              <th>实测硬数据</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. GQA 局部层误差异常</strong></td>
+              <td>修复校准阶段 KV 头向 Query 头广播错位 Bug，原稿公式零改动。</td>
+              <td><code class="inline">Llama-3.1-8B</code> 与 <code class="inline">Qwen3-4B / 8B</code> 困惑度与零样本指标全面回归正常水位。</td>
+            </tr>
+            <tr class="row-best">
+              <td><strong>2. uint8 被疑“纸面压缩”</strong></td>
+              <td>无损 <strong>Base-243 字节打包</strong>（5 trits → 1 Byte，<code class="inline">1.60 bit/trit</code>）。</td>
+              <td>打包权重缩小 <span class="hl-good">5×</span>；8B 峰值显存 <span class="hl-good">15.16 → 5.44 GiB</span>；14B 落盘 <code class="inline">8,810,508,592 B</code> 零误差往返。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 缺少自定义 GPU 核</strong></td>
+              <td>编写实测 256 项字节查表 CUDA 核 <code class="inline">base243_lut_gemv.cu</code>。</td>
+              <td>三模型 32 步贪心解码 Top-1 一致率 <span class="hl-info">98.34%–98.63%</span>（batch-1 较 BF16 慢 19%–27%，严守双盲隔离红线）。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 为何固定 K=2 平面</strong></td>
+              <td>补齐 <code class="inline">K = 1, 2, 3</code> 平面存储–精度帕累托表。</td>
+              <td><code class="inline">K=1</code> (~1.83 bpw) 崩塌；<code class="inline">K=2</code> (<span class="hl-good">3.45 bpw</span>) 低于 INT4 保精度；<code class="inline">K=3</code> (&gt;5.1 bpw) 失访存优势。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flip-footer">
+        <button class="btn-ghost" onclick="goToPage(0)">← 第 1 页：总览 &amp; Agent 复制区</button>
+        <button class="btn-primary" onclick="goToPage(2)">第 3 页：新作 A（3-Bit 工具调用与推理主稿）→</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: 新作 A · 3-Bit 工具调用与推理修复主稿 ==================== -->
+    <section id="page-2" class="deck-page">
+      <div class="page-head-row">
+        <div>
+          <div class="page-kicker" style="color:var(--emerald);">第 3 / 7 页 · 新作 A 主线（ICML 2027 8 页主稿已定稿 · 0 待填项 · 054f &amp; 054g 已合入）</div>
+          <h2 class="page-title">新作 A：三比特语言模型的工具调用坏在哪，又能修回多少？</h2>
+        </div>
+      </div>
+
+      <!-- 新增：零门槛方法与代号基础导读（一分钟看懂什么是 PM、我们的方法是什么、和旧作有什么区别） -->
+      <div class="primer-box">
+        <div class="primer-head">
+          <div class="primer-title">
+            <span class="takeaway-tag" style="background:var(--emerald-bright);">零门槛导读</span>
+            <span>一分钟看懂：我们的新方法（<code>PM</code> / 论文名 <code>Ternary-M</code>）到底是什么？和原版 DAC 有何不同？</span>
+          </div>
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">不造黑盒新格式 · 严控同体积 3.45 bit/权重</span>
+        </div>
+
+        <div style="font-size:12.6px;background:var(--subtle);border:1px solid var(--border);border-radius:9px;padding:8px 12px;margin-bottom:11px;color:var(--fg);">
+          <strong>🔗 与原版 DAC 的一句话衔接：</strong>原版 DAC 每 128 个权重拟合 2 个自由尺度、无需校准数据；新作每 64 个权重存 1 个固定比例（<code>1 : 1/1.52</code>）尺度，利用校准激活做二阶加权搜索与块级误差反馈，线性层同样严格为 <strong>3.45 bit/权重</strong>。
+        </div>
+
+        <div class="primer-steps">
+          <div class="primer-step">
+            <span class="primer-step-num">第 1 步 · 权重骨架 (P = 双三值 + 加权搜索)</span>
+            <h4>双三值格点 + 二阶海森加权尺度搜索</h4>
+            <p>用激活二阶统计量在 1,553 个候选尺度上做加权搜索与块级误差补偿（替代默认未加权裁剪），从根源消除 14B 首个词元漏写 <code>&lt;think&gt;</code> 的故障。</p>
+          </div>
+
+          <div class="primer-step">
+            <span class="primer-step-num">第 2 步 · 校准语料换一半 (M = 自生成推理对话)</span>
+            <h4>50% 网页 + 50% 自答数学对话（0 工具样本）</h4>
+            <p>把普通网页（<strong>W</strong> = WikiText）切掉一半，换成原模型自答 GSM8K 数学题生成的 <code>&lt;think&gt;...&lt;/think&gt;</code> 对话（<strong>M</strong> = Mixed，<strong>0 条工具调用</strong>；<code>W0 / W1</code> 代表两份互不重叠的独立校准抽样）。</p>
+          </div>
+
+          <div class="primer-step">
+            <span class="primer-step-num">第 3 步 · 科学拆解定位（而非黑盒刷榜）</span>
+            <h4>把“谁修好了什么”拆到一清二楚</h4>
+            <p>同体积对照严密拆清：① 提示末尾补 2 个开头词元（<code>T4-0</code>）只修单轮并行不修多轮；② 混合推理文本（或离线旋转 <code>QuaRot-G42</code>）是 14B 多轮修复的两条充分路径；③ 词表再压 INT8 即得 <strong>7.26 GB</strong> 整模。</p>
+          </div>
+        </div>
+
+        <div style="font-size:12.3px;font-weight:800;color:var(--fg);margin-bottom:6px;">🔤 对照基线代号（外部或控制变量对照组）：</div>
+        <div class="code-grid">
+          <div class="code-pill-card">
+            <span class="hl-bad">G42</span>（论文名 <code>GPTQ-W</code>）<br/>
+            同码率 <strong>3.45-bit 均匀 GPTQ</strong>（组大小 42，默认裁剪）+ 普通 <strong>WikiText</strong>。最基础同体积基线。
+          </div>
+          <div class="code-pill-card">
+            <span class="hl-info">G42M</span> / <span class="hl-info">G42M-BS-WS</span><br/>
+            <code>G42</code> 换用<strong>混合推理文本 M</strong>；加 <code>-BS-WS</code> 表示再装上与 <code>PM</code> <strong>同款的块反馈 + 加权搜索求解器</strong>。
+          </div>
+          <div class="code-pill-card">
+            <span class="hl-warn">PW</span> / <span class="hl-info">QuaRot-G42</span><br/>
+            均只看普通 <strong>WikiText</strong>：<code>PW</code>（<code>Ternary-W</code>）为双三值对照；<code>QuaRot-G42</code> 为 <code>G42</code> 加<strong>离线旋转平滑离群值</strong>。
+          </div>
+        </div>
+
+        <!-- ★ 醒目外框：一主干 PM + 两条独立零训练扩展分支（避免误读为连续累加或梯度微调） -->
+        <div class="ours-spotlight-frame">
+          <div class="ours-frame-head">
+            <span class="ours-star-badge">★ 我们的方法家族（一主干 + 两条独立零训练扩展分支 · 0 工具数据）</span>
+            <span style="font-size:12px;font-weight:700;color:var(--emerald);">两个分支均直接从主干 PM 独立出发（零梯度训练，互不叠加）</span>
+          </div>
+          <div class="ours-tier-grid">
+            <div class="ours-tier-card">
+              <span class="tier-step-tag">主干 L1 · 标准基础版（全尺度通用）</span><br/>
+              <span class="hl-good">PM</span>（论文名 <code>Ternary-M</code>）<br/>
+              <strong>3.45-bit 双三值线性层 + 二阶加权搜索 + 混合对话 M</strong>（词表 16-bit）。4B / 14B / 32B 全跑主干（14B <code>8.81 GB</code>，双样本全集 <strong>61.1% / 59.9%</strong>）。
+            </div>
+            <div class="ours-tier-card">
+              <span class="tier-step-tag">独立分支 A · 零额外比特行择优（从 PM 出发）</span><br/>
+              <span class="hl-good">PM+</span>（论文名 <code>Ternary-M+</code>）<br/>
+              <strong>PM + 最多 3 层 MLP 的 <code>gate/up</code> 行择优</strong>（固定已量化 <code>down_proj</code>，<strong>零训练、0 额外比特</strong>）。14B 同缓存 <code>61.1%→62.1%</code>（4B <code>PM</code> 与 <code>PM+</code> 为两次独立校准抽样：<code>48.0% / 49.3%</code>）。
+            </div>
+            <div class="ours-tier-card tier-top">
+              <span class="tier-step-tag best">独立分支 B · 词表 INT8 压缩版（从 PM 出发）</span><br/>
+              <span class="hl-good">PM-Q8emb</span>（<code>Ternary-M_int8-emb</code>）<br/>
+              <strong>PM（不含 PM+）+ 输入词表与输出头压为逐通道 INT8</strong>。14B 整模从 <code>8.81 GB</code> 缩至 <strong><code>7.26 GB</code></strong>（<code>3.93 bpw</code>），全集 <strong>63.2%</strong>（多轮 <strong>46.4%</strong>）。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway-banner emerald">
+        <span class="takeaway-tag">一眼抓重点</span>
+        <span>零工具调用校准数据下，14B 多轮从默认裁剪 GPTQ 的 <span class="hl-bad">28.44%</span> 修回 <span class="hl-good">43.78% / 40.22% (PM 双样本均值 42.0%)</span> 与 <span class="hl-good">46.44% (7.26G PM-Q8emb)</span>；<code class="inline">054f + 054g</code> 诚实拆开：<strong>自生成对话文本在两次独立抽样上稳定涨 <span class="hl-info">W0 +8.7 / W1 +7.4 pp</span>（带前缀对照；无前缀为 +9.7 / +8.4 pp），而纯 WikiText 离线旋转 <code class="inline">QuaRot-G42</code> 亦达 <span class="hl-info">40.44%</span>（故混合文本是充分路径而非唯一必要路径）；对齐强求解器（多轮 <span class="hl-info">+4.7</span>、拒调 <span class="hl-bad">−8.0</span>）后未检出整体三值显著优势（<code class="inline">+2.9 [-1.8, +7.6]</code>）</strong>。</span>
+      </div>
+
+      <!-- 穿插双栏可视化：左为 14B 多轮修复阶梯（满刻度 50%），右为整模体积 vs 全集成功率（满刻度 75%） -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>📊 14B 多轮工具交互修复阶梯 <span style="font-size:12px;color:var(--muted);font-weight:600;">450 次/臂 · 条长满刻度 = 50%</span></h3>
+          <div class="viz-list">
+            <div class="viz-row">
+              <div class="viz-name">Orig_BF16 (29.5G, 16-bit)</div>
+              <div class="viz-track"><div class="viz-fill orig" style="width:84.4%"></div></div>
+              <div class="viz-num">42.22%</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">G42 (普通校准 GPTQ)</div>
+              <div class="viz-track"><div class="viz-fill bad" style="width:56.9%"></div></div>
+              <div class="viz-num text-err">28.44% (−13.8)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">G42 + <code>&lt;think&gt;\n</code> 前缀</div>
+              <div class="viz-track"><div class="viz-fill warn" style="width:59.1%"></div></div>
+              <div class="viz-num text-amber">29.56% (仅+1.1)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">G42M (双样本均值 36.8%)</div>
+              <div class="viz-track"><div class="viz-fill info" style="width:73.6%"></div></div>
+              <div class="viz-num text-primary">36.2 / 37.3%</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">QuaRot-G42 (普通W0+旋转)</div>
+              <div class="viz-track"><div class="viz-fill info" style="width:80.9%"></div></div>
+              <div class="viz-num text-primary">40.44% (+12.0)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name"><strong>G42M-BS-WS</strong> (+同求解器)</div>
+              <div class="viz-track"><div class="viz-fill info" style="width:81.8%"></div></div>
+              <div class="viz-num text-primary">40.89% (+4.7)</div>
+            </div>
+            <!-- 我们的方法外框高亮（负水平外边距保证条轨像素宽度与外部 100% 等比例！） -->
+            <div class="viz-ours-box">
+              <div class="viz-ours-caption">
+                <span>★ 我们的方法（主干 PM 双样本均值 42.0% ｜ 分支 B INT8 词表）</span>
+                <span class="mono">8.81G / 7.26G</span>
+              </div>
+              <div class="viz-row">
+                <div class="viz-name"><strong>主干 · PM</strong> (W0 / W1)</div>
+                <div class="viz-track"><div class="viz-fill good" style="width:84.0%"></div></div>
+                <div class="viz-num text-success">43.8 / 40.2%</div>
+              </div>
+              <div class="viz-row">
+                <div class="viz-name"><strong>分支 B · PM-Q8emb</strong></div>
+                <div class="viz-track"><div class="viz-fill good" style="width:92.9%"></div></div>
+                <div class="viz-num text-success">46.44% (7.26G)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⚖️ 跨体积对决 &amp; 诚实边界 <span style="font-size:12px;color:var(--muted);font-weight:600;">全集 900 次/臂 · 满刻度 = 75%</span></h3>
+          <div class="viz-list">
+            <div class="viz-row">
+              <div class="viz-name">8B Orig_BF16 (16.38 GB)</div>
+              <div class="viz-track"><div class="viz-fill orig" style="width:75.6%"></div></div>
+              <div class="viz-num">56.67%</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">14B G42M (8.81G, 均58.1%)</div>
+              <div class="viz-track"><div class="viz-fill warn" style="width:77.5%"></div></div>
+              <div class="viz-num">57.9 / 58.3%</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">14B W4-G64M (10.23G 4b)</div>
+              <div class="viz-track"><div class="viz-fill info" style="width:79.1%"></div></div>
+              <div class="viz-num">59.33%</div>
+            </div>
+            <!-- 我们的方法外框高亮（等比例条轨宽度） -->
+            <div class="viz-ours-box">
+              <div class="viz-ours-caption">
+                <span>★ 我们的方法（14B 主干/分支 B &amp; 32B 主干）</span>
+                <span class="mono">胜 16-bit 8B · 平 BF16</span>
+              </div>
+              <div class="viz-row">
+                <div class="viz-name"><strong>主干 · 14B PM</strong> (均60.5%)</div>
+                <div class="viz-track"><div class="viz-fill good" style="width:80.7%"></div></div>
+                <div class="viz-num text-success">61.1 / 59.9%</div>
+              </div>
+              <div class="viz-row">
+                <div class="viz-name"><strong>分支 B · 14B PM-Q8emb</strong></div>
+                <div class="viz-track"><div class="viz-fill good" style="width:84.3%"></div></div>
+                <div class="viz-num text-success">63.22% (+6.6pp)</div>
+              </div>
+              <div class="viz-row">
+                <div class="viz-name"><strong>主干 · 32B PM (16.57G)</strong></div>
+                <div class="viz-track"><div class="viz-fill good" style="width:83.1%"></div></div>
+                <div class="viz-num text-success">62.33% (平32B)</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:11px;padding-top:9px;border-top:1px solid var(--border);font-size:12.2px;color:var(--muted);">
+            <strong style="color:var(--fg);">正文专框摊开的 3 条边界：</strong>① <span class="hl-bad">4B PM / PM+ (48.0% / 49.3%)</span> 仍低于 4B <code>BF16</code> <code class="inline">6.0 / 4.7</code> 分；② 对齐强求解器 <code class="inline">G42M-BS-WS</code>（拒调 <code class="inline">−8.0</code>）后未检出整体三值优势（<code class="inline">+2.9 [-1.8, +7.6]</code>；14B 交易沙盒对 <code>BF16</code> 在 W0 为 <span class="hl-warn">+13.6</span>，W1 回落至 <code class="inline">+2.5 [-8.6, +13.6]</code>，32B 为 <code class="inline">0.0</code>）；③ <code class="inline">10.23G W4-G64M</code> 用了 16-bit 词表与默认求解器（同 16-bit 词表差 <code class="inline">+1.8</code> ns），~8.2 GB 8-bit 8B 待补测。
+          </div>
+        </div>
+      </div>
+
+      <!-- 同页完整原始数据总表 -->
+      <div class="sec-title">
+        <span>📋 同页完整原始数据表：4B / 8B / 14B / 32B 工具调用（BFCL 900 次/臂）与 MATH-500</span>
+        <span class="mono" style="font-size:12px;color:var(--muted);">Orig 永远第 1 行 · 绿底为推荐配置</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模型 · 方案</th>
+              <th>线性 bpw / 整模 GB</th>
+              <th>BFCL 全集 (900)</th>
+              <th>单轮并行 (225)</th>
+              <th>单轮拒调 (225)</th>
+              <th>多轮交互 (450)</th>
+              <th>未完结 U</th>
+              <th>MATH-500 (MV)</th>
+            </tr>
+          </thead>
+          <tbody class="mono">
+            <tr class="row-orig">
+              <td style="font-family:inherit;"><strong>Qwen3-4B · Orig_BF16</strong></td>
+              <td>16.00 / 8.04 GB</td>
+              <td><strong>54.00%</strong></td>
+              <td>86.22%</td>
+              <td>74.67%</td>
+              <td><strong>27.56%</strong></td>
+              <td>1.11%</td>
+              <td><strong>93.42%</strong></td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">Qwen3-4B · G42 / G42M（均匀 GPTQ, <code>054g</code>）</td>
+              <td>3.45 / 2.35 GB</td>
+              <td>44.78% / 47.00%</td>
+              <td>72.44% / 77.33%</td>
+              <td>73.33% / 69.78%</td>
+              <td>16.67% / 20.44%</td>
+              <td>3.11% / 2.00%</td>
+              <td>83.70% / --</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">Qwen3-4B · PW（普通校准双三值）</td>
+              <td>3.45 / 2.35 GB</td>
+              <td>47.11%</td>
+              <td>79.56%</td>
+              <td>77.33%</td>
+              <td>15.78%</td>
+              <td>3.44%</td>
+              <td>89.95%</td>
+            </tr>
+            <tr class="row-ours-framed">
+              <td style="font-family:inherit;"><strong>★ Qwen3-4B · 主干 PM (<code>054g</code>) / 分支 A PM+</strong></td>
+              <td>3.45 / 2.35 GB</td>
+              <td>48.00% / <strong>49.33%</strong></td>
+              <td>80.44% / 82.22%</td>
+              <td>74.67% / 71.11%</td>
+              <td>18.44% / <strong>22.00%</strong></td>
+              <td>8.67% / 5.11%</td>
+              <td>91.50% / <span class="text-success">92.75%</span></td>
+            </tr>
+            <tr class="row-orig">
+              <td style="font-family:inherit;"><strong>Qwen3-14B · Orig_BF16</strong></td>
+              <td>16.00 / 29.54 GB</td>
+              <td><strong>61.11%</strong></td>
+              <td>81.33%</td>
+              <td>78.67%</td>
+              <td><strong>42.22%</strong></td>
+              <td>0.56%</td>
+              <td><strong>95.20%</strong></td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">Qwen3-14B · G42（普通校准 GPTQ）</td>
+              <td>3.45 / 8.81 GB</td>
+              <td>45.33%</td>
+              <td><span class="hl-bad">48.00%</span></td>
+              <td>76.44%</td>
+              <td><span class="hl-bad">28.44%</span></td>
+              <td class="text-err">11.67%</td>
+              <td>93.25%</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">Qwen3-14B · G42 + <code>&lt;think&gt;\n</code> 前缀 (<code>T4-0</code>)</td>
+              <td>3.45 / 8.81 GB</td>
+              <td>53.33%</td>
+              <td><span class="hl-good">79.11% (+31.1)</span></td>
+              <td>75.11%</td>
+              <td><span class="hl-warn">29.56% (+1.1)</span></td>
+              <td>2.78%</td>
+              <td>--</td>
+            </tr>
+            <tr class="row-key">
+              <td style="font-family:inherit;">Qwen3-14B · <strong>AWQ-G42 / QuaRot-G42</strong>（普通 W0 旋转/缩放, <code>054g</code>）</td>
+              <td>3.45 / 8.81 GB</td>
+              <td>56.33% / <span class="hl-info">59.22%</span></td>
+              <td>80.00% / 78.67%</td>
+              <td>73.33% / 77.33%</td>
+              <td>36.00% / <span class="hl-info">40.44% (+12.0)</span></td>
+              <td>1.56% / 2.22%</td>
+              <td>--</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">Qwen3-14B · PW（普通校准双三值）</td>
+              <td>3.45 / 8.81 GB</td>
+              <td>55.89%</td>
+              <td class="text-success">80.89%</td>
+              <td>78.22%</td>
+              <td>32.22%</td>
+              <td>1.11%</td>
+              <td>92.80%</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">Qwen3-14B · G42M (W0) / <strong>W1_G42M</strong>（第 2 样本, <code>054g</code>）</td>
+              <td>3.45 / 8.81 GB</td>
+              <td>57.89% / 58.33%</td>
+              <td>78.22% / 78.67%</td>
+              <td>80.89% / 80.00%</td>
+              <td>36.22% / <span class="hl-info">37.33% (+8.9)</span></td>
+              <td>1.22% / 2.44%</td>
+              <td>--</td>
+            </tr>
+            <tr class="row-key">
+              <td style="font-family:inherit;">Qwen3-14B · <strong>G42M-BS-WS</strong>（同求解器 GPTQ, <code>054f</code>）</td>
+              <td>3.45 / 8.81 GB</td>
+              <td>58.67%</td>
+              <td>80.00%</td>
+              <td>72.89%</td>
+              <td><span class="hl-info">40.89% (+4.7)</span></td>
+              <td>1.33%</td>
+              <td>--</td>
+            </tr>
+            <tr class="row-ours-framed">
+              <td style="font-family:inherit;"><strong>★ Qwen3-14B · 主干 PM (W0/W1) ｜ 分支 A: PM+</strong></td>
+              <td>3.45 / 8.81 GB</td>
+              <td class="text-success">61.11 / 59.89 ｜ 62.11%</td>
+              <td>80.0 / 80.0 ｜ 82.2%</td>
+              <td>76.9 / 79.1 ｜ 78.2%</td>
+              <td class="text-success">43.78 / 40.22 (+8.0) ｜ 44.00%</td>
+              <td>1.33 / 0.56 ｜ 1.11%</td>
+              <td>93.50 / -- ｜ 93.60%</td>
+            </tr>
+            <tr class="row-ours-framed">
+              <td style="font-family:inherit;"><strong>★ Qwen3-14B · 分支 B: PM-Q8emb</strong>（INT8 词表, <code>054f</code>）</td>
+              <td><strong>3.45 / 7.26 GB</strong></td>
+              <td><span class="hl-good">63.22%</span></td>
+              <td>81.78%</td>
+              <td>78.22%</td>
+              <td><span class="hl-good">46.44% (+7.1 vs 4bM)</span></td>
+              <td>1.89%</td>
+              <td>--</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">Qwen3-14B · W3-G21 (3.90b) / W4-G64 / W4-G64M (4.31b)</td>
+              <td>9.56G / 10.23 GB</td>
+              <td>57.00 / 59.11 / 59.33%</td>
+              <td>82.7 / 80.4 / 79.6%</td>
+              <td>74.7 / 78.7 / 79.1%</td>
+              <td>35.33 / 38.67 / 39.33%</td>
+              <td>0.67 / 0.56 / 1.00%</td>
+              <td>--</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;"><strong>Qwen3-8B · Orig_BF16</strong>（16-bit 8B 对照, <code>054e</code>）</td>
+              <td>16.00 / 16.38 GB</td>
+              <td>56.67%</td>
+              <td>82.22%</td>
+              <td>73.78%</td>
+              <td>35.33%</td>
+              <td>0.89%</td>
+              <td>--</td>
+            </tr>
+            <tr class="row-orig">
+              <td style="font-family:inherit;"><strong>Qwen3-32B · Orig_BF16</strong>（<code>049a</code>）</td>
+              <td>16.00 / 65.52 GB</td>
+              <td><strong>62.00%</strong></td>
+              <td>81.33%</td>
+              <td>75.11%</td>
+              <td><strong>45.78%</strong></td>
+              <td>1.00%</td>
+              <td><strong>95.40%</strong></td>
+            </tr>
+            <tr class="row-ours-framed">
+              <td style="font-family:inherit;">Qwen3-32B · GW → G42 → PW → <strong>★ L1: PM</strong>（<code>049a</code>）</td>
+              <td>3.45 / 16.57 GB</td>
+              <td>46.4 → 54.0 → 58.4 → <span class="hl-good">62.33%</span></td>
+              <td>73.8 → 80.4 → 80.0 → 82.2%</td>
+              <td>64.9 → 66.7 → 72.9 → 73.3%</td>
+              <td>23.6 → 34.4 → 40.4 → <span class="hl-good">46.89%</span></td>
+              <td>13.2 → 1.56%</td>
+              <td>90.2 → 94.5 → <strong>94.80%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flip-footer">
+        <button class="btn-ghost" onclick="goToPage(1)">← 第 2 页：在审 DAC 防御</button>
+        <button class="btn-primary" onclick="goToPage(3)">第 4 页：新作 B（非均匀码本与 P-1553）→</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: 新作 B · 非均匀可交换码本几何 ==================== -->
+    <section id="page-3" class="deck-page">
+      <div class="page-head-row">
+        <div>
+          <div class="page-kicker" style="color:var(--amber);">第 4 / 7 页 · 新作 B 主线（零重叠理论与离散优化续作）</div>
+          <h2 class="page-title">新作 B：近零高密 + 外侧跨步 9 刻度几何与 BF16 无舍入码本（P-1553）</h2>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card good">
+          <div class="kpi-label">重尾拉普拉斯理论均方误差</div>
+          <div class="kpi-val">−17.05% (最优 r≈1.46)</div>
+          <div class="kpi-sub">示意 <code>r=1.5</code> 为 −16.37%；部署 FP16 比例为 1.52</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">BF16 可交换刻度对子集</div>
+          <div class="kpi-val">13,838 → 1,553 对</div>
+          <div class="kpi-sub">两平面重构与直接 BF16 舍入一致（473 对严格平面精确）</div>
+        </div>
+        <div class="kpi-card good">
+          <div class="kpi-label">码本收缩后的分组搜索提速</div>
+          <div class="kpi-val">1.59× – 2.56× 更快</div>
+          <div class="kpi-sub">C4-256 困惑度显著优于同码率 <code>G42 / G42-WS</code></div>
+        </div>
+        <div class="kpi-card warn">
+          <div class="kpi-label">R1-Llama-8B 仅换纯码本 (PW)</div>
+          <div class="kpi-val">+13.55 / +13.95 pp</div>
+          <div class="kpi-sub">同普通 WikiText 校准 MATH-500 (旧串 / MV)</div>
+        </div>
+      </div>
+
+      <!-- 直观 9 刻度对比 -->
+      <div class="card">
+        <h3>📏 视觉对比：同样 9 个刻度，把最外两档从 ±4 外推到 ±5 即可兼顾「近零尖峰」与「长尾离群值」</h3>
+        <div class="ruler-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;">
+            <strong>① 传统等距 9 刻度（步长比 <code class="inline">1 : 3</code> → <code class="inline">{-4, -3, -2, -1, 0, +1, +2, +3, +4}</code>）</strong>
+            <span class="hl-bad">步长固定：顾近零则削断长尾，顾长尾则抹平近零</span>
+          </div>
+          <div class="tick-track">
+            <div class="tick-axis"></div>
+            <div class="tick" style="left:10%"><div class="tick-bar"></div><span class="tick-label mono">-4</span></div>
+            <div class="tick" style="left:20%"><div class="tick-bar"></div><span class="tick-label mono">-3</span></div>
+            <div class="tick" style="left:30%"><div class="tick-bar"></div><span class="tick-label mono">-2</span></div>
+            <div class="tick" style="left:40%"><div class="tick-bar"></div><span class="tick-label mono">-1</span></div>
+            <div class="tick zero" style="left:50%"><div class="tick-bar"></div><span class="tick-label mono">0</span></div>
+            <div class="tick" style="left:60%"><div class="tick-bar"></div><span class="tick-label mono">+1</span></div>
+            <div class="tick" style="left:70%"><div class="tick-bar"></div><span class="tick-label mono">+2</span></div>
+            <div class="tick" style="left:80%"><div class="tick-bar"></div><span class="tick-label mono">+3</span></div>
+            <div class="tick" style="left:90%"><div class="tick-bar"></div><span class="tick-label mono">+4</span></div>
+          </div>
+        </div>
+
+        <div class="ruler-box highlight">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;">
+            <strong class="text-primary">② 非均匀双三值 9 刻度（示意步长比 <code class="inline">2 : 3</code>, <code class="inline">r=1.5</code> → <code class="inline">{-5, -3, -2, -1, 0, +1, +2, +3, +5}</code>）</strong>
+            <span class="hl-good">中间 7 档保近零 · 两端外推接长尾（r=1.5 降 16.37% · 自由最优 r≈1.462 降 17.05% · P-1553 实取 1.52）</span>
+          </div>
+          <div class="tick-track">
+            <div class="tick-axis"></div>
+            <div class="tick accent" style="left:0%"><div class="tick-bar"></div><span class="tick-label mono">-5</span></div>
+            <div class="tick accent" style="left:20%"><div class="tick-bar"></div><span class="tick-label mono">-3</span></div>
+            <div class="tick accent" style="left:30%"><div class="tick-bar"></div><span class="tick-label mono">-2</span></div>
+            <div class="tick accent" style="left:40%"><div class="tick-bar"></div><span class="tick-label mono">-1</span></div>
+            <div class="tick zero" style="left:50%"><div class="tick-bar"></div><span class="tick-label mono">0</span></div>
+            <div class="tick accent" style="left:60%"><div class="tick-bar"></div><span class="tick-label mono">+1</span></div>
+            <div class="tick accent" style="left:70%"><div class="tick-bar"></div><span class="tick-label mono">+2</span></div>
+            <div class="tick accent" style="left:80%"><div class="tick-bar"></div><span class="tick-label mono">+3</span></div>
+            <div class="tick accent" style="left:100%"><div class="tick-bar"></div><span class="tick-label mono">+5</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 同页两张原始数据表 -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>📋 原始表 1：同码率 W0 → C4-256 困惑度（52.4 万词元）</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>线性 bpw</th>
+                <th>Qwen3-4B ↓</th>
+                <th>Llama-3.1-8B ↓</th>
+              </tr>
+            </thead>
+            <tbody class="mono">
+              <tr class="row-orig">
+                <td style="font-family:inherit;">Orig_BF16</td>
+                <td>16.000</td>
+                <td>19.140</td>
+                <td>8.931</td>
+              </tr>
+              <tr class="row-best">
+                <td style="font-family:inherit;font-weight:700;">P-1553（无舍入双三值）</td>
+                <td>3.451</td>
+                <td class="text-success">20.937 (2.56×快)</td>
+                <td class="text-success">11.327 (1.59×快)</td>
+              </tr>
+              <tr>
+                <td style="font-family:inherit;">P-13838（全搜索双三值）</td>
+                <td>3.451</td>
+                <td>21.032</td>
+                <td>11.290</td>
+              </tr>
+              <tr>
+                <td style="font-family:inherit;">G42（同码率均匀 GPTQ）</td>
+                <td>3.453</td>
+                <td>21.150</td>
+                <td>11.703</td>
+              </tr>
+              <tr>
+                <td style="font-family:inherit;">G42-WS（加权搜索均匀 GPTQ）</td>
+                <td>3.453</td>
+                <td>22.409</td>
+                <td>11.448</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>📋 原始表 2：整模物理落盘字节核算（含词表开销）</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>模型臂</th>
+                <th>线性 bpw</th>
+                <th>14B 整模 (整模 bpw)</th>
+                <th>32B 整模 (整模 bpw)</th>
+              </tr>
+            </thead>
+            <tbody class="mono">
+              <tr class="row-orig">
+                <td style="font-family:inherit;">Orig_BF16</td>
+                <td>16.00</td>
+                <td>29.54 GB (16.00)</td>
+                <td>65.52 GB (16.00)</td>
+              </tr>
+              <tr>
+                <td style="font-family:inherit;">W4-G64 / W4-G64M</td>
+                <td>4.31</td>
+                <td>10.23 GB (5.54)</td>
+                <td>--</td>
+              </tr>
+              <tr>
+                <td style="font-family:inherit;">G42 / G42M / G42M-BS-WS</td>
+                <td>3.45</td>
+                <td>8.81 GB (4.78)</td>
+                <td>16.59 GB (4.05)</td>
+              </tr>
+              <tr class="row-best">
+                <td style="font-family:inherit;font-weight:700;">PW / PM（Base-243 落盘）</td>
+                <td>3.45</td>
+                <td>8.8105 GB (4.77)</td>
+                <td>16.57 GB (4.05)</td>
+              </tr>
+              <tr class="row-best">
+                <td style="font-family:inherit;font-weight:700;">PM-Q8emb（+INT8 词表）</td>
+                <td>3.45</td>
+                <td><span class="hl-good">7.26 GB (3.93)</span></td>
+                <td>--</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flip-footer">
+        <button class="btn-ghost" onclick="goToPage(2)">← 第 3 页：新作 A</button>
+        <button class="btn-primary" onclick="goToPage(4)">第 5 页：合作者提问 ① 实验答卷 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: 合作者提问 ① 答卷（12-18 方向 A 三层框架） ==================== -->
+    <section id="page-4" class="deck-page">
+      <div class="page-head-row">
+        <div>
+          <div class="page-kicker">第 5 / 7 页 · 合作者第一次提问答卷（回应 2026-12-18《方向 A》三层框架）</div>
+          <h2 class="page-title">提问 ① 答卷：掉分在解题还是停笔？215 条未闭合在干嘛？为何催停不涨分？</h2>
+        </div>
+        <button class="btn-crossref" onclick="jumpToVerbatim('v-doc-1')">📜 核对第 7 页：12-18 提问 ① 原话 →</button>
+      </div>
+
+      <!-- 4 个重点高亮卡：不用读长段立刻看清三层答案 -->
+      <div class="kpi-grid">
+        <div class="kpi-card bad">
+          <div class="kpi-label">回应 1.1 &amp; 3.1：同套 4B 权重关思考</div>
+          <div class="kpi-val">−12.6 ~ −15.5 pp</div>
+          <div class="kpi-sub">单遍算力损伤与 R1-8B (+13.7 错答) 完全同量级</div>
+        </div>
+        <div class="kpi-card warn">
+          <div class="kpi-label">回应 2.1 &amp; 2.2：215 条未闭合卡在哪</div>
+          <div class="kpi-val">81.4% 卡在出答案前</div>
+          <div class="kpi-sub">175/215 从未算出答案；56.7% 为语义复核循环</div>
+        </div>
+        <div class="kpi-card good">
+          <div class="kpi-label">4,096 词元中途换手 BF16 续写</div>
+          <div class="kpi-val">19.6% → 49.5% (2.5×)</div>
+          <div class="kpi-sub">前段草稿未废，3-bit 权重丧失的是中后段收敛力</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">回应文末线索：单纯推全局停笔</div>
+          <div class="kpi-val">U −10 ↔ F +10 (净+0)</div>
+          <div class="kpi-sub">HumanEval 严格 1:1 置换；Lotfi 惩罚近似置换 (−1.6/+1.5)</div>
+        </div>
+      </div>
+
+      <!-- 穿插可视化：左为三协议 P/U/F 堆叠条，右为 215 条未闭合模式条形图 -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>
+            <span>📊 三种协议下的 P / U / F 构成 (MATH-500)</span>
+            <span class="puf-legend">
+              <span><i class="puf-dot" style="background:#059669"></i>答对 P</span>
+              <span><i class="puf-dot" style="background:#D97706"></i>未闭合 U</span>
+              <span><i class="puf-dot" style="background:#E11D48"></i>答错 F</span>
+            </span>
+          </h3>
+          <div class="viz-list">
+            <div class="viz-row">
+              <div class="viz-name">① 4B 开思考 · BF16</div>
+              <div class="viz-track">
+                <div style="width:85.43%;background:#059669"></div>
+                <div style="width:3.80%;background:#D97706"></div>
+                <div style="width:10.77%;background:#E11D48"></div>
+              </div>
+              <div class="viz-num">P 85.4 / U 3.8</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">① 4B 开思考 · G42</div>
+              <div class="viz-track">
+                <div style="width:76.70%;background:#059669"></div>
+                <div style="width:10.75%;background:#D97706"></div>
+                <div style="width:12.55%;background:#E11D48"></div>
+              </div>
+              <div class="viz-num text-amber">P 76.7 / U 10.8</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">② 同权重关思考 · BF16</div>
+              <div class="viz-track">
+                <div style="width:78.20%;background:#059669"></div>
+                <div style="width:2.60%;background:#D97706"></div>
+                <div style="width:19.20%;background:#E11D48"></div>
+              </div>
+              <div class="viz-num">P 78.2 / F 19.2</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name"><strong>② 同权重关思考 · GW</strong></div>
+              <div class="viz-track">
+                <div style="width:62.70%;background:#059669"></div>
+                <div style="width:6.10%;background:#D97706"></div>
+                <div style="width:31.20%;background:#E11D48"></div>
+              </div>
+              <div class="viz-num text-err">P 62.7 (−15.5!)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">③ Thinking-2507 · BF16</div>
+              <div class="viz-track">
+                <div style="width:84.88%;background:#059669"></div>
+                <div style="width:5.88%;background:#D97706"></div>
+                <div style="width:9.24%;background:#E11D48"></div>
+              </div>
+              <div class="viz-num">P 84.9 / U 5.88</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name"><strong>③ Thinking-2507 · GW</strong></div>
+              <div class="viz-track">
+                <div style="width:82.88%;background:#059669"></div>
+                <div style="width:5.88%;background:#D97706"></div>
+                <div style="width:11.24%;background:#E11D48"></div>
+              </div>
+              <div class="viz-num text-primary">U 5.88 (+0.00!)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📊 4B G42 215 条未闭合样本 5 类崩溃模式 <span style="font-size:12px;color:var(--muted);font-weight:600;">PM+ 压至 73 条</span></h3>
+          <div class="viz-list">
+            <div class="viz-row">
+              <div class="viz-name">1. 换措辞语义复核循环</div>
+              <div class="viz-track"><div class="viz-fill warn" style="width:56.7%"></div></div>
+              <div class="viz-num text-amber">122 (56.7%)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">2. 周期性逐字重复尾部</div>
+              <div class="viz-track"><div class="viz-fill bad" style="width:26.0%"></div></div>
+              <div class="viz-num text-err">56 (PM+仅3)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">3. 有新进展慢推进</div>
+              <div class="viz-track"><div class="viz-fill info" style="width:13.0%"></div></div>
+              <div class="viz-num">28 (13.0%)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">4. 双结论摇摆 / 5. 乱码</div>
+              <div class="viz-track"><div class="viz-fill orig" style="width:4.2%"></div></div>
+              <div class="viz-num">9 / 0 (0%乱码)</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding:9px 12px;border-radius:9px;background:var(--err-soft);border:1px solid var(--err-border);font-size:12.5px;">
+            <strong>2.2 答案时机切分：</strong><strong>175 / 215 (<span class="text-err">81.4%</span>)</strong> 从未算出正确答案即卡在中段；仅 <strong>40 / 215 (18.6%)</strong> 曾算出答案（22 条犹豫超时、18 条复核推翻）。因此强行截断催交救不活那 81.4%。
+          </div>
+        </div>
+      </div>
+
+      <!-- 同页完整原始数据表（协议表 + 未闭合/催停表） -->
+      <div class="sec-title"><span>📋 同页原始数据表 1：跨协议 MATH-500 完整读数</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>MATH-500 输出协议对照</th>
+              <th>Orig_BF16（Row 1）</th>
+              <th>GW (3.30 bpw, g=64)</th>
+              <th>G42 (3.45 bpw, g=42)</th>
+              <th>PW (3.45 bpw)</th>
+              <th>GM / PM / PM+ (混合推理校准)</th>
+            </tr>
+          </thead>
+          <tbody class="mono">
+            <tr>
+              <td style="font-family:inherit;">① Qwen3-4B <strong>默认开思考</strong>（同权重, 14,000 条）</td>
+              <td>85.43% (U 3.80%)</td>
+              <td>76.80% (-8.63, U 10.10%)</td>
+              <td>76.70% (-8.73, U 10.75%)</td>
+              <td>81.90% (U 5.40%)</td>
+              <td class="text-success">PM 83.95% · PM+ 85.15% (U 3.65%)</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">② Qwen3-4B <strong>关思考直出</strong>（同权重, 5,000 条）</td>
+              <td>78.20% (U 2.60%)</td>
+              <td><span class="hl-bad">62.70% (-15.50!)</span></td>
+              <td><span class="hl-bad">65.60% (-12.60!)</span></td>
+              <td>69.30%</td>
+              <td><strong>PM+ 70.00%</strong> (U 2.90%)</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">③ <strong>Thinking-2507</strong> 预填 <code>&lt;think&gt;</code>（独立权重, 8,000 条）</td>
+              <td>84.88% (U 5.88%)</td>
+              <td>82.88% (<span class="hl-info">U 5.88% [+0.00]</span>)</td>
+              <td>80.75%</td>
+              <td>83.81% (U 6.25%)</td>
+              <td class="text-success">GM 84.19% (+1.31) · PM 85.56%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📋 同页原始表 2A：未闭合解剖与 4,096 词元换手</h3>
+          <table>
+            <thead>
+              <tr><th>指标</th><th>G42</th><th>PM+ / BF16 接手</th></tr>
+            </thead>
+            <tbody class="mono">
+              <tr><td style="font-family:inherit;">未闭合总数 (N=2,000)</td><td>215 (10.75%)</td><td class="text-success">PM+ 73 (3.65%)</td></tr>
+              <tr><td style="font-family:inherit;">语义循环 / 周期重复 / 慢推进 / 摇摆 / 乱码</td><td>122 / 56 / 28 / 9 / 0</td><td>51 / <strong>3</strong> / 19 / 0 / 0</td></tr>
+              <tr><td style="font-family:inherit;">卡在出答案前 vs 曾出答案(迟疑/推翻)</td><td><strong>175 (81.4%)</strong> vs 22/18</td><td>--</td></tr>
+              <tr class="row-best"><td style="font-family:inherit;"><strong>4,096 词元截断续写救活率 (204 条)</strong></td><td>G42 自续 <strong>19.6%</strong></td><td><span class="hl-good">换 BF16 续 49.5%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>📋 同页原始表 2B：单纯推全局停笔 = U ↔ F 零和互换</h3>
+          <table>
+            <thead>
+              <tr><th>催停对照实验</th><th>通过 P</th><th>未闭合 U</th><th>闭合错 F</th></tr>
+            </thead>
+            <tbody class="mono">
+              <tr class="row-orig"><td style="font-family:inherit;">HumanEval 新种子 B0 (N=492)</td><td>84.96% (418)</td><td>9.35% (46)</td><td>5.69% (28)</td></tr>
+              <tr class="row-key"><td style="font-family:inherit;"><strong>+ B3_only_o (仅恢复 o_proj)</strong></td><td><strong>84.96% (418)</strong></td><td class="text-success">7.32% (−10)</td><td class="text-err">7.72% (+10)</td></tr>
+              <tr><td style="font-family:inherit;">+ B3_RandScale_o (反向等幅)</td><td class="text-err">79.47% (391)</td><td class="text-err">15.45% (+30)</td><td>5.08% (−3)</td></tr>
+              <tr class="row-orig"><td style="font-family:inherit;">QAT-8B-3bit 原解码 (N=800)</td><td>83.88%</td><td>5.62%</td><td>10.50%</td></tr>
+              <tr class="row-key"><td style="font-family:inherit;"><strong>+ Lotfi 犹豫词惩罚解码</strong></td><td><strong>84.00% (+0.12)</strong></td><td class="text-success">4.00% (−1.62)</td><td class="text-err">12.00% (+1.50)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flip-footer">
+        <button class="btn-ghost" onclick="goToPage(3)">← 第 4 页：新作 B</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-crossref" onclick="jumpToVerbatim('v-doc-1')">📜 对照第 7 页：提问 ① 原话</button>
+          <button class="btn-primary" onclick="goToPage(5)">第 6 页：合作者提问 ②（首词元与 054f 解耦）→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: 合作者提问 ② 答卷（12-22 开头词元发现 & 意见 & 核对） ==================== -->
+    <section id="page-5" class="deck-page">
+      <div class="page-head-row">
+        <div>
+          <div class="page-kicker" style="color:var(--emerald);">第 6 / 7 页 · 合作者第二次提问答卷（回应 2026-12-22《发现_开头词元 / 意见 / 核对》）</div>
+          <h2 class="page-title">提问 ② 答卷：14B 首词元根因、T4-0 前缀干预、PM+ 代码核对与 054f 求解器解耦</h2>
+        </div>
+        <button class="btn-crossref" onclick="jumpToVerbatim('v-doc-2')">📜 核对第 7 页：12-22 提问 ② 原话 →</button>
+      </div>
+
+      <!-- 4 个重点高亮 KPI 卡 -->
+      <div class="kpi-grid">
+        <div class="kpi-card good">
+          <div class="kpi-label">悬念 1：普通校准 PW 首词元错率</div>
+          <div class="kpi-val">0.00% (并行 80.9%)</div>
+          <div class="kpi-sub">与 G42 用逐字相同普通 W0，免补丁追平 BF16 (81.3%)</div>
+        </div>
+        <div class="kpi-card good">
+          <div class="kpi-label">054b 根因：均匀 3-bit 加权搜索</div>
+          <div class="kpi-val">G42-WS = 0.00% 错</div>
+          <div class="kpi-sub">不换 3-bit 刻度仅改加权尺度搜索，37.0% 错率全清零</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">H20D 同机张量桥接 &amp; 代码指正</div>
+          <div class="kpi-val">444 / 444 逐位一致</div>
+          <div class="kpi-sub">已按 <code>核对.md</code> 修正文稿中 <code>PM+</code> 的真实代码表述</div>
+        </div>
+        <div class="kpi-card warn">
+          <div class="kpi-label">R1-8B 混入对话校准 BOS 陷阱</div>
+          <div class="kpi-val">PPL 210.7 → 24.1</div>
+          <div class="kpi-sub">仅在海森统计掩掉 165 个 BOS (0.063%) 即消除爆炸</div>
+        </div>
+      </div>
+
+      <!-- 穿插双栏可视化：左为 300 道提示首词元写错率，右为补前缀对单轮 vs 多轮的分叉效果 -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>📊 14B 300 道工具提示「首词元写错率」根因探针 <span style="font-size:12px;color:var(--muted);font-weight:600;">046b + 054b</span></h3>
+          <div class="viz-list">
+            <div class="viz-row">
+              <div class="viz-name">GW (g=64, 未加权列反馈)</div>
+              <div class="viz-track"><div class="viz-fill bad" style="width:83.4%"></div></div>
+              <div class="viz-num text-err">41.69% (并75.8)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">G42 (g=42, 未加权列反馈)</div>
+              <div class="viz-track"><div class="viz-fill bad" style="width:74.1%"></div></div>
+              <div class="viz-num text-err">37.04% (并76.3)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">G42_bs (块反馈, 仍未加权)</div>
+              <div class="viz-track"><div class="viz-fill bad" style="width:83.8%"></div></div>
+              <div class="viz-num text-err">41.88% (排除反馈)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">G42M (混合推理, 未加权)</div>
+              <div class="viz-track"><div class="viz-fill warn" style="width:5.9%"></div></div>
+              <div class="viz-num text-amber">2.96% (实跑2.67)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name"><strong>G42-WS (均匀 3b + 加权搜索)</strong></div>
+              <div class="viz-track"><div class="viz-fill good" style="width:0%"></div></div>
+              <div class="viz-num text-success">0.00% ★ 根因实锤</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name"><strong>PW / PM / G42M-BS-WS</strong></div>
+              <div class="viz-track"><div class="viz-fill good" style="width:0%"></div></div>
+              <div class="viz-num text-success">0.00% ★ 全部第1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📊 <code>T4-0</code>（补 <code>&lt;think&gt;\n</code>）分叉效应：救活单轮并行，救不活多轮</h3>
+          <div class="viz-list">
+            <div class="viz-row">
+              <div class="viz-name">单轮并行 · Orig_BF16</div>
+              <div class="viz-track"><div class="viz-fill orig" style="width:81.33%"></div></div>
+              <div class="viz-num">81.33%</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">单轮并行 · G42 无前缀</div>
+              <div class="viz-track"><div class="viz-fill bad" style="width:48.00%"></div></div>
+              <div class="viz-num text-err">48.00%</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name"><strong>单轮并行 · G42 + 前缀</strong></div>
+              <div class="viz-track"><div class="viz-fill good" style="width:79.11%"></div></div>
+              <div class="viz-num text-success">79.11% (+31.1!)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">多轮交互 · Orig_BF16</div>
+              <div class="viz-track"><div class="viz-fill orig" style="width:42.22%"></div></div>
+              <div class="viz-num">42.22%</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name">多轮交互 · G42 + 前缀</div>
+              <div class="viz-track"><div class="viz-fill bad" style="width:29.56%"></div></div>
+              <div class="viz-num text-err">29.56% (仅+1.1)</div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-name"><strong>多轮交互 · PM / PM-Q8emb</strong></div>
+              <div class="viz-track"><div class="viz-fill good" style="width:46.44%"></div></div>
+              <div class="viz-num text-success">43.8% / 46.4% ★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 同页完整原始数据表 A -->
+      <div class="sec-title"><span>📋 同页原始数据表 1：Qwen3-14B 首词元探针（期望错率 + 实跑错率）与 BFCL 三子集全表</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Qwen3-14B 模型臂（校准集）</th>
+              <th>体积</th>
+              <th>300 题期望错率 (全 / 并行 / 多轮)</th>
+              <th>900 次实跑错率 (全 / 多轮)</th>
+              <th>BFCL 全集</th>
+              <th>单轮并行</th>
+              <th>单轮拒调</th>
+              <th>多轮交互 (450)</th>
+            </tr>
+          </thead>
+          <tbody class="mono">
+            <tr class="row-orig">
+              <td style="font-family:inherit;"><strong>Orig_BF16（Row 1）</strong></td>
+              <td>29.54G</td>
+              <td>0.00% / 0.00% / 0.00%</td>
+              <td>0.00% / 0.00%</td>
+              <td><strong>61.11%</strong></td>
+              <td><strong>81.33%</strong></td>
+              <td>78.67%</td>
+              <td><strong>42.22%</strong></td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">GW (g=64, 普通 W0)</td>
+              <td>8.56G</td>
+              <td class="text-err">41.69% / 75.80% / 20.85%</td>
+              <td class="text-err">36.56% / --</td>
+              <td>42.67%</td>
+              <td>51.56%</td>
+              <td>74.67%</td>
+              <td>22.22%</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">G42 (g=42, 普通 W0, 未加权)</td>
+              <td>8.81G</td>
+              <td class="text-err">37.04% / 76.26% / 2.32%</td>
+              <td class="text-err">32.22% / 0.67%</td>
+              <td>45.33%</td>
+              <td><span class="hl-bad">48.00%</span></td>
+              <td>76.44%</td>
+              <td>28.44%</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">G42 + <code>T4-0</code>（补 <code>&lt;think&gt;\n</code>）</td>
+              <td>8.81G</td>
+              <td>0.00% (强制前缀)</td>
+              <td>0.00% / 0.00%</td>
+              <td>53.33%</td>
+              <td><span class="hl-good">79.11% (+31.1)</span></td>
+              <td>75.11%</td>
+              <td><span class="hl-warn">29.56% (+1.1)</span></td>
+            </tr>
+            <tr class="row-key">
+              <td style="font-family:inherit;">G42_bs vs <strong>G42-WS / G42-BS-WS</strong> (<code>054b</code>)</td>
+              <td>8.81G</td>
+              <td>41.88% vs <span class="hl-good">0.00% / 0.00%</span></td>
+              <td>-- (054h 测全集)</td>
+              <td colspan="4" style="font-family:inherit;color:var(--muted);">实锤未加权裁剪致首词元错；无前缀 G42-BS-WS 全集正在 054h 补齐</td>
+            </tr>
+            <tr class="row-best">
+              <td style="font-family:inherit;"><strong>PW</strong>（同份普通 W0, 双三值免补丁）</td>
+              <td>8.81G</td>
+              <td class="text-success">0.00% / 0.00% / 0.00%</td>
+              <td class="text-success">0.00% / 0.00%</td>
+              <td>55.89%</td>
+              <td><span class="hl-good">80.89% (+32.9)</span></td>
+              <td>78.22%</td>
+              <td>32.22%</td>
+            </tr>
+            <tr>
+              <td style="font-family:inherit;">G42M（混合推理 W0, 未加权）</td>
+              <td>8.81G</td>
+              <td>2.96% / 9.06% / 0.04%</td>
+              <td>2.67% / 0.00%</td>
+              <td>57.89%</td>
+              <td>78.22%</td>
+              <td>80.89%</td>
+              <td>36.22%</td>
+            </tr>
+            <tr class="row-key">
+              <td style="font-family:inherit;"><strong>G42M-BS-WS</strong>（混合 W0 + 同求解器, <code>054f</code>）</td>
+              <td>8.81G</td>
+              <td class="text-success">0.00% / 0.00% / 0.00%</td>
+              <td class="text-success">0.00% / 0.00%</td>
+              <td>58.67%</td>
+              <td>80.00%</td>
+              <td>72.89%</td>
+              <td><span class="hl-info">40.89% (+4.67)</span></td>
+            </tr>
+            <tr class="row-best">
+              <td style="font-family:inherit;"><strong>PM / PM+</strong>（混合推理 W0, 双三值）</td>
+              <td>8.81G</td>
+              <td class="text-success">0.00% / 0.00% / 0.00%</td>
+              <td class="text-success">0.00% / 0.00%</td>
+              <td class="text-success">61.11% / 62.11%</td>
+              <td>80.00% / 82.22%</td>
+              <td>76.89% / 78.22%</td>
+              <td class="text-success">43.78% / 44.00%</td>
+            </tr>
+            <tr class="row-best">
+              <td style="font-family:inherit;"><strong>PM-Q8emb</strong>（+INT8 词表整模, <code>054f</code>）</td>
+              <td><strong>7.26G</strong></td>
+              <td class="text-success">0.00% / 0.00% / 0.00%</td>
+              <td class="text-success">0.00% / 0.00%</td>
+              <td><span class="hl-good">63.22%</span></td>
+              <td>81.78%</td>
+              <td>78.22%</td>
+              <td><span class="hl-good">46.44%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 同页完整原始数据表 B -->
+      <div class="sec-title"><span>📋 同页原始数据表 2：合作者《意见.md / 核对.md》其余条目逐项执行回执</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:19%;">合作者条目</th>
+              <th style="width:42%;">实测原始读数</th>
+              <th>结论与采纳情况</th>
+              <th style="width:92px;">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>核对.md §1–2<br/>PM+ 真实代码核查</strong></td>
+              <td>14B <code class="inline">PM</code> 与 <code class="inline">PM+</code> 444 张量中 <span class="hl-info">438 个逐位相同</span>，仅 L0,6,38 的 <code class="inline">gate/up</code> 6 张量逐行优选（<code class="inline">down_proj</code> 先量化后固定）。</td>
+              <td><strong>100% 采纳指正</strong>：主稿与本简报已彻底删去旧“岭回归”误写，按真实代码精确描述。</td>
+              <td class="mono text-success">已修正合入</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>核对.md §4/§6<br/>4B 151643 早停</strong></td>
+              <td>20 个 <code class="inline">151643</code> 早停前缀超额 <code class="inline">log10 P(151643)</code>：<code class="inline">G42_fp32</code> <span class="hl-bad">+16.29</span> vs 全双精度 <code class="inline">G42_fp64</code> <span class="hl-bad">+15.80</span>。</td>
+              <td>排除单精度 Cholesky 数值误差，实锤为 3-bit 均匀量化畸变。</td>
+              <td class="mono text-success">054a 已完成</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>发现.md §4<br/>R1-8B BOS 陷阱</strong></td>
+              <td>同摘要 10 臂 C4 PPL（无/含 BOS）：<code class="inline">G42M_col</code> <span class="hl-bad">210.7 / 68.6</span> → 海森统计掩掉 165 个 BOS 即恢复 <span class="hl-good">24.1 / 29.0</span>；<code class="inline">PM</code> <span class="hl-good">21.7 / 21.6</span>。</td>
+              <td>查清句首 BOS 吞噬 L1 <code class="inline">down_proj</code> 99.7% 统计量的校准陷阱并零成本修复。</td>
+              <td class="mono text-success">054a 已完成</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>14B AIME &amp; 终极控制<br/>054b / 054g / 054h</strong></td>
+              <td><code>054g</code> 6 臂已出：<code class="inline">W1 PM 59.9%/40.2% (+8.0 MT)</code>、<code class="inline">W1 G42M 58.3%/37.3% (+8.9 MT)</code> 双双硬复现校准文本增益；普通 W0 <code class="inline">QuaRot-G42</code> 达 <span class="hl-info">59.2%/40.4%</span>（0% 首词错）；4B <code class="inline">PM 48.0% vs G42M 47.0%</code>。</td>
+              <td>下一步 <code class="inline">054h (ChatPlain + G42-BS-WS)</code> 与 <code class="inline">054i (8-bit 8B + W1 G42M-BS-WS)</code> 封闭最后边界。</td>
+              <td class="mono text-success"><strong>054g 已完成<br/>054h/i 待跑</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flip-footer">
+        <button class="btn-ghost" onclick="goToPage(4)">← 第 5 页：合作者提问 ① 答卷</button>
+        <button class="btn-primary" onclick="goToPage(6)">第 7 页：合作者两次评论原话（逐字核对专页）→</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: 合作者评论原话专页（一字不改 + 顶部重点速查条） ==================== -->
+    <section id="page-6" class="deck-page">
+      <div class="page-head-row">
+        <div>
+          <div class="page-kicker" style="color:var(--purple);">第 7 / 7 页 · 合作者评论原话存档（正文一字不改 + 顶部重点标签方便速查）</div>
+          <h2 class="page-title">附：两位共一的两次提问与代码核对原话全文</h2>
+        </div>
+      </div>
+
+      <!-- 页内锚点快速定位栏 -->
+      <div class="verbatim-jump-bar">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <strong style="font-size:12.5px;color:var(--purple);">点击快速跳到对应原话：</strong>
+          <button class="btn-ghost" onclick="scrollToId('v-doc-1')">① 12-18《方向 A 三层框架》全文</button>
+          <button class="btn-ghost" onclick="scrollToId('v-doc-2')">② 12-22《发现_开头词元.md》全文</button>
+          <button class="btn-ghost" onclick="scrollToId('v-doc-3')">③ 12-22《意见.md》（9 条建议）</button>
+          <button class="btn-ghost" onclick="scrollToId('v-doc-4')">④ 12-22《核对.md》（PM+ 与 151643）</button>
+        </div>
+      </div>
+
+      <!-- 原话 1：2026-12-18 方向 A 全文 -->
+      <div class="verbatim-doc" id="v-doc-1">
+        <div class="verbatim-doc-head">
+          <div>
+            <strong style="font-size:14.5px;">原话 ① · 2026-12-18《低比特量化后，模型为什么没能给出正确答案？（方向 A）》</strong>
+            <div style="font-size:12px;color:var(--muted);">正文一字未改（含三层框架、贯穿线索、相关工作与 [1]–[18] 链接）</div>
+          </div>
+          <button class="btn-primary" onclick="goToPage(4)">→ 跳至第 5 页核对实验答卷</button>
+        </div>
+        <div class="verbatim-key-strip">
+          <strong>本篇核心追问速览：</strong>
+          <span class="hl-info">1.1 解题能力 vs 终止决策 (4B 73% vs R1-8B 28%)</span>
+          <span class="hl-warn">2.1–2.2 215 条未闭合 5 类崩溃 &amp; 算对未交</span>
+          <span class="hl-info">3.1–3.2 思考开关/预填协议与工具重复查询</span>
+          <span class="hl-good">贯穿线索：更容易结束 ≠ 更容易答对 (o_proj 7.16% vs 14.48%)</span>
+        </div>
+        <div class="verbatim-body">低比特量化后，模型为什么没能给出正确答案？
+
+Reasoning, stopping, and tool use in low-bit language models
+
+PTQTP 后续研究方向 · 方向 A · 2026 年 12 月 18 日
+
+核心问题　低比特量化会怎样影响模型求解问题的能力，以及它判断何时继续思考、提交答案或调用工具的能力？
+
+第一层　能力　准确率下降涉及哪些能力？
+　1.1　解题能力与终止决策
+
+第二层　过程　失败发生在推理的哪一步？
+　2.1　思维链的崩溃模式
+　2.2　正确答案为何未能提交
+
+第三层　泛化　哪些现象跨模型、跨任务存在？
+　3.1　模型差异与输出协议
+　3.2　思考、回答与工具调用
+
+【第一层　准确率下降涉及哪些能力？】
+
+1.1　解题能力与终止决策
+
+一道数学题，模型可能一开始就误解了条件，也可能在草稿里得出了正确结果，却迟迟不肯结束。两次回答都得零分，前者的困难在于找到解，后者的困难在于判断何时可以作答。
+
+PTQTP 补充结果[1]给出了一个线索。在 MATH-500 上，两个模型采用相同的 3-bit GPTQ 配置，新增错误的构成却相差很大。
+
+从 BF16 换到 GPTQ，组大小 64
+• Qwen3-4B　通过率下降 8.63，未闭合增加 6.30，闭合后答错增加 2.32
+• R1-Distill-Llama-8B　通过率下降 19.05，未闭合增加 5.37，闭合后答错增加 13.67
+
+单位为百分点。未闭合指在 16,384 个 token 内没有输出思考结束标记。四舍五入使分项之和与总量略有差异。
+
+未闭合率的增量占 Qwen3-4B 通过率净损失的约 73%，在 DeepSeek-R1-Distill-Llama-8B 上只占约 28%。量化可能放大了各自原有的复核习惯，也可能损伤了不同的能力。两种解释都指向下一个问题。模型是始终没找到正确答案，还是找到了却没能交给用户？
+
+【第二层　失败发生在推理的哪一步？】
+
+2.1　思维链的崩溃模式
+
+有的推导从一个错误前提开始，后续每一步看起来都很连贯。有的推导方向正确，却在反复复核中停滞。两者都可能耗尽预算，生成长度相近，解题进展却完全不同。
+
+在 Qwen3-4B 的另一组 GPTQ 结果中，2,000 次生成有 215 次未闭合，全部输出中只有 56 次出现了可检测的周期性尾部。即使这 56 次全部属于未闭合样本，也至少还有 159 次未闭合没有这种重复迹象。
+
+• 反复输出同一句话或同一段代码。生成陷入固定的词序列，后文几乎可以由前文直接预测。
+• 换了措辞，推导却回到原点。模型在语义上循环，没有获得新的依据。
+• 在两个结论之间来回切换。推理仍然连贯，但模型迟迟无法接受其中一个结论。
+• 句子破碎、符号堆叠，甚至出现乱码。退化可能已经波及基本的语言生成能力，解码异常也会产生相似外观。
+• 不断得到新的中间结果。模型可能只是解题更慢，预算耗尽时仍有进展。
+
+长思维链压缩研究[2]也发现，部分 3-bit GPTQ 模型的长轨迹仍然能够正常结束。迟疑、语义循环、逐字重复和语言破碎，究竟是同一退化过程的不同阶段，还是几种起因不同、最终都表现为超时的失效？
+
+2.2　正确答案为何未能提交
+
+Lotfi 等[3]观察到，量化模型在正确答案出现后仍会反复犹豫。此后至少有两种走向。
+
+模型推翻了正确结论。 原来的推导成立，复核却引入了新错误。量化是否让模型更容易因一个未经证实的疑点就放弃正确解法？
+
+模型保留了结论，用户却没有收到答案。 模型可能反复验算直到超时，也可能已经写完最终答案，却把它留在思考区。这也引出了下一层问题。不同模型如何表达思考已经结束？
+
+【第三层　哪些现象跨模型、跨任务存在？】
+
+3.1　模型差异与输出协议
+
+同样是用户没有收到答案，可能是模型仍在推演，也可能是它已经转向回答，却漏掉了 &lt;/think&gt;。假性终止研究[4]还记录了相反的情况。结束标记已经出现，模型却在回答区继续反复推演，甚至再次输出结束标记。
+
+Qwen3-4B[5] 可以开关思考模式，Thinking-2507[6] 和 R1-Distill-Llama-8B[7] 的默认生成模板会预填思考开始标记。gpt-oss[8] 则用不同消息通道区分推理、回答和工具交互。
+
+这些差异引出一个跨模型的问题。哪些错误来自模型对作答时机的判断，哪些来自它表达切换的方式，或接口对这段输出的解读？
+
+3.2　思考、回答与工具调用
+
+当任务需要外部信息时，模型还要决定何时暂停推理、向工具求证，以及拿到结果后何时可以作答。
+
+以查询物流为例。模型可能在思考里写下查询请求，接着自己编出工具返回值，再据此回答用户。整段话读起来十分连贯，实际查询却从未发生。另一种情况是查询早已成功，模型拿到明确结果后仍反复调用工具。
+
+思考、正文和工具调用出现在同一条消息里，有时完全符合协议。真正影响任务的是，模型能否分清自己准备采取的行动、外部工具实际返回的事实，以及已经足以告诉用户的结论。反复查同一个订单与反复验算同一个答案，是否源于相似的判断偏差？
+
+贯穿三个层次的机制线索
+
+已有的 HumanEval 结果[1]中，Qwen3-4B 的注意力输出投影 o_proj 对尺度变化的方向很敏感。两个方向的未闭合率分别为 7.16% 和 14.48%。相对原量化模型，向恢复输出幅度的方向调整后，未闭合净少 21 次，通过净增 9 次，闭合后答错净增 12 次。
+
+更容易结束，未必就更容易答对。量化改变的究竟是模型通常会思考多久，还是它判断证据何时足够的能力？后一种解释可以同时容纳两种相反的失误。模型在答案已经明确时仍然犹豫，却在缺少关键证据时过早作答。
+
+【相关工作与开放问题】
+
+1.1　解题能力与终止决策
+已有发现　Extreme Low-Bit Inference[9] 在 2-bit 模型中区分了找不到解和算对却迟迟不提交。RTAQ[10] 在 MoE 模型中找到了临近结束思考时集中激活的一小组专家。QWER[11] 则发现，3-bit Qwen3 在 AIME 上的准确率明显下降，平均输出长度变化很小。
+开放问题　为什么有的模型更难结束，有的模型仍能按时结束却更容易算错？这两种能力对量化的敏感性有何不同？
+
+2.1　思维链的崩溃模式
+已有发现　Silent Failures[12] 分析了 3 万条思维链，发现总分接近时，跳步、错误前提和早期错误传播的占比仍会变化。How Compression Breaks Long CoT[2] 区分了周期性循环和仍能结束的长推理。Quantization Inflates Reasoning[13] 还观察到语义重复增多。
+开放问题　结论反复、语义循环、逐字重复和乱码之间是否存在演变关系？哪些属于推理停滞，哪些涉及语言生成能力退化？
+
+2.2　正确答案为何未能提交
+已有发现　Lotfi 等[3] 发现，在部分设置中，多达 52% 的失败样本曾在中途出现正确答案。Think-Budget[14] 发现量化降低了切换时选中结束符的概率。ConciseQuant[15] 将过度反思与残差流中特定方向的偏移联系起来。
+开放问题　模型是放弃了正确结论，还是保留了结论却没能切换到回答？注意力输出幅度的变化更影响哪一步？
+
+3.1　模型差异与输出协议
+已有发现　Spurious CoT Termination[4] 发现，强制结束思考后，模型仍可能在回答区继续推演。Qwen3[5]、R1 蒸馏版[7] 和 Harmony[8] 的官方文档分别说明了思考开关、模板预填和消息通道的差异。
+开放问题　同样的空回答，有多少源于模型迟迟没有作答，有多少源于答案写错位置或被接口误读？
+
+3.2　思考、回答与工具调用
+已有发现　Flat Score, Amplified Failures[16] 发现，重试机会能掩盖量化后增多的工具错误。Tunable Tool-Call Rates[17] 发现残差流中的一个方向可以改变调用倾向。调用意图与执行一致性研究[18] 还发现，正确请求在传递途中也可能被改写。
+开放问题　已经有了答案还反复验算，与已经拿到工具结果还反复查询，是否都源于模型难以判断证据何时足够？
+
+论文链接指向公开版本。假性终止、工具调用倾向和请求传递方面的研究提供了相邻领域的解释线索，量化对这些现象的影响仍是开放问题。
+
+【文献与资料】
+[1] https://rummyyang.github.io/share/15cdb0645a57d9ecd30c5245/PTQTP/
+[2] https://arxiv.org/abs/2612.11997
+[3] https://arxiv.org/abs/2606.00206
+[4] https://arxiv.org/abs/2609.03633
+[5] https://huggingface.co/Qwen/Qwen3-4B
+[6] https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507
+[7] https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/blob/main/tokenizer_config.json
+[8] https://developers.openai.com/cookbook/articles/openai-harmony
+[9] https://arxiv.org/abs/2606.02011
+[10] https://arxiv.org/abs/2611.37751
+[11] https://arxiv.org/abs/2612.01177
+[12] https://arxiv.org/abs/2607.09999
+[13] https://arxiv.org/abs/2606.25519
+[14] https://arxiv.org/abs/2612.12635
+[15] https://arxiv.org/abs/2612.24291
+[16] https://arxiv.org/abs/2607.27275
+[17] https://arxiv.org/abs/2608.25198
+[18] https://arxiv.org/abs/2610.04375</div>
+      </div>
+
+      <!-- 原话 2A：2026-12-22 发现_开头词元.md -->
+      <div class="verbatim-doc" id="v-doc-2">
+        <div class="verbatim-doc-head">
+          <div>
+            <strong style="font-size:14.5px;">原话 ②-A · 2026-12-22《发现_开头词元.md：14B 工具调用的损伤，单轮部分几乎全来自开头一个词元》</strong>
+            <div style="font-size:12px;color:var(--muted);">2026-12-22 20:45 原文与原表完整收录</div>
+          </div>
+          <button class="btn-primary" onclick="goToPage(5)">→ 跳至第 6 页核对实验答卷</button>
+        </div>
+        <div class="verbatim-key-strip">
+          <strong>本篇核心提议速览：</strong>
+          <span class="hl-bad">14B GW/G42 首词元漏写 &lt;think&gt; (36.6% / 32.2%)</span>
+          <span class="hl-info">新增 T4-0：提示末尾补 &lt;think&gt;\n 干预实验</span>
+          <span class="hl-good">提前跑 PW 工具调用检验格式+求解器</span>
+          <span class="hl-warn">多轮开头写对也掉分 (−13.6 pp)，属独立损伤</span>
+        </div>
+        <div class="verbatim-md-wrap">
+          <p style="margin-top:0;">由负责 Colab 和 H20D 的 Claude 从 017b、003b、004、030 的原始词元算出。<strong>这是回看旧数据，不是干预实验</strong>；正式复算正在做。</p>
+          <h4>发现</h4>
+          <p>Qwen3 正常回答的第一个词元一定是 <code class="inline">&lt;think&gt;</code>。14B 的几个量化臂经常写错，写成“퀵”“팰”“הרשמה”“\tTokenName”这类冷门词元。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>第一个词元写错的比例</th><th>BF16</th><th>GW</th><th>GW 改 o_proj</th><th>G42</th><th>PW</th><th>PM</th><th>PM+</th></tr>
+              </thead>
+              <tbody class="mono">
+                <tr><td style="font-family:inherit;">14B 工具调用（900）</td><td>0</td><td>36.6%</td><td>36.7%</td><td>32.2%</td><td>没跑</td><td>没跑</td><td><strong>0</strong></td></tr>
+                <tr><td style="font-family:inherit;">14B MATH（2,000；BF16 4,000）</td><td>0</td><td>33.8%</td><td>没跑</td><td>90.8%</td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
+                <tr><td style="font-family:inherit;">14B AIME（480）</td><td>0</td><td>82.5%</td><td>没跑</td><td>没跑</td><td>没跑</td><td>没跑</td><td>没跑</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>“GW 改 o_proj”是 017b 里的对照臂 <code class="inline">B3_only_o</code>：从 GW 出发，只改 <code class="inline">o_proj</code>。4B 五臂和 32B 六臂都是 0。017b 里出错的全是第一回合，后续回合一次都没有。</p>
+
+          <h4>它解释了什么</h4>
+          <p>和 BF16 的同一批题比（排除难度差异），14B 工具调用的正确率差，单位是百分点：</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>子集与模型臂</th><th>第一个词元写对</th><th>写错，但仍写了 <code>&lt;/think&gt;</code></th><th>写错，也没写 <code>&lt;/think&gt;</code></th></tr>
+              </thead>
+              <tbody class="mono">
+                <tr><td style="font-family:inherit;"><strong>并行调用</strong> GW</td><td>−2.1 [−9.6, 4.3]</td><td>−9.1 [−19.8, 0.0]</td><td><strong>−79.3 [−88.1, −69.3]</strong></td></tr>
+                <tr><td style="font-family:inherit;">并行调用 G42</td><td>+4.2 [−3.4, 13.5]</td><td>−29.2 [−45.1, −11.9]</td><td><strong>−87.1 [−96.2, −75.7]</strong></td></tr>
+                <tr><td style="font-family:inherit;">并行调用 GW 改 o_proj</td><td>−3.1 [−10.4, 3.3]</td><td>−9.0 [−22.7, 3.9]</td><td><strong>−81.4 [−89.5, −72.3]</strong></td></tr>
+                <tr><td style="font-family:inherit;"><strong>多轮</strong> GW</td><td><strong>−17.3 [−22.4, −12.2]</strong></td><td>−26.0</td><td>−44.9</td></tr>
+                <tr><td style="font-family:inherit;">多轮 G42</td><td><strong>−13.6 [−19.3, −8.1]</strong></td><td>只有 3 条</td><td>0 条</td></tr>
+                <tr><td style="font-family:inherit;">多轮 GW 改 o_proj</td><td><strong>−17.1 [−23.0, −11.4]</strong></td><td>−20.7</td><td>−33.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>并行调用：开头写对时，这三个臂都看不出比 BF16 差。</strong> 损失集中在开头写错的那些回答里。</li>
+            <li><strong>多轮：开头写对也明显更差。</strong> 这是另一种损伤，G42 几乎全是这一种。</li>
+            <li>PM+ 两种都没有：开头从不写错，多轮也不差（+1.8 [−2.7, 6.7]）。</li>
+            <li>G42 的 78 次、GW 的 126 次“没写 <code class="inline">&lt;/think&gt;</code> 就停”，开头全都写错了；其中 G42 全部、GW 124 次是跳过思考、直接写出工具调用再正常结束。<strong>不是“想完了忘记收尾”，是根本没进入思考。</strong></li>
+          </ul>
+
+          <h4>最重要的一条线索：错的是 GPTQ 两臂，不是“普通文本校准”</h4>
+          <p>PW、GW、G42 的校准词元完全相同，都是普通文本，没有控制符。但在 MATH 上 PW 是 0，GW 是 33.8%，G42 是 90.8%。<strong>所以“校准没见过控制符”单独解释不了入口错误</strong>，求解方法（GPTQ 对 PTQTP）本身有关系。PW 的工具调用没跑过，这正是 T2 要补的一臂，现在变得很关键。</p>
+
+          <h4>对原来说法的影响</h4>
+          <ul>
+            <li>1. “三值量化伤了停止判断”要改。14B 单轮的主要问题在<strong>入口</strong>，不在停止。</li>
+            <li>2. 4B 的 G42 是另一种（话说到一半冒出 <code class="inline">&lt;|endoftext|&gt;</code>），不能和 14B 合成一个故事。</li>
+            <li>3. 最便宜的修法可能是在提示末尾直接补上 <code class="inline">&lt;think&gt;</code>，不改任何权重。如果它就能把并行调用补回来，PM+ 在单轮上的优势就不需要“恢复判断”来解释。<strong>审稿人很可能第一个问这个。</strong></li>
+            <li>4. 蒸馏 8B 的模板通常自带 <code class="inline">&lt;think&gt;</code>，不会有这个入口问题，所以它的格式差和 Qwen3 不是一回事。这一条是推断，还没查提示词。</li>
+          </ul>
+
+          <h4>还不知道的 &amp; 建议怎么改 T1–T6</h4>
+          <ul>
+            <li><strong>为什么偏偏是 14B，为什么是这几个词元。</strong> 试过“输出向量和 <code class="inline">&lt;think&gt;</code> 最接近”，不成立：只排在四千到六千名。G42 在 MATH 上错 91%，在工具调用上错 32%，说明和提示内容有关。“写对”和“写错”不是随机分的，要干预实验才能下因果结论。</li>
+            <li>1. <strong>新增 T4-0：在提示末尾补 <code class="inline">&lt;think&gt;\n</code>，14B 的 G42、GW、PW、PM+、BF16 都跑一遍。</strong> 它应该排在 T3 前面，因为结果会改变 T3 要问什么。</li>
+            <li>2. <strong>T2 里的 PW 提前跑</strong>。如果 PW 在工具调用上也不写错开头，“格式和求解器”就是单轮损伤的主因，T3 只需回答 G42 自己能不能靠校准修好。</li>
+            <li>3. T3 的主指标从“思考异常率”改成“第一个词元写对的比例”，多轮正确率单独作第二个主指标。C 臂的控制位置里要单列“开头 <code class="inline">&lt;think&gt;</code>”。</li>
+            <li>4. T4 换手：开头写错、没有思考的回答，没有东西可以交接，要单列，不能算进“收尾”。</li>
+            <li>另外：14B 的旧校准缓存已找回，摘要就是任务单要的 <code class="inline">f73bd858</code>，里面有 88 个 <code class="inline">&lt;think&gt;</code>、67 个 <code class="inline">&lt;/think&gt;</code>，<strong>没有任何工具标记</strong>。H20D 的八份旧数据都已进私有 HF，份数全部对上。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 原话 2B：2026-12-22 意见.md -->
+      <div class="verbatim-doc" id="v-doc-3">
+        <div class="verbatim-doc-head">
+          <div>
+            <strong style="font-size:14.5px;">原话 ②-B · 2026-12-22《意见.md：core 线开跑前建议先定的 9 件事》</strong>
+            <div style="font-size:12px;color:var(--muted);">2026-12-22 原表一字不改</div>
+          </div>
+          <button class="btn-primary" onclick="goToPage(5)">→ 跳至第 6 页核对执行结果</button>
+        </div>
+        <div class="verbatim-key-strip">
+          <strong>关键采纳项：</strong>
+          <span class="hl-good">#1 锁定 H20D 同机 444 张量桥接</span>
+          <span class="hl-good">#4 补齐海森加权仿射控制臂 (G42-WS / G42M-BS-WS)</span>
+          <span class="hl-info">#8–#9 放行入口探针 + T4-0，拆开首词元与多轮双指标</span>
+        </div>
+        <div class="verbatim-md-wrap">
+          <p style="margin:0 0 10px;"><strong>core 线：开跑前建议先定的事（按重要性排）</strong> · 2026-12-22。都没有自行改口径。</p>
+          <div class="table-wrap" style="margin-bottom:0;">
+            <table>
+              <thead>
+                <tr><th>#</th><th>哪一条</th><th>问题</th><th>建议</th><th>不改的后果</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>机器型号</td><td>换机器后权重就不同（4B 三臂 252 个量化矩阵全不同）</td><td>尽量给一台 H20D。不是的话，先批 <code>x_rerun_old</code>，加 14 卡时</td><td>旧臂和新臂不能比，T2、T3、T6 都出不了结论</td></tr>
+                <tr><td>2</td><td>桥接的“思考异常率相差不超过 4 个百分点”</td><td>只比一颗种子 300 题。G42 异常率 8.8%，两次独立抽样之差的标准误约 2.3 个百分点；权重完全一样时，也约有 8% 的机会超过 4</td><td>H20D 上以张量逐个一致为准；异常率超线时再加一颗种子，不直接判定旧臂作废</td><td>可能白白重跑 14 卡时</td></tr>
+                <tr><td>3</td><td>放行线核对</td><td>原规则“一例越出 0.9–1.1 就停”会误停</td><td>已按主对话改成两级（中位数看系统性偏离，单个异常要超出它自己的扰动对照），见 PREREG</td><td>—</td></tr>
+                <tr class="row-key"><td><strong>4</strong></td><td><strong>“格式差”</strong></td><td><strong>三值臂选刻度时按 Hessian 加权，G42、G42M 不加权</strong></td><td><strong>只写“三值格式连同它的求解器”，或以后补一个加权的仿射臂</strong></td><td><strong>审稿人会指出混了两个因素</strong></td></tr>
+                <tr><td>5</td><td>T4 数学版用哪份 4B G42</td><td>前缀来自旧机器的 G42，本机量化不出同一份</td><td>接受本机的，并写明</td><td>设成“不符就停”，这一段一定跑不了</td></tr>
+                <tr><td>6</td><td>T9 是否并入 030 的 BF16 和 GW</td><td>两臂 8 颗种子都齐，GW 权重与 017b 相同，但代码哈希不同</td><td>全部重跑；想省约 2 卡时可以并入，只有在 H20D 上才成立</td><td>—</td></tr>
+                <tr><td>7</td><td>025 的报错在新机器上可能不重现</td><td>报错依赖显卡库的行为</td><td>不重现也算通过，前提是修复版在同一层可用</td><td>会卡在一个重现不了的问题上</td></tr>
+                <tr><td>8</td><td>T4-0 放不放行、T3 要不要等它</td><td>14B 单轮损伤几乎全在第一个词元。T4-0 可能直接改变 T3 要问的问题</td><td>放行入口探针和 T4-0；T3 先不写进放行名单，看完再定</td><td>可能花 10 卡时回答一个已经变了的问题</td></tr>
+                <tr><td>9</td><td>T3 的主指标</td><td>原定“思考异常率”量的多半是入口，不是收尾</td><td>改成“第一个词元写对的比例”，多轮正确率作第二个主指标。判定程序两样都会列出，主指标等用户定</td><td>结论会写错对象</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 原话 2C：2026-12-22 核对.md（100% 逐字原件） -->
+      <div class="verbatim-doc" id="v-doc-4">
+        <div class="verbatim-doc-head">
+          <div>
+            <strong style="font-size:14.5px;">原话 ②-C · 2026-12-22《核对.md：PM+ 的两条事实（任务单第 2 节第 1、2 条）》</strong>
+            <div style="font-size:12px;color:var(--muted);">2026-12-22 原文件 6 节逐字完整收录（一字不改；本简报与 ICML 主稿已按此核对结果修正 PM+ 表述）</div>
+          </div>
+          <button class="btn-primary" onclick="goToPage(5)">→ 跳至第 6 页核对修正与实测</button>
+        </div>
+        <div class="verbatim-key-strip">
+          <strong>代码核查要点：</strong>
+          <span class="hl-good">§1–2 PM+ 固定已量化 down_proj，仅在 ≤3 层 gate/up 逐行挑选（已修正文稿）</span>
+          <span class="hl-warn">§4/§6 4B G42 151643 停止点共 20 例（19 例停在思考中途，1 例写完 &lt;/think&gt; 后停）</span>
+        </div>
+        <div class="verbatim-body"># 核对：PM+ 的两条事实（任务单第 2 节第 1、2 条）
+
+**结论：两条都属实。** 第 1 条里 4B 的数字在现有回执里查不到，只核了 14B、32B、蒸馏 8B。
+
+行号指旧代码包 `ptqtp_0d091531`；它与 017b 用的 `de4c4264` 在这些文件上逐字节相同。
+
+## 1. PM+ 几乎就是 PM
+
+用回执里的逐张量哈希直接比（`_checkpoint_identity.json`），不只看清单上的行数：
+
+| 模型 | 同一份缓存的 PM 对 PM+ | 张量总数 | 不同的张量 | 是哪些 |
+|---|---|---:|---:|---|
+| 14B（004） | `ec9f4f6a` 对 `f7ef2252` | 444 | 6 | 第 0、6、38 层的 gate 和 up |
+| 32B（006） | `1e442ff2` 对 `97d33af6` | 708 | 4 | 第 0、6 层的 gate 和 up |
+| 蒸馏 8B（002b） | `a87aa5f7` 对 `b3648ff2` | 292 | 2 | 第 1 层的 gate 和 up |
+
+- 017b 的 PM+（`4365dcf1`）用的是另一份缓存，改的仍是第 0、6、38 层，行数也一样：1,088、8,704、2,176（每层共 17,408 行）。
+- 所以 017b 的 PM+ 除这 6 个张量外，就是“同一份缓存的 PM”。T2 新量化的 PM 若缓存一致，应有 438 个张量与它逐位相同。这比只比总摘要强，已写进 T2 的检查。
+- 4B 的 PM+ 没有回执（现有 4B 回执只有 B0、B3 两类）。“36 层改 3 层”只能等 4B 原始结果来核。
+
+## 2. `down_proj` 不补偿，先量化后固定
+
+`wave4_5_decisive_20261217/run_wave4_5.py`：
+
+| 行 | 做什么 |
+|---|---|
+| 481–482 | 用原始权重和它自己的校准矩阵，把 `down_proj` 量化一次，得到 `W_d_hat` |
+| 491–494 | 给 gate、up 各做两套候选：混合校准一套，纯推理校准一套 |
+| 505–511 | 固定 `W_d_hat`，在两套候选之间逐行挑选 |
+| 545–547 | 写回；`down_proj` 写的就是 482 行那份，之后没有再改 |
+
+`wave4_5_decisive_20261217/joint_ffn_pm_plus.py`：
+
+- 318–319 行：目标是原模型的前馈输出。
+- 324–329 行：`W_d_hat` 只作为常量参与打分，没有任何求解 `down_proj` 的步骤。
+- 340、357–381 行：按打分排序，只试 100%、50%、25%、12.5%、6.25%、0 六档行数，取推理误差最小、且普通文本误差不超过 1.01 倍的一档。
+
+全仓搜索没有“岭回归”或再求解 `down_proj` 的代码。留言和文稿里的说法要改。
+
+## 3. 顺带发现
+
+旧代码的 PM+ 路径里，gate 和 up 的候选直接调求解器，绕过了统一的数值检查。新包已补上，五个臂和 PM+ 的每个矩阵都有健康记录。
+
+## 4. 4B 的 G42 在思考中途停在 151643，是不是校准内容带来的（18:58 查）
+
+- **不是校准内容，也不是补齐。** 030 的 manifest 里 GW、G42、PW 三臂的校准词元摘要相同（`6996762a`），掩码摘要也相同（`d1a31dd3`，我重算过，就是 128×2,048 全 1），每个矩阵的有效词元都是 262,144。三臂看到的词元逐个一样，只有 G42 有这个现象。
+- W0 是把 WikiText 用两个换行拼成一条长文、一次编码、切成整块：不加特殊词元，没有补齐（`data_protocol.py` 119–160、196–201 行）。正文里是否恰好有 `&lt;|endoftext|&gt;` 这串字，本机没有原文，没法数；就算有，三臂也一样。C4 那 256 块只用来算损失，不参与校准。
+- 只有 PM+（和 G42M、PM）用推理缓存。补齐符 151643 在掩码外：前向时换成 0 号词元、注意力遮掉、也不进 H（同文件 343、415–418、681、754–761 行）。有效位置里会有 151645（对话模板和自然结束），具体个数要有缓存才能数，已加进 T1。
+- **旧数据里同样有，而且只在 G42。** 用户电脑上旧的 4B 数学记录（另一台机器量化的另一份 G42，`0275420b`）：G42 2,000 条里 12 条停在 151643，全部没写 `&lt;/think&gt;`；GW、PW、PM、PM+ 各 2,000 条和 BF16 4,000 条都是 0。12 条里 9 条的前一个词元是单独的空格（后面本该是数字），1 条是 “ didn”。
+- 所以它随 G42 这种格式和求解走，两台机器、两类题都重现。**是求解数值问题还是普通量化误差，查不出来**：旧代码没存逐矩阵健康记录。T1 的 4B 部分会用同一个 H 比单精度和双精度，能回答一部分。
+
+## 5. 同一套代码在不同机器上量化，得到的权重不同
+
+- 同一代码（`2770495b`）、同一原始权重、同一校准词元，4B 三臂在旧机器和 H20D 上的检查点全不同：GW `208549ba` 对 `77277680`，G42 `0275420b` 对 `b5142756`，PW `6ddcf6da` 对 `ddda4064`。
+- 逐张量比：三臂都是 252 个量化矩阵**全部不同**（7 种投影层 × 36 层，一个不漏），其余 147 个没量化的张量全部相同。没有集中在哪类层。
+- 同是 H20D 时可以逐位重现：14B 的 GW 在 003b、017b、030 三次都是 `9ac0ccdc`；G42 在 003b 和 017b 都是 `67b4538a`。
+- 所以“444 个张量逐个一致”只在 H20D + torch 2.8.0+cu128 上作硬条件；别的机器改为同机量化两遍逐位一致，旧臂在本机重跑。017b 没记驱动版本，这一项核不了。
+
+## 6. 151643 停止点的数据
+
+20 个停止点已打包（`stop_prefixes.json.gz`）：旧数学记录 12 个，030 工具调用 8 个。其中 19 个停在思考中途，`multi_turn_base_86` 是写完 `&lt;/think&gt;` 后停，单列。工具调用的 8 个提示全部重建成功：用官方对话模板（摘要 `a55ee1b1`，与回执相同）重放前面的回合，每个回合的提示长度都与记录一致。</div>
+      </div>
+
+      <div class="flip-footer">
+        <button class="btn-ghost" onclick="goToPage(5)">← 第 6 页：合作者提问 ② 实验答卷</button>
+        <button class="btn-primary" onclick="goToPage(0)">↺ 返回第 1 页（总览 &amp; AI Agent 一键复制区）</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右侧轻便学术表达悬浮对照卡（首页默认不开启，第 2–7 页随手对照） -->
+  <aside class="float-ref-wrap hidden-on-home" id="float-ref-wrap" aria-label="方法配方与颜色图例对照">
+    <div class="float-ref-panel">
+      <div class="float-ref-head">
+        <span>方法配方 &amp; 图例对照</span>
+        <button class="float-ref-close" onclick="toggleRefPanel()" title="收起对照框">×</button>
+      </div>
+      <div class="float-ref-body">
+        <div class="float-color-dots">
+          <div class="dot-chip"><i class="swatch" style="background:#64748B;"></i><span><strong style="color:var(--fg);">灰</strong>：<code>BF16</code>（16-bit 全精度基线）</span></div>
+          <div class="dot-chip"><i class="swatch" style="background:#E11D48;"></i><span><strong style="color:var(--fg);">红</strong>：默认 3-bit <code>GPTQ</code> 退化 / 答错 <code>F</code></span></div>
+          <div class="dot-chip"><i class="swatch" style="background:#D97706;"></i><span><strong style="color:var(--fg);">橙</strong>：提示前缀修补 / 未闭合 <code>U</code></span></div>
+          <div class="dot-chip"><i class="swatch" style="background:#2563EB;"></i><span><strong style="color:var(--fg);">蓝</strong>：增强基线 (<code>GPTQ+Mix50/BS-WS/QuaRot</code>)</span></div>
+          <div class="dot-chip" style="color:var(--emerald);font-weight:700;"><i class="swatch ours-framed"></i><span>绿框：★ 本文方法 (<code>PTQTP + Mix50</code>)</span></div>
+        </div>
+
+        <div class="float-ours-mini">
+          <div style="font-weight:800;color:var(--emerald);">★ 本文方法 (3.45 bpw · 主干 + 两分支)</div>
+          <div><strong>PM</strong>（主干）：<code>PTQTP + Mix50</code><br/><span style="color:var(--muted);font-size:10.7px;">双三值 + 块反馈/加权搜索 + 混合推理语料</span></div>
+          <div><strong>PM+</strong>（分支A）：<code>PM + ≤3层 MLP 行择优</code></div>
+          <div><strong>PM-Q8emb</strong>（分支B）：<code>PM + INT8 Emb/Head</code> (7.26G)</div>
+        </div>
+
+        <div class="float-base-list">
+          <div style="font-weight:700;color:var(--fg);margin-bottom:1px;">对照基线配方（<code>Orig_BF16</code> = 16-bit 原模型）</div>
+          <div><strong style="color:var(--fg);">GW / G42</strong>：<code>3b GPTQ (g=64/42) + WikiText</code></div>
+          <div><strong style="color:var(--fg);">G42-WS</strong>：<code>GPTQ (g=42) + WikiText + 加权搜索</code></div>
+          <div><strong style="color:var(--fg);">G42M</strong>：<code>GPTQ (g=42) + Mix50</code></div>
+          <div><strong style="color:var(--fg);">G42M-BS-WS</strong>：<code>GPTQ + Mix50 + 块反馈 + 加权搜索</code></div>
+          <div><strong style="color:var(--fg);">QuaRot-G42</strong>：<code>QuaRot 旋转 + GPTQ + WikiText</code></div>
+          <div><strong style="color:var(--fg);">AWQ-G42</strong>：<code>AWQ 缩放 + GPTQ + WikiText</code></div>
+          <div><strong style="color:var(--fg);">PW</strong>：<code>PTQTP (3.45b) + WikiText</code></div>
+          <div><strong style="color:var(--fg);">W3-G21 / W4-G64(M)</strong>：<code>3.90b / 4.31b GPTQ</code></div>
+          <div style="border-top:1px dashed var(--border);padding-top:4px;margin-top:2px;font-size:10.8px;">
+            <strong style="color:var(--fg);">Mix50</strong>：50% WikiText + 50% 自生成数学 <code>&lt;think&gt;</code><br/>
+            <strong style="color:var(--fg);">W0 / W1</strong>：两份独立校准集 · <strong style="color:var(--fg);">T4-0</strong>：补 <code>&lt;think&gt;\n</code><br/>
+            <strong style="color:var(--fg);">P / U / F</strong>：Pass / 未闭合 / 答错 · <strong style="color:var(--fg);">MV / Str</strong>：新/旧数学分
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="float-open-pill" onclick="toggleRefPanel()">🧭 对照卡</button>
+  </aside>
+
+  <script>
+    var currentPage = 0;
+    var totalPages = 7;
+    var userCollapsedRef = (window.innerWidth < 1400);
+
+    function syncRefVisibility() {
+      var wrap = document.getElementById('float-ref-wrap');
+      var btnTop = document.getElementById('btn-ref-top');
+      if (!wrap) return;
+      if (currentPage === 0) {
+        wrap.classList.add('hidden-on-home');
+        document.body.classList.remove('ref-open');
+        if (btnTop) btnTop.style.display = 'none';
+        return;
+      }
+      if (btnTop) btnTop.style.display = '';
+      wrap.classList.remove('hidden-on-home');
+      if (userCollapsedRef || window.innerWidth < 1400) {
+        wrap.classList.add('collapsed');
+        document.body.classList.remove('ref-open');
+      } else {
+        wrap.classList.remove('collapsed');
+        document.body.classList.add('ref-open');
+      }
+    }
+
+    function toggleRefPanel() {
+      if (currentPage === 0) return;
+      if (window.innerWidth < 1400) {
+        var wrap = document.getElementById('float-ref-wrap');
+        if (!wrap) return;
+        wrap.classList.toggle('collapsed');
+        document.body.classList.remove('ref-open');
+        return;
+      }
+      userCollapsedRef = !userCollapsedRef;
+      syncRefVisibility();
+    }
+
+    window.addEventListener('resize', function() {
+      syncRefVisibility();
+    });
+
+    function toggleTheme() {
+      var html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function updateNavUI() {
+      document.getElementById('page-indicator').textContent = '第 ' + (currentPage + 1) + ' / ' + totalPages + ' 页';
+      document.getElementById('btn-prev').disabled = (currentPage === 0);
+      document.getElementById('btn-next').disabled = (currentPage === totalPages - 1);
+      for (var i = 0; i < totalPages; i++) {
+        var tab = document.getElementById('tab-' + i);
+        var page = document.getElementById('page-' + i);
+        if (i === currentPage) {
+          tab.classList.add('active');
+          page.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+          page.classList.remove('active');
+        }
+      }
+      syncRefVisibility();
+    }
+
+    function goToPage(idx) {
+      if (idx < 0 || idx >= totalPages || idx === currentPage) return;
+      currentPage = idx;
+      updateNavUI();
+      window.scrollTo(0, 0);
+    }
+
+    function stepPage(delta) {
+      goToPage(currentPage + delta);
+    }
+
+    function scrollToId(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+
+    function jumpToVerbatim(anchorId) {
+      currentPage = 6;
+      updateNavUI();
+      var el = document.getElementById(anchorId);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      else window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('keydown', function(e) {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight') stepPage(1);
+      if (e.key === 'ArrowLeft') stepPage(-1);
+    });
+
+    function selectRawDossier() {
+      if (currentPage !== 0) goToPage(0);
+      var codeEl = document.getElementById('raw-dossier');
+      if (!codeEl || !window.getSelection) return;
+      var range = document.createRange();
+      range.selectNodeContents(codeEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function copyRawDossier() {
+      var text = document.getElementById('raw-dossier').innerText;
+      var btnMain = document.getElementById('copy-btn');
+      var btnTop = document.getElementById('top-copy-btn');
+      function done() {
+        var oldMain = btnMain.textContent;
+        var oldTop = btnTop.textContent;
+        btnMain.textContent = '✅ 已复制全部纯数据！可直接粘贴给 AI Agent';
+        btnTop.textContent = '✅ 已复制给 AI Agent！';
+        setTimeout(function() {
+          btnMain.textContent = oldMain;
+          btnTop.textContent = oldTop;
+        }, 2400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function() { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    updateNavUI();
+  </script>
+</body>
+</html>
